@@ -629,6 +629,27 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "Aaronson",
+    "album": "Turn Your Face Towards The Sun",
+    "styles": [],
+    "release_date": "2026-11-24",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-11-24"
+    ],
+    "source_ids": [
+      "postrocknation:68084"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/68084/turn-your-face-towards-the-sun",
+      "https://postrocknation.com/bands/2880/aaronson",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
     "year": 2025,
     "artist": "Aberdeen",
     "album": "JUMA",
@@ -8559,6 +8580,27 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "City of Dawn",
+    "album": "Live at Kreative Grounds",
+    "styles": [],
+    "release_date": "2026-11-20",
+    "date_status": "reported",
+    "release_type": "live",
+    "date_candidates": [
+      "2026-11-20"
+    ],
+    "source_ids": [
+      "postrocknation:68085"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/68085/live-at-kreative-grounds",
+      "https://postrocknation.com/bands/3345/city-of-dawn",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
     "year": 2025,
     "artist": "City of Dawn",
     "album": "Live at Kreative Grounds Café",
@@ -8640,6 +8682,27 @@
       "https://www.reddit.com/r/postrock/wiki/albums/2025/"
     ],
     "notes": ""
+  },
+  {
+    "year": 2026,
+    "artist": "City of the Lost",
+    "album": "Atlant Buran",
+    "styles": [],
+    "release_date": "2026-11-26",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-11-26"
+    ],
+    "source_ids": [
+      "postrocknation:68094"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/68094/atlant-buran",
+      "https://postrocknation.com/bands/213/city-of-the-lost",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
     "year": 2026,
@@ -8784,6 +8847,27 @@
       "https://www.reddit.com/r/postrock/wiki/albums/2026/"
     ],
     "notes": ""
+  },
+  {
+    "year": 2026,
+    "artist": "City of the Lost",
+    "album": "Polymath",
+    "styles": [],
+    "release_date": "2026-11-17",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-11-17"
+    ],
+    "source_ids": [
+      "postrocknation:68095"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/68095/polymath",
+      "https://postrocknation.com/bands/213/city-of-the-lost",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
     "year": 2026,
@@ -10185,6 +10269,27 @@
     "source_urls": [
       "https://postrocknation.com/albums/21463/we-were-the-world",
       "https://postrocknation.com/bands/769/d4rkstar",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Dalia Gardenia",
+    "album": "Signos",
+    "styles": [],
+    "release_date": "2026-11-21",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-11-21"
+    ],
+    "source_ids": [
+      "postrocknation:68097"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/68097/signos",
+      "https://postrocknation.com/bands/247/dalia-gardenia",
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
@@ -15562,6 +15667,27 @@
   },
   {
     "year": 2026,
+    "artist": "Giant the Vine",
+    "album": "Wanderlust",
+    "styles": [],
+    "release_date": "2026-11-15",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-11-15"
+    ],
+    "source_ids": [
+      "postrocknation:68083"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/68083/wanderlust",
+      "https://postrocknation.com/bands/2863/giant-the-vine",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
     "artist": "Giardini di Mirò",
     "album": "Good Luck (Live)",
     "styles": [],
@@ -16957,6 +17083,27 @@
     "source_urls": [
       "https://postrocknation.com/albums/18384/vampiric-desires",
       "https://postrocknation.com/bands/3217/guild-theory",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Gust Recorder",
+    "album": "Cuts",
+    "styles": [],
+    "release_date": "2026-11-20",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-11-20"
+    ],
+    "source_ids": [
+      "postrocknation:68096"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/68096/cuts",
+      "https://postrocknation.com/bands/3042/gust-recorder",
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
@@ -19489,6 +19636,27 @@
     "source_urls": [
       "https://postrocknation.com/albums/17103/enduring",
       "https://postrocknation.com/bands/835/illudium",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Illuminine",
+    "album": "summer solstice night",
+    "styles": [],
+    "release_date": "2026-11-24",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-11-24"
+    ],
+    "source_ids": [
+      "postrocknation:68082"
+    ],
+    "source_urls": [
+      "https://illuminine.postrocknation.com",
+      "https://postrocknation.com/albums/68082/summer-solstice-night",
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
@@ -33150,6 +33318,27 @@
   {
     "year": 2026,
     "artist": "Rhian Sheehan",
+    "album": "An Afternoon on the Moon (2026 Remaster)",
+    "styles": [],
+    "release_date": "2026-11-24",
+    "date_status": "reported",
+    "release_type": "reissue",
+    "date_candidates": [
+      "2026-11-24"
+    ],
+    "source_ids": [
+      "postrocknation:68098"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/68098/an-afternoon-on-the-moon-2026-remaster",
+      "https://postrocknation.com/bands/250/rhian-sheehan",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Rhian Sheehan",
     "album": "Garden Children (2026 Remaster)",
     "styles": [],
     "release_date": "2026-11-10",
@@ -38197,6 +38386,27 @@
   {
     "year": 2026,
     "artist": "SOTABOSC",
+    "album": "Cims de plom i cendra",
+    "styles": [],
+    "release_date": "2026-11-03",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-11-03"
+    ],
+    "source_ids": [
+      "postrocknation:68080"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/68080/cims-de-plom-i-cendra",
+      "https://postrocknation.com/bands/3339/sotabosc",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "SOTABOSC",
     "album": "El batec dels Maquis / Records vius en la foscor",
     "styles": [],
     "release_date": "2026-02-06",
@@ -39295,6 +39505,27 @@
     ],
     "source_urls": [
       "https://postrocknation.com/albums/20467/asleep",
+      "https://postrocknation.com/bands/356/stafraenn-hakon",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Stafrænn Hákon",
+    "album": "Djákninn",
+    "styles": [],
+    "release_date": "2026-11-20",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-11-20"
+    ],
+    "source_ids": [
+      "postrocknation:68101"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/68101/djakninn",
       "https://postrocknation.com/bands/356/stafraenn-hakon",
       "https://postrocknation.com/page/release-archive"
     ],
@@ -42065,6 +42296,27 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "The American Dollar",
+    "album": "Fifty Miles Of Ice (ultmt. Rework)",
+    "styles": [],
+    "release_date": "2026-11-27",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-11-27"
+    ],
+    "source_ids": [
+      "postrocknation:68081"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/68081/fifty-miles-of-ice-ultmt-rework",
+      "https://postrocknation.com/bands/3020/the-american-dollar",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
     "year": 2025,
     "artist": "The American Dollar",
     "album": "Flood (We Dream of Eden Rework)",
@@ -42751,6 +43003,27 @@
     "source_urls": [
       "https://postrocknation.com/albums/22854/pacific-chill",
       "https://postrocknation.com/bands/699/the-birds-companion",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "The Cast Before The Break",
+    "album": "Paradigms",
+    "styles": [],
+    "release_date": "2026-11-20",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-11-20"
+    ],
+    "source_ids": [
+      "postrocknation:68102"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/68102/paradigms",
+      "https://postrocknation.com/bands/374/the-cast-before-the-break",
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
@@ -47118,6 +47391,27 @@
   },
   {
     "year": 2026,
+    "artist": "Turpentine Valley",
+    "album": "Pando (Alt. mix)",
+    "styles": [],
+    "release_date": "2026-11-19",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-11-19"
+    ],
+    "source_ids": [
+      "postrocknation:68099"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/68099/pando-alt-mix",
+      "https://postrocknation.com/bands/336/turpentine-valley",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
     "artist": "Tutu Tango",
     "album": "A message from above",
     "styles": [],
@@ -49005,6 +49299,27 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "Volkor X",
+    "album": "The New Colossus",
+    "styles": [],
+    "release_date": "2026-11-20",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-11-20"
+    ],
+    "source_ids": [
+      "postrocknation:68087"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/68087/the-new-colossus",
+      "https://postrocknation.com/bands/33/volkor-x",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
     "year": 2025,
     "artist": "VOLNA",
     "album": "Hornstrandir",
@@ -49212,6 +49527,27 @@
       "https://www.reddit.com/r/postrock/wiki/albums/2026/"
     ],
     "notes": ""
+  },
+  {
+    "year": 2026,
+    "artist": "Warrington-Runcorn New Town Development Plan",
+    "album": "Every Building Casts a Shadow",
+    "styles": [],
+    "release_date": "2026-11-27",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-11-27"
+    ],
+    "source_ids": [
+      "postrocknation:68079"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/68079/every-building-casts-a-shadow",
+      "https://postrocknation.com/bands/3338/warrington-runcorn-new-town-development-plan",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
     "year": 2026,
