@@ -15667,6 +15667,27 @@
   },
   {
     "year": 2026,
+    "artist": "ghüu.",
+    "album": "akur",
+    "styles": [],
+    "release_date": "2026-11-11",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-11-11"
+    ],
+    "source_ids": [
+      "postrocknation:69184"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/69184/akur",
+      "https://postrocknation.com/bands/3443/ghuu",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
     "artist": "Giant the Vine",
     "album": "Wanderlust",
     "styles": [],
