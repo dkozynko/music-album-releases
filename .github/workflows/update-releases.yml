@@ -10,6 +10,10 @@ on:
         description: Refresh Last.fm artist tags only
         type: boolean
         default: false
+      reddit_probe:
+        description: Check anonymous Reddit wiki access without updating the catalog
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -20,8 +24,65 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  reddit-probe:
+    if: github.event_name == 'workflow_dispatch' && inputs.reddit_probe
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    env:
+      TZ: Europe/Warsaw
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install browser dependencies
+        run: |
+          python -m pip install -r requirements-browser.txt
+          python -m playwright install --with-deps chrome
+      - name: Read the public release wikis in a fresh Chrome profile
+        run: |
+          python -u - <<'PY'
+          from datetime import date
+          from tempfile import TemporaryDirectory
+          from urllib.parse import urlsplit
+
+          from reddit_browser import RedditBrowser
+          from update import parse_reddit
+
+          year = date.today().year
+          warnings = []
+          with TemporaryDirectory() as profile, RedditBrowser(profile) as browser:
+              def report_navigation(response):
+                  if response.request.resource_type == 'document' and response.frame == browser.page.main_frame:
+                      url = urlsplit(response.url)
+                      print(f'Wiki navigation: HTTP {response.status} {url.hostname}{url.path}')
+
+              browser.page.on('response', report_navigation)
+              for wiki_year in (year - 1, year):
+                  print(f'Checking r/postrock wiki for {wiki_year}')
+                  try:
+                      document = browser.read_wiki(wiki_year)
+                  except ValueError as error:
+                      warnings.append(f'{wiki_year}: {error}')
+                      print(f'{wiki_year}: release tables unavailable')
+                      continue
+                  print(f'{wiki_year}: release tables received')
+                  try:
+                      rows = parse_reddit({'kind': 'wikipage', 'data': {'content_html': document}}, wiki_year, warnings)
+                      print(f'{wiki_year}: {len(rows)} release observations')
+                  except ValueError as error:
+                      warnings.append(f'{wiki_year}: {error}')
+          for warning in warnings:
+              print(f'Warning: {warning}')
+          raise SystemExit(bool(warnings))
+          PY
+
   update:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && !inputs.reddit_probe
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     env:
