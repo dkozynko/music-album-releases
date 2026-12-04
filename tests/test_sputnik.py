@@ -52,6 +52,25 @@ def pages():
 
 
 class SputnikTests(unittest.TestCase):
+    def test_discovers_older_month_from_the_canonical_genre_listing(self):
+        root = BASE + '/newreleases/post-rock/'
+        archive = root + '2026-03/'
+
+        def modern(url, month, identifier, links=''):
+            return (f'<link rel="canonical" href="{url}">'
+                    '<b class="ch-on" aria-current="page" data-g="post-rock">Post Rock</b>'
+                    f'{links}<div class="nr-month" id="m{month}">'
+                    f'<a class="nr-tile" href="/album-ratings/{identifier}/Example/">Example</a></div>')
+
+        data = pages()
+        data[root] = modern(root, '2026-11', 101, f'<a href="{archive}">March</a>')
+        data[archive] = modern(archive, '2026-03', 102, f'<a href="{archive}">March</a>')
+        data[BASE + '/soundoff.php?albumid=102'] = album(102, 'Earlier Record')
+        rows, errors = sputnik.collect_sputnik(FixtureClient(data), {2026})
+        self.assertEqual(errors, [])
+        self.assertEqual([row['release_date'] for row in rows], ['2026-11', '2026-03'])
+        self.assertIn(archive, rows[1]['source_urls'])
+
     def test_listing_uses_month_headers_and_deduplicates_native_ids(self):
         rows = sputnik.parse_listing(listing(((101, 'October 2026'), (101, 'October 2026'), (102, 'September 2026'))))
         self.assertEqual(rows, {101: {'2026-10'}, 102: {'2026-09'}})

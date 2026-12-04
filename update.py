@@ -718,7 +718,7 @@ def reddit_date(raw, year):
     return value
 
 
-def parse_reddit(payload, year):
+def parse_reddit(payload, year, warnings=None):
     if not isinstance(payload, dict) or payload.get("kind") != "wikipage" or not isinstance(payload.get("data"), dict):
         raise ValueError("Reddit returned no wiki page (authentication or API access may be required)")
     document = payload["data"].get("content_html")
@@ -735,13 +735,23 @@ def parse_reddit(payload, year):
         if header[0] != "releasedate" or header[1] not in {"band", "artist"} or not header[2].startswith("album"):
             continue
         found_table = True
-        for cells in table[1:]:
+        for number, cells in enumerate(table[1:], 1):
             if not any(c["text"] for c in cells):
                 continue
             if len(cells) < 3 or not cells[1]["text"] or not cells[2]["text"]:
-                raise ValueError("Malformed Reddit album table row")
+                if warnings is None:
+                    raise ValueError("Malformed Reddit album table row")
+                warnings.append(f"Reddit {year} row {number}: missing artist or album")
+                continue
             raw_date, artist, album_cell = cells[0]["text"], cells[1]["text"], cells[2]
-            urls = [checked_url(urljoin(wiki_url, url)) for url, _ in album_cell["links"] if url]
+            try:
+                urls = [checked_url(urljoin(wiki_url, url)) for url, _ in album_cell["links"] if url]
+                value = reddit_date(raw_date, year)
+            except ValueError as error:
+                if warnings is None:
+                    raise
+                warnings.append(f"Reddit {year} row {number} ({artist}): {error}")
+                continue
             album = next((label for _, label in album_cell["links"] if label), album_cell["text"])
             kind, markers = "album", album_cell["text"]
             annotation_pattern = r"\((?:\d{4}\s+)?(single|ep|live|compilation|demos?|remix(?:es)?|reissue|re-release|remastered)\)"
@@ -763,8 +773,10 @@ def parse_reddit(payload, year):
                 kind = "demo"
             album = re.sub(r"\s*" + annotation_pattern + r"\s*$", "", album, flags=re.I).strip()
             if not album:
-                raise ValueError("Reddit row has a type annotation but no album title")
-            value = reddit_date(raw_date, year)
+                if warnings is None:
+                    raise ValueError("Reddit row has a type annotation but no album title")
+                warnings.append(f"Reddit {year} row {number} ({artist}): missing album title after type annotation")
+                continue
             identifiers = [f"reddit-wiki:{year}:" + hashlib.sha256(album_key(artist, album).encode()).hexdigest()[:16]]
             # Only the wiki's album cell identifies an album page. Generic source links
             # may describe several works and must never become identity keys.
@@ -784,7 +796,14 @@ def parse_reddit(payload, year):
             })
     if not found_table:
         raise ValueError("Reddit album table missing (possibly a login/challenge page or changed markup)")
+    if not rows:
+        raise ValueError("Reddit wiki contains no readable release rows")
     return rows
+
+
+def read_reddit_snapshot(path, year, warnings):
+    document = path.read_text(encoding="utf-8")
+    return parse_reddit({"kind": "wikipage", "data": {"content_html": document}}, year, warnings)
 
 
 def reddit_access_token(offline=False):
@@ -852,9 +871,12 @@ def collect_reddit_browser(years, cache_dir, offline=False, refresh=False, headl
                 try:
                     print(f"Reddit browser {year}: opening wiki ({'headless' if headless else 'visible session setup'})", file=sys.stderr, flush=True)
                     document = browser.read_wiki(year, timeout=timeout)
-                    batch = parse_reddit({"kind": "wikipage", "data": {"content_html": document}}, year)
+                    warnings = []
+                    batch = parse_reddit({"kind": "wikipage", "data": {"content_html": document}}, year, warnings)
                     # Persist parsed public release facts only, never full-page HTML or session state.
-                    atomic_write(path, json.dumps({"url": url, "observations": batch}, ensure_ascii=False))
+                    if not warnings:
+                        atomic_write(path, json.dumps({"url": url, "observations": batch}, ensure_ascii=False))
+                    errors.extend(warnings)
                     rows.extend(batch)
                     print(f"Reddit browser {year}: {len(batch)} release observations", file=sys.stderr, flush=True)
                 except (ValueError, KeyError, TypeError, OSError) as error:
@@ -949,7 +971,7 @@ class HTTPClient:
         if cached:
             self.errors.append(f"Using stale cache for {url}: {failure}")
             return cached["body"]
-        raise ValueError(f"Could not fetch {url}: {failure}")
+        raise ValueError(f"Could not fetch {url}: {failure}") from failure
 
     @staticmethod
     def is_challenge(body):
@@ -997,7 +1019,7 @@ def collect_sources(config, years, client, seeds, existing=()):
                 host = "oauth.reddit.com" if client.reddit_token or os.environ.get("REDDIT_CLIENT_ID") else "www.reddit.com"
                 suffix = "" if host == "oauth.reddit.com" else ".json"
                 url = f"https://{host}/r/postrock/wiki/albums/{year}{suffix}?raw_json=1"
-                batch = parse_reddit(json.loads(client.get(url)), year)
+                batch = parse_reddit(json.loads(client.get(url)), year, errors)
                 rows.extend(batch)
                 print(f"Reddit {year}: {len(batch)} release observations", file=sys.stderr, flush=True)
             except (ValueError, KeyError, TypeError) as error:
@@ -1273,14 +1295,18 @@ def main(argv=None):
     parser.add_argument("--render-only", action="store_true", help="Regenerate Markdown and browser HTML from CSV without changing CSV")
     parser.add_argument("--lastfm-only", action="store_true", help="Refresh Last.fm artist tags on saved albums without fetching release sources")
     parser.add_argument("--reddit-browser", action="store_true", help="Read Reddit wiki with headless Chrome instead of the API")
+    parser.add_argument("--reddit-wiki", action="append", default=[], metavar="YEAR=HTML",
+                        help="Backfill from a saved public release wiki table, without fetching other sources. Repeat for more years.")
     parser.add_argument("--reddit-login", action="store_true", help="Open dedicated visible Chrome for sign-in and cache the wiki; do not edit catalogs")
     parser.add_argument("--reddit-timeout", type=int, help="Seconds per browser wiki (default 45; session setup 300)")
     args = parser.parse_args(argv)
     try:
         for year in args.year:
             date(year, 1, 1)
-        if args.lastfm_only and (args.input or args.render_only or args.reddit_login):
-            raise ValueError("--lastfm-only cannot be combined with --input, --render-only or --reddit-login")
+        if args.lastfm_only and (args.input or args.reddit_wiki or args.render_only or args.reddit_login):
+            raise ValueError("--lastfm-only cannot be combined with --input, --reddit-wiki, --render-only or --reddit-login")
+        if args.reddit_wiki and (args.reddit_login or args.render_only):
+            raise ValueError("--reddit-wiki cannot be combined with --reddit-login or --render-only")
         if args.reddit_timeout is not None and not 1 <= args.reddit_timeout <= 600:
             raise ValueError("--reddit-timeout must be between 1 and 600 seconds")
         if args.reddit_login:
@@ -1320,8 +1346,14 @@ def main(argv=None):
         exclusions_path = args.output_dir / "excluded.json"
         excluded = load_list(exclusions_path) if exclusions_path.exists() else []
         errors = []
-        if args.input:
-            observations = load_list(args.input)
+        input_only = args.input or args.reddit_wiki
+        if input_only:
+            observations = load_list(args.input) if args.input else []
+            for entry in args.reddit_wiki:
+                year, separator, path = entry.partition("=")
+                if not separator or not year.isdigit() or int(year) not in args.year or not path:
+                    raise ValueError("--reddit-wiki must be YEAR=HTML for a requested year")
+                observations.extend(read_reddit_snapshot(Path(path), int(year), errors))
         else:
             config = json.loads(args.config.read_text(encoding="utf-8"))
             if args.reddit_browser:
@@ -1336,7 +1368,7 @@ def main(argv=None):
         observations, existing = reconcile_bandcamp_references(observations, existing, corrections)
         rows = merge_catalog(list(observations) + excluded, existing, corrections)
         errors += enrich_cached_discogs_styles(rows, args.cache_dir)
-        if not args.input and config.get("lastfm_artist_tags", False):
+        if not input_only and config.get("lastfm_artist_tags", False):
             from lastfm import enrich
             errors += enrich(rows, set(args.year), args.cache_dir, args.offline, args.refresh)
         if not rows and errors and not existing and not observations:

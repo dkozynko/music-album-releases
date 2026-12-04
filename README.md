@@ -89,9 +89,9 @@ The `styles` column includes every assigned label in the artist profile's `TAGS:
 
 ### Sputnikmusic dates and coverage
 
-The supplied pages are rolling lists of recent months, with no exposed yearly archive or pagination controls. The importer reads every release link currently shown under the configured Post Rock and Post Metal filters, then refreshes already-saved Sputnikmusic IDs for the requested years even after they leave those lists. A shared album combines listing provenance and compatible month claims; a metal-only listing never adds a synthetic Post Rock label. Older-year discovery is limited to what the current pages actually expose; it does not claim full historical coverage. Existing CSV rows survive page changes and failed refreshes.
+The importer reads the Post Rock and Post Metal genre pages and follows their linked month archives within the requested years. It also refreshes saved Sputnikmusic IDs for those years. A shared album combines listing provenance and compatible month claims. Archive coverage depends on the links Sputnikmusic exposes and on access to its listing, album, and artist pages. Existing CSV rows survive page changes and failed refreshes.
 
-Both the original dropdown/table layout and the newer genre pages with month containers and release tiles are supported. Modern `/album-ratings/` links use the album ID in the URL; review tiles use the album-cover ID, never the separate review ID. The newer layout also exposes older month links, which are not currently crawled. Catalog years come from the explicit `Release Date` / `Released` metadata, rather than review or rating timestamps.
+Both the original dropdown/table layout and the newer genre pages with month containers and release tiles are supported. Modern `/album-ratings/` links use the album ID in the URL. Review tiles use the album-cover ID. Catalog years come from the explicit `Release Date` or `Released` metadata.
 
 Album pages supply the stored artist/title and a catalog release year; that name takes precedence over the listing label. A title already shortened in Sputnikmusic's database is retained without guessing. A compatible listing month refines the date to `YYYY-MM`. Without a compatible month, it remains `YYYY`. Rating dates, review dates and the current date never supply a release day. An older catalog year is never promoted to the listing's newer year. Changed years on saved Sputnikmusic IDs still reach the shared date-conflict handling.
 
@@ -113,6 +113,8 @@ python3 update.py --year 2026
 Tokens go only to `api.discogs.com` in an authorization header, never into URLs, cache files or generated data, and are not forwarded on redirects. Authenticated requests are spaced 1.1 seconds apart. The initial full import can take several minutes under API limits; repeated runs use the local cache. See the [Discogs API documentation](https://www.discogs.com/developers/).
 
 ### Reddit access
+
+To backfill from an already saved copy of the public release wiki, run `python3 update.py --year 2026 --reddit-wiki 2026=wiki-2026.html`. The updater reads the release tables and applies the same album filters and merge as the live importer. It reports malformed rows and still processes valid ones. A partial browser parse leaves the last complete cached snapshot in place. The command can be combined with `--input` to merge verified observations from other sources in the same run.
 
 The default `"reddit_mode": "auto"` in [`sources.json`](sources.json) selects the API when `REDDIT_ACCESS_TOKEN` or `REDDIT_CLIENT_ID` is configured, and headless Chrome otherwise. Set `"reddit_mode": "browser"` or `"api"` to choose explicitly. Older source configurations without `reddit_mode` retain API behavior. `--reddit-browser` forces browser mode for that run.
 

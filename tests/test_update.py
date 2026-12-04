@@ -355,6 +355,26 @@ def wiki_payload(table_rows, year=2026):
 
 
 class RedditTests(unittest.TestCase):
+    def test_saved_wiki_import_keeps_valid_rows_and_reports_a_malformed_row(self):
+        m = updater()
+        document = wiki_payload(
+            '<tr><td>Nov 4</td><td>Example Act</td><td>New Album</td></tr>'
+            '<tr><td>Feb 31</td><td>Broken Date</td><td>Bad Row</td></tr>'
+            '<tr><td>Nov 5</td><td>Second Act</td><td><a href="https://example.com/track/short">Single</a></td></tr>'
+        )["data"]["content_html"]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / "wiki.html"
+            path.write_text(document)
+            result = subprocess.run([sys.executable, str(SCRIPT), "--year", "2026",
+                                     "--output-dir", str(root), "--reddit-wiki", f"2026={path}"],
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 1, result.stderr)
+            self.assertIn("Warning: Reddit 2026 row 2", result.stderr)
+            saved = m.read_catalog(root)
+            self.assertEqual([(row["artist"], row["album"]) for row in saved], [("Example Act", "New Album")])
+            self.assertTrue(saved[0]["source_ids"][0].startswith("reddit-wiki:2026:"))
+
     def test_app_credentials_obtain_fresh_token_without_storing_it(self):
         m = updater()
         requests = []

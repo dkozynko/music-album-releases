@@ -167,12 +167,12 @@ class Page(HTMLParser):
             self.lists = max(0, self.lists - 1)
 
 
-def parse_listing(document, genre="post-rock"):
-    page = Page(document)
+def listing_data(page, genre, month=None):
     identifier, label = GENRES[genre]
-    modern = (page.canonical is not None and page.canonical.path == f"/newreleases/{genre}/" and
+    expected_path = f"/newreleases/{genre}/" + (f"{month}/" if month else "")
+    modern = (page.canonical is not None and page.canonical.path == expected_path and
               page.current_genres == {genre})
-    if page.selected_genre != ([identifier], label) and not modern:
+    if not modern and (month or page.selected_genre != ([identifier], label)):
         raise ValueError(f"Sputnikmusic listing is not the selected {label} genre")
     found = {}
     for link in page.links:
@@ -182,11 +182,62 @@ def parse_listing(document, genre="post-rock"):
             identifier = link.get("image_album_id")
         if link["release_tile"] and link["month"] and not identifier:
             raise ValueError("Sputnikmusic release tile lacks a native album identifier")
-        if identifier and link["month"]:
+        if identifier and link["month"] and (month is None or link["month"] == month):
             found.setdefault(identifier, set()).add(link["month"])
     if not found:
         raise ValueError("Sputnikmusic listing exposes no dated release links; markup may have changed")
     return found
+
+
+def parse_listing(document, genre="post-rock"):
+    return listing_data(Page(document), genre)
+
+
+def discover_listings(client, genre, years):
+    """Read the public genre page and the linked month archive within the requested years."""
+    root = BASE + f"/newreleases/{genre}/"
+    legacy = BASE + "/newreleases.php?t=" + GENRES[genre][0]
+    errors = []
+    try:
+        page = Page(client.get(root))
+        rolling = listing_data(page, genre)
+        url = root
+    except (ValueError, KeyError, TypeError, OSError) as error:
+        if getattr(error.__cause__, "code", None) in {401, 403, 429} or "Access challenge at" in str(error):
+            return [], [f"Sputnikmusic {genre} listing: {error}"]
+        try:
+            page = Page(client.get(legacy))
+            rolling = listing_data(page, genre)
+            url = legacy
+        except (ValueError, KeyError, TypeError, OSError) as legacy_error:
+            return [], [f"Sputnikmusic {genre} listing: {error}; legacy listing: {legacy_error}"]
+    listings = [(url, rolling)]
+    covered = {month for months in rolling.values() for month in months}
+    visited = set(covered)
+    pending = set()
+
+    def collect_month_links(document):
+        for link in document.links:
+            parts = native_path(link["href"])
+            match = re.fullmatch(rf"/newreleases/{genre}/([1-9]\d{{3}}-(?:0[1-9]|1[0-2]))/", parts.path) if parts else None
+            if match and int(match[1][:4]) in years and match[1] not in visited:
+                pending.add(match[1])
+
+    collect_month_links(page)
+    while pending:
+        month = max(pending)
+        pending.remove(month)
+        visited.add(month)
+        url = root + month + "/"
+        try:
+            page = Page(client.get(url))
+            listings.append((url, listing_data(page, genre, month)))
+            collect_month_links(page)
+        except (ValueError, KeyError, TypeError, OSError) as error:
+            errors.append(f"Sputnikmusic {genre} archive {month}: {error}")
+            if getattr(error.__cause__, "code", None) in {401, 403, 429} or "Access challenge at" in str(error):
+                break
+    return listings, errors
 
 
 def parse_album(document, identifier):
@@ -231,17 +282,15 @@ def collect_sputnik(client, years, existing=(), genres=("post-rock",)):
     rows, errors, candidates, bands, saved_years = [], [], {}, {}, {}
     listing_urls, listing_styles = {}, {}
     for genre in genres:
-        number, label = GENRES[genre]
-        url = BASE + "/newreleases.php?t=" + number
-        try:
-            listed = parse_listing(client.get(url), genre)
+        _, label = GENRES[genre]
+        listings, warnings = discover_listings(client, genre, years)
+        errors.extend(warnings)
+        for url, listed in listings:
             for identifier, months in listed.items():
                 if any(int(month[:4]) in years for month in months):
                     candidates.setdefault(identifier, set()).update(months)
                     listing_urls.setdefault(identifier, set()).add(url)
                     listing_styles.setdefault(identifier, set()).add(label)
-        except (ValueError, KeyError, TypeError, OSError) as error:
-            errors.append(f"Sputnikmusic {genre} listing: {error}")
     for row in existing:
         if int(row["year"]) in years:
             for source_id in row.get("source_ids", []):
@@ -250,11 +299,13 @@ def collect_sputnik(client, years, existing=(), genres=("post-rock",)):
                     identifier = int(match[1])
                     candidates.setdefault(identifier, set())
                     saved_years[identifier] = int(row["year"])
-                    for number, label in GENRES.values():
-                        url = BASE + "/newreleases.php?t=" + number
-                        if url in row.get("source_urls", []):
-                            listing_urls.setdefault(identifier, set()).add(url)
-                            listing_styles.setdefault(identifier, set()).add(label)
+                    for genre, (number, label) in GENRES.items():
+                        root = BASE + f"/newreleases/{genre}/"
+                        legacy = BASE + "/newreleases.php?t=" + number
+                        for url in row.get("source_urls", []):
+                            if url == legacy or url == root or re.fullmatch(re.escape(root) + r"\d{4}-\d{2}/", url):
+                                listing_urls.setdefault(identifier, set()).add(url)
+                                listing_styles.setdefault(identifier, set()).add(label)
     for identifier, months in sorted(candidates.items()):
         url = BASE + "/soundoff.php?albumid=" + str(identifier)
         try:
