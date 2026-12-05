@@ -153,8 +153,9 @@ def parse_tags(document, artist, page_number):
     return tags, next(iter(following), None)
 
 
-def read_artist(page, artist, timeout=20):
+def read_artist(page, artist, timeout=20, *, render_timeout=None):
     from playwright.sync_api import Error
+    render_timeout = timeout if render_timeout is None else render_timeout
     url, number, tags, seen = artist_url(artist), 1, [], set()
     while url:
         status, stage = None, 'navigation'
@@ -169,7 +170,7 @@ def read_artist(page, artist, timeout=20):
             if status is not None and status >= 400:
                 raise ValueError(f'Last.fm artist page unavailable ({page_details(initial, status)})')
             page.wait_for_function("""() => document.querySelector('.tags-list--global .tag a') ||
-                /this artist has no tags|no tags (?:have been added|yet)|be the first to tag this artist/i.test(document.body.innerText)""", timeout=timeout * 1000)
+                /this artist has no tags|no tags (?:have been added|yet)|be the first to tag this artist/i.test(document.body.innerText)""", timeout=render_timeout * 1000)
             checked_artist_url(page.url, artist, number)
             document = page.content()
         except Error as error:
