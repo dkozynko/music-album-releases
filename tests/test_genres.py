@@ -253,6 +253,32 @@ class GenreTests(unittest.TestCase):
             self.assertEqual(params["name"], "web_search")
             self.assertTrue(all(f"site:bandcamp.com {genre}" in query for query in params["arguments"]["search_queries"]))
 
+    def test_bandcamp_review_feed_discovers_a_recent_album_via_a_standalone_track_embed(self):
+        m = updater()
+        today = date.today()
+        feed = "https://reviews.example/feed/"
+        player = "https://bandcamp.com/EmbeddedPlayer/v=2/track=123/size=large/"
+        store = "https://unlisted.bandcamp.com/music"
+        album = "https://unlisted.bandcamp.com/album/new"
+        unrelated = "https://unlisted.bandcamp.com/album/unrelated"
+        older = "https://unlisted.bandcamp.com/album/older"
+        pages = {
+            feed: ('<rss xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><item>'
+                   '<content:encoded><![CDATA[<iframe src="' + player.removeprefix("https:") + '"></iframe>'
+                   '<iframe src="https://untrusted.example/EmbeddedPlayer/track=789/"></iframe>]]>'
+                   '</content:encoded></item></channel></rss>'),
+            player: '<a href="https://unlisted.bandcamp.com/track/standalone?action=embed">Play</a>',
+            store: ('<ol id="music-grid"><a href="/album/new">New</a><a href="/album/unrelated">Other genre</a>'
+                    '<a href="/album/older">Older</a></ol>'),
+            album: bandcamp_document(today.strftime("%d %b %Y") + " 00:00:00 GMT"),
+            unrelated: bandcamp_document(today.strftime("%d %b %Y") + " 00:00:00 GMT").replace("post-rock", "jazz"),
+            older: bandcamp_document((today - timedelta(days=100)).strftime("%d %b %Y") + " 00:00:00 GMT"),
+        }
+        config = {"genres": GENRES, "musicbrainz": False, "bandcamp_review_feeds": [feed]}
+        rows, errors = m.collect_sources(config, {today.year, (today - timedelta(days=100)).year}, FixtureClient(pages), [])
+        self.assertEqual(errors, [])
+        self.assertEqual([row["source_urls"] for row in rows], [[album]])
+
     def test_bandcamp_tag_search_skips_failed_query_and_imports_the_available_tag(self):
         m = updater()
         released = date.today() - timedelta(days=7)

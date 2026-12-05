@@ -18,6 +18,10 @@ on:
         description: Check keyless Parallel on this runner and publish verified Bandcamp albums
         type: boolean
         default: false
+      bandcamp_review_check:
+        description: Run only the configured review feeds and publish verified Bandcamp albums
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -125,6 +129,7 @@ jobs:
         env:
           LASTFM_ONLY: ${{ inputs.lastfm_only || false }}
           BANDCAMP_PARALLEL_CHECK: ${{ inputs.bandcamp_parallel_check || false }}
+          BANDCAMP_REVIEW_CHECK: ${{ inputs.bandcamp_review_check || false }}
           LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
           PARALLEL_API_KEY: ${{ secrets.PARALLEL_API_KEY }}
           DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
@@ -136,19 +141,28 @@ jobs:
           release_year="$(date +%Y)"
           update_log="$RUNNER_TEMP/release-update.log"
           update_args=(--year "$((release_year - 1))" "$release_year")
-          if [[ "$BANDCAMP_PARALLEL_CHECK" == 'true' ]]; then
+          bandcamp_check=''
+          if [[ "$BANDCAMP_REVIEW_CHECK" == 'true' ]]; then
+            bandcamp_check=reviews
+          elif [[ "$BANDCAMP_PARALLEL_CHECK" == 'true' ]]; then
+            bandcamp_check=parallel
+          fi
+          if [[ -n "$bandcamp_check" ]]; then
             export PARALLEL_API_KEY=''
-            check_dir="$(mktemp -d "$RUNNER_TEMP/parallel-bandcamp.XXXXXX")"
-            python - "$check_dir" <<'PY'
+            check_dir="$(mktemp -d "$RUNNER_TEMP/bandcamp.XXXXXX")"
+            python - "$check_dir" "$bandcamp_check" <<'PY'
           import json
           from pathlib import Path
           import sys
 
           target = Path(sys.argv[1])
-          genres = json.loads(Path("sources.json").read_text())["genres"]
-          (target / "sources.json").write_text(json.dumps({
-              "genres": genres, "bandcamp_tag_search": True, "musicbrainz": False,
-          }))
+          source = json.loads(Path("sources.json").read_text())
+          config = {"genres": source["genres"], "musicbrainz": False}
+          if sys.argv[2] == "reviews":
+              config["bandcamp_review_feeds"] = source["bandcamp_review_feeds"]
+          else:
+              config["bandcamp_tag_search"] = True
+          (target / "sources.json").write_text(json.dumps(config))
           (target / "seeds.json").write_text("[]")
           (target / "corrections.json").write_text("[]")
           PY
@@ -173,42 +187,45 @@ jobs:
             fi
             echo '::warning::Some sources could not be refreshed; publishing successful updates and retaining previous data. See the job summary.'
           fi
-          if [[ "$BANDCAMP_PARALLEL_CHECK" == 'true' ]]; then
-            python - "$check_dir" <<'PY' | tee -a "$update_log"
-          from datetime import date
+          if [[ -n "$bandcamp_check" ]]; then
+            python - "$check_dir" "$bandcamp_check" <<'PY' | tee -a "$update_log"
+          from datetime import date, timedelta
           import json
           from pathlib import Path
           import sys
-          from update import matches_genres, read_catalog
+          from update import BANDCAMP_SEARCH_DAYS, matches_genres, read_catalog
 
           target = Path(sys.argv[1])
           genres = json.loads((target / "sources.json").read_text())["genres"]
           today = date.today()
-          month = today.replace(day=1).isoformat()
+          parallel = sys.argv[2] == "parallel"
+          cutoff = (today.replace(day=1) if parallel else today - timedelta(days=BANDCAMP_SEARCH_DAYS)).isoformat()
+          label = "Parallel" if parallel else "Bandcamp reviews"
+          search_label = "Parallel keyless" if parallel else label
           albums = [row for row in read_catalog(target / "catalog")
-                    if month <= row["release_date"] <= today.isoformat()]
+                    if cutoff <= row["release_date"] <= today.isoformat()]
           counts = {}
           for genre in genres:
               matches = [row for row in albums if matches_genres(row["styles"], (genre,))]
               counts[genre] = len(matches)
-              print(f"Parallel keyless {genre}: {len(matches)} verified albums since {month}")
+              print(f"{search_label} {genre}: {len(matches)} verified albums since {cutoff}")
               for row in matches:
-                  print(f'Parallel release: {row["release_date"]} {row["artist"]} — {row["album"]}')
+                  print(f'{label} release: {row["release_date"]} {row["artist"]} — {row["album"]}')
           (target / "observations.json").write_text(json.dumps(albums, ensure_ascii=False))
-          if not all(counts.values()):
+          if parallel and not all(counts.values()):
               raise SystemExit("Parallel did not verify released albums for every configured tag")
           PY
             python -u update.py --year "$release_year" --input "$check_dir/observations.json" 2>&1 | tee -a "$update_log"
           fi
           {
             echo '### Album release update'
-            if [[ "$BANDCAMP_PARALLEL_CHECK" == 'true' ]]; then
-              echo "Year: $release_year (keyless Parallel check)"
+            if [[ -n "$bandcamp_check" ]]; then
+              echo "Year: $release_year (Bandcamp $bandcamp_check)"
             else
               echo "Years: $((release_year - 1)), $release_year"
             fi
             echo '```text'
-            grep -E '^[0-9]{4}:|^Warning:|^Parallel keyless |^Parallel release:|^Last.fm: using' "$update_log" || true
+            grep -E '^[0-9]{4}:|^Warning:|^Parallel (keyless|release:)|^Bandcamp reviews |^Bandcamp review feeds:|^Last.fm: using' "$update_log" || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 

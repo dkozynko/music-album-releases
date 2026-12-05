@@ -24,6 +24,7 @@ import unicodedata
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urljoin, urlsplit, urlunsplit, quote
 from urllib.request import Request, urlopen
+from xml.etree import ElementTree
 
 from lastfm import artist_key as lastfm_artist_key, tag_list as lastfm_tag_list
 
@@ -44,6 +45,8 @@ DISCOGS_STYLES = {"post-rock": "Post Rock", "post-metal": "Post-Metal"}
 BANDCAMP_DISCOVERY_DAYS = 90
 BANDCAMP_DISCOVERY_ALBUMS = 12
 BANDCAMP_SEARCH_DAYS = 30
+BANDCAMP_FEED_ITEMS = 20
+BANDCAMP_FEED_PLAYERS = 20
 PARALLEL_SEARCH = "https://mcp.parallel.ai/mcp?tools=web_search"
 
 
@@ -488,6 +491,67 @@ def parse_bandcamp_album(document, url):
         "release_type": kind, "source_ids": [f"bandcamp:{current['id']}", "bandcamp-url:" + bandcamp_url(url)],
         "source_urls": [bandcamp_url(url)], "notes": "", "tags": page.tags, "styles": style_list(page.tags),
     }
+
+
+class BandcampReviewLinks(HTMLParser):
+    def __init__(self, document):
+        super().__init__()
+        self.albums = set()
+        self.catalogs = set()
+        self.players = {}
+        self.feed(document)
+        self.close()
+
+    def handle_starttag(self, tag, attributes):
+        if tag not in {"a", "iframe"}:
+            return
+        link = dict(attributes).get("href" if tag == "a" else "src")
+        if not link or not link.startswith(("https://", "http://", "//")):
+            return
+        url = urljoin("https://bandcamp.com/", link)
+        try:
+            parts = urlsplit(checked_url(url))
+            if tag == "iframe":
+                if (parts.hostname == "bandcamp.com" and parts.port in {443, None}
+                        and parts.path.startswith("/EmbeddedPlayer/")
+                        and re.search(r"/(?:album|track)=\d+(?:/|$)", parts.path)):
+                    player = urlunsplit(("https", "bandcamp.com", parts.path, "", ""))
+                    self.players[player] = None
+                return
+            candidate = bandcamp_url(url)
+        except ValueError:
+            return
+        if parts.path.startswith("/album/"):
+            self.albums.add(candidate)
+        elif parts.path in {"", "/", "/music", "/music/"} or parts.path.startswith("/track/"):
+            self.catalogs.add(urljoin(candidate, "/music"))
+
+
+def collect_bandcamp_review_links(feed_urls, client, warnings):
+    albums, catalogs, players = set(), set(), {}
+    for url in feed_urls:
+        try:
+            channel = ElementTree.fromstring(client.get(url)).find("channel")
+            if channel is None:
+                raise ValueError("expected an RSS channel")
+        except (ElementTree.ParseError, ValueError, OSError) as error:
+            warnings.append(f"Bandcamp review feed {url}: {error}")
+            continue
+        for item in channel.findall("item")[:BANDCAMP_FEED_ITEMS]:
+            body = item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or item.findtext("description", "")
+            links = BandcampReviewLinks(body)
+            albums.update(links.albums)
+            catalogs.update(links.catalogs)
+            players.update(links.players)
+    for url in list(players)[:BANDCAMP_FEED_PLAYERS]:
+        try:
+            links = BandcampReviewLinks(client.get(url))
+        except (ValueError, OSError) as error:
+            warnings.append(f"Bandcamp review player {url}: {error}")
+            continue
+        albums.update(links.albums)
+        catalogs.update(links.catalogs)
+    return albums, catalogs
 
 
 def parse_musicbrainz(payload, year=None, genres=("post-rock",)):
@@ -960,6 +1024,9 @@ class HTTPClient:
 
     def get(self, url):
         checked_url(url)
+        parts = urlsplit(url)
+        host = parts.hostname
+        bandcamp = host.endswith(".bandcamp.com") or (host == "bandcamp.com" and parts.path.startswith("/EmbeddedPlayer/"))
         path = self.cache_dir / (hashlib.sha256(url.encode()).hexdigest() + ".json")
         cached = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
         if cached and self.is_challenge(cached["body"]):
@@ -974,7 +1041,7 @@ class HTTPClient:
             time.sleep(max(0, interval - (time.monotonic() - self.last_request)))
             self.last_request = time.monotonic()
             try:
-                if urlsplit(url).hostname.endswith(".bandcamp.com") and shutil.which("curl"):
+                if bandcamp and shutil.which("curl"):
                     result = subprocess.run([
                         "curl", "--silent", "--show-error", "--location", "--max-redirs", "5", "--max-time", "30",
                         "--max-filesize", "10000000", "--user-agent", USER_AGENT,
@@ -1192,6 +1259,12 @@ def collect_sources(config, years, client, seeds, existing=()):
         print(f"Bandcamp discovery: {len(discovered)} artist or label catalogs", file=sys.stderr, flush=True)
     for url in sorted(discovered):
         catalogs.setdefault(url, BANDCAMP_DISCOVERY_ALBUMS)
+    review_albums, review_catalogs = collect_bandcamp_review_links(config.get("bandcamp_review_feeds", []), client, errors)
+    review_only_catalogs = review_catalogs.difference(catalogs)
+    catalogs.update(dict.fromkeys(sorted(review_only_catalogs), BANDCAMP_DISCOVERY_ALBUMS))
+    if config.get("bandcamp_review_feeds"):
+        print(f"Bandcamp review feeds: {len(review_albums)} album links, {len(review_catalogs)} artist/label catalogs",
+              file=sys.stderr, flush=True)
     albums = set(explicit)
     search_genres, search_latest = {}, {}
     if config.get("bandcamp_tag_search", False):
@@ -1206,10 +1279,11 @@ def collect_sources(config, years, client, seeds, existing=()):
                 errors.append(f"Bandcamp tag search {genre}: {error}")
     for url, limit in catalogs.items():
         try:
-            albums.update(parse_bandcamp_catalog(client.get(url), url, limit=limit))
+            candidates = review_albums if url in review_only_catalogs else albums
+            candidates.update(parse_bandcamp_catalog(client.get(url), url, limit=limit))
         except (ValueError, KeyError, TypeError, OSError) as error:
             errors.append(f"Bandcamp catalog {url}: {error}")
-    candidates = albums.union(search_genres)
+    candidates = albums.union(search_genres, review_albums)
     search_cutoff = (date.today() - timedelta(days=BANDCAMP_SEARCH_DAYS)).isoformat()
     for index, url in enumerate(sorted(candidates), 1):
         try:

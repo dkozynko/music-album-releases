@@ -9,6 +9,7 @@
   "musicbrainz": true,
   "bandcamp_tag_search": true,
   "bandcamp_discovery": true,
+  "bandcamp_review_feeds": ["https://acloserlisten.com/category/rock-post-rock-folk-jazz/feed/"],
   "seed_file": "seeds.json",
   "bandcamp_catalogs": [
     "https://dunkrecords.bandcamp.com/music",
