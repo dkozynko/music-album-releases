@@ -80,6 +80,8 @@ class LastfmAPITests(unittest.TestCase):
              json.dumps({'error': 10, 'message': KEY}).encode(), lastfm.InvalidAPIKey, 'error 10'),
             ({'Content-Type': 'application/json'},
              json.dumps({'error': '26', 'message': KEY}).encode(), lastfm.InvalidAPIKey, 'error 26'),
+            ({'Content-Type': 'application/json'},
+             json.dumps({'error': 33, 'message': KEY}).encode(), lastfm.InvalidAPIKey, 'error 33: Last.fm Pro'),
             ({'Content-Type': 'text/html', 'cf-mitigated': 'challenge'},
              f'<html>{KEY}</html>'.encode(), lastfm.Unavailable, 'Cloudflare challenge'),
         )

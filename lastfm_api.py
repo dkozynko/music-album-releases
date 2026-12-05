@@ -11,7 +11,12 @@ from lastfm import InvalidAPIKey, Unavailable, artist_key, tag_list
 
 
 API_ROOT = 'https://ws.audioscrobbler.com/2.0/'
-KEY_ERRORS = {4: 'API access denied', 10: 'invalid API key', 26: 'suspended API key'}
+API_ACCESS_ERRORS = {
+    4: 'API access denied',
+    10: 'invalid API key',
+    26: 'suspended API key',
+    33: 'Last.fm Pro required on the account that owns LASTFM_API_KEY',
+}
 
 
 def http_error_code(response):
@@ -69,8 +74,8 @@ class ArtistTagsClient:
                     failure = f'Last.fm API HTTP {status}'
                     if status in {401, 403}:
                         code = http_error_code(error) if headers else None
-                        if code in KEY_ERRORS:
-                            raise InvalidAPIKey(f'{failure} (error {code}: {KEY_ERRORS[code]})') from None
+                        if code in API_ACCESS_ERRORS:
+                            raise InvalidAPIKey(f'{failure} (error {code}: {API_ACCESS_ERRORS[code]})') from None
                         if headers.get('cf-mitigated') == 'challenge':
                             failure += ' (Cloudflare challenge)'
                         elif status == 401:
@@ -94,8 +99,8 @@ class ArtistTagsClient:
                 if not isinstance(code, (int, str)) or len(str(code)) > 3 or not str(code).isdigit():
                     raise Unavailable('Last.fm API returned an invalid error code')
                 code = int(code)
-                if code in KEY_ERRORS:
-                    raise InvalidAPIKey(f'Last.fm API key rejected (error {code}: {KEY_ERRORS[code]})')
+                if code in API_ACCESS_ERRORS:
+                    raise InvalidAPIKey(f'Last.fm API access denied (error {code}: {API_ACCESS_ERRORS[code]})')
                 if code in {6,7}:
                     raise ValueError(f'Last.fm API artist lookup failed (error {code})')
                 failure = f'Last.fm API error {code}'
