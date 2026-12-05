@@ -43,6 +43,8 @@ NON_ALBUMS = {"ep", "single", "live", "compilation", "remix", "demo", "reissue",
 DISCOGS_STYLES = {"post-rock": "Post Rock", "post-metal": "Post-Metal"}
 BANDCAMP_DISCOVERY_DAYS = 90
 BANDCAMP_DISCOVERY_ALBUMS = 12
+BANDCAMP_SEARCH_DAYS = 30
+PARALLEL_SEARCH = "https://mcp.parallel.ai/mcp?tools=web_search"
 
 
 def normalize_date(value):
@@ -468,9 +470,12 @@ def parse_bandcamp_album(document, url):
     title = current["title"]
     kind = "album"
     tags = {normalized(t) for t in page.tags}
-    if re.search(r"(?:^|\s|[([])e\.?p\.?(?:$|\s|[)\]])", title, re.I) or "ep" in tags:
+    if data.get("trackinfo") == [] and value and value <= date.today().isoformat():
+        kind = "excluded"
+    elif re.search(r"(?:^|\s|[([])e\.?p\.?(?:$|\s|[)\]])", title, re.I) or "ep" in tags:
         kind = "ep"
-    elif re.search(r"\blive\s*(?:@|at\b|in\b|from\b)", title, re.I) or "livealbum" in tags:
+    elif (re.search(r"\blive\s*(?:@|at\b|in\b|from\b)", title, re.I) or "livealbum" in tags or
+          re.match(r"\s*live set\b", current.get("about") or "", re.I)):
         kind = "live"
     elif re.search(r"\bdemos?\b", title, re.I) or tags & {"demo", "demos"}:
         kind = "demo"
@@ -908,12 +913,46 @@ def atomic_write(path, content):
         temporary.unlink(missing_ok=True)
 
 
+def parallel_rpc(message, headers, key):
+    request = Request(PARALLEL_SEARCH, data=json.dumps({"jsonrpc": "2.0", **message}).encode(), headers=headers)
+    if key:
+        request.add_unredirected_header("Authorization", "Bearer " + key)
+    with urlopen(request, timeout=30) as response:
+        session_id = response.headers.get("Mcp-Session-Id")
+        if response.status == 202 and "id" not in message:
+            return {}, session_id
+        if "text/event-stream" in response.headers.get("Content-Type", ""):
+            remaining = 1_000_000
+            chunks = []
+            while line := response.readline(remaining + 1):
+                remaining -= len(line)
+                if remaining < 0:
+                    raise ValueError("Parallel response exceeds 1 MB")
+                if line.startswith(b"data:"):
+                    chunks.append(line[5:].strip())
+                elif not line.strip() and chunks:
+                    result = json.loads(b"\n".join(chunks))
+                    if isinstance(result, dict) and result.get("id") == message.get("id"):
+                        return result, session_id
+                    chunks.clear()
+            raise ValueError("Parallel response did not contain the requested event")
+        raw = response.read(1_000_001)
+        if len(raw) > 1_000_000:
+            raise ValueError("Parallel response exceeds 1 MB")
+        result = json.loads(raw)
+        if not isinstance(result, dict) or result.get("id") != message.get("id"):
+            raise ValueError("Unexpected Parallel response")
+        return result, session_id
+
+
 class HTTPClient:
     def __init__(self, cache_dir, offline=False, refresh=False):
         self.cache_dir = cache_dir
         self.offline, self.refresh = offline, refresh
         self.last_request = 0.0
         self.errors = []
+        self.parallel_headers = None
+        self.parallel_request_id = 1
         self.reddit_token = os.environ.get("REDDIT_ACCESS_TOKEN", "").strip()
         self.discogs_token = os.environ.get("DISCOGS_TOKEN", "").strip()
         if any(not 33 <= ord(c) <= 126 for c in self.discogs_token):
@@ -978,6 +1017,76 @@ class HTTPClient:
             self.errors.append(f"Using stale cache for {url}: {failure}")
             return cached["body"]
         raise ValueError(f"Could not fetch {url}: {failure}") from failure
+
+    def search_bandcamp_albums(self, genre):
+        if genre not in DISCOGS_STYLES:
+            raise ValueError(f"Unknown Bandcamp search genre: {genre}")
+        path = self.cache_dir / f"parallel-bandcamp-{genre}.json"
+        if path.exists() and (self.offline or not self.refresh and time.time() - path.stat().st_mtime < 12 * 3600):
+            return set(json.loads(path.read_text(encoding="utf-8")))
+        if self.offline:
+            raise ValueError(f"No cached Parallel search for {genre}")
+
+        key = os.environ.get("PARALLEL_API_KEY", "").strip()
+        access = "authenticated" if key else "keyless"
+        cooldown = self.cache_dir / f".parallel-{access}-retry-after"
+        if cooldown.exists() and time.time() < float(cooldown.read_text(encoding="utf-8")):
+            raise ValueError("Parallel rate limit remains active; waiting for Retry-After")
+        today = date.today()
+        month = today.strftime("%B")
+        period = f"{month} 1–{today.day}, {today.year}"
+        if genre == "post-metal":
+            objective = (f"Find original albums on band artist Bandcamp pages released {period}. "
+                         "The tag post-metal must appear in the album's Tags section. "
+                         "Include experimental, atmospheric and sludge releases, exclude generic metal, EPs and reissues.")
+            queries = [f"site:bandcamp.com post-metal {term} {month} {today.year}"
+                       for term in ("released", "sludge", "experimental")]
+        else:
+            objective = (f"Find digital album pages on Bandcamp with tag {genre}, released {period}. "
+                         "Return album pages, including independent artists and labels.")
+            queries = [f"site:bandcamp.com {genre} {term} {month} {today.year}" for term in ("album", "released")]
+        try:
+            if self.parallel_headers is None:
+                headers = {"User-Agent": USER_AGENT, "Accept": "application/json, text/event-stream",
+                           "Content-Type": "application/json"}
+                protocol = "2025-03-26"
+                reply, session = parallel_rpc({
+                    "id": 1, "method": "initialize", "params": {
+                        "protocolVersion": protocol, "capabilities": {},
+                        "clientInfo": {"name": "music-album-releases", "version": "0.1.0"}}}, headers, key)
+                if "result" not in reply:
+                    raise ValueError("Parallel could not initialize the search session")
+                headers["MCP-Protocol-Version"] = reply["result"].get("protocolVersion", protocol)
+                if session:
+                    headers["Mcp-Session-Id"] = session
+                parallel_rpc({"method": "notifications/initialized"}, headers, key)
+                self.parallel_headers = headers
+            self.parallel_request_id += 1
+            reply, _ = parallel_rpc({
+                "id": self.parallel_request_id, "method": "tools/call",
+                "params": {"name": "web_search", "arguments": {"objective": objective, "search_queries": queries}},
+            }, self.parallel_headers, key)
+        except HTTPError as error:
+            if error.code == 429:
+                wait = error.headers.get("Retry-After", "")
+                atomic_write(cooldown, str(time.time() + (int(wait) if wait.isdigit() else 86400)))
+            raise ValueError(f"Parallel HTTP {error.code}") from error
+        result = reply.get("result", {})
+        results = result.get("structuredContent", {}).get("results")
+        if result.get("isError") or not isinstance(results, list):
+            raise ValueError("Parallel returned no search results array")
+        albums = set()
+        for result in results:
+            if not isinstance(result, dict) or not isinstance(result.get("url"), str):
+                continue
+            try:
+                url = bandcamp_url(result["url"])
+            except ValueError:
+                continue
+            if urlsplit(url).path.startswith("/album/"):
+                albums.add(url)
+        atomic_write(path, json.dumps(sorted(albums)))
+        return albums
 
     @staticmethod
     def is_challenge(body):
@@ -1084,26 +1193,51 @@ def collect_sources(config, years, client, seeds, existing=()):
     for url in sorted(discovered):
         catalogs.setdefault(url, BANDCAMP_DISCOVERY_ALBUMS)
     albums = set(explicit)
+    search_genres, search_latest = {}, {}
+    if config.get("bandcamp_tag_search", False):
+        for genre in genres:
+            try:
+                links = client.search_bandcamp_albums(genre)
+                search_latest[genre] = ""
+                for url in links:
+                    search_genres.setdefault(url, set()).add(genre)
+                print(f"Bandcamp tag search {genre}: {len(links)} album links", file=sys.stderr, flush=True)
+            except (ValueError, KeyError, TypeError, OSError) as error:
+                errors.append(f"Bandcamp tag search {genre}: {error}")
     for url, limit in catalogs.items():
         try:
             albums.update(parse_bandcamp_catalog(client.get(url), url, limit=limit))
         except (ValueError, KeyError, TypeError, OSError) as error:
             errors.append(f"Bandcamp catalog {url}: {error}")
-    for index, url in enumerate(sorted(albums), 1):
+    candidates = albums.union(search_genres)
+    search_cutoff = (date.today() - timedelta(days=BANDCAMP_SEARCH_DAYS)).isoformat()
+    for index, url in enumerate(sorted(candidates), 1):
         try:
             row = parse_bandcamp_album(client.get(url), url)
+            is_album = row["release_type"] == "album"
+            for genre in search_genres.get(url, ()):
+                if is_album and matches_genres(row["tags"], (genre,)):
+                    search_latest[genre] = max(search_latest[genre], row["release_date"])
+            recent_search_album = is_album and row["release_date"] >= search_cutoff
             if url in known_years:
                 # A contradictory original year must reach the merge, not vanish at this filter.
                 row["year"] = known_years[url]
                 rows.append(row)
-            elif row["year"] in years and (url in explicit or matches_genres(row["tags"], genres)):
+            elif (row["year"] in years and (url in albums or recent_search_album) and
+                  (url in explicit or matches_genres(row["tags"], genres))):
                 rows.append(row)
             elif url in explicit and row["year"] is None:
                 raise ValueError("Selected album has no release date; import an observation with its discovery year")
         except (ValueError, KeyError, TypeError) as error:
             errors.append(f"Bandcamp album {url}: {error}")
         if index % 25 == 0:
-            print(f"Bandcamp: checked {index}/{len(albums)} album pages", file=sys.stderr, flush=True)
+            print(f"Bandcamp: checked {index}/{len(candidates)} album pages", file=sys.stderr, flush=True)
+    for genre, latest in search_latest.items():
+        if not latest:
+            errors.append(f"Bandcamp tag search {genre}: no verified releases with a date")
+        elif latest < search_cutoff:
+            errors.append(f"Bandcamp tag search {genre}: no albums released since {search_cutoff}; "
+                          f"newest verified release is {latest}")
     return rows, errors
 
 

@@ -14,6 +14,10 @@ on:
         description: Check anonymous Reddit wiki access without updating the catalog
         type: boolean
         default: false
+      bandcamp_parallel_check:
+        description: Check keyless Parallel on this runner and publish verified Bandcamp albums
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -120,7 +124,9 @@ jobs:
         timeout-minutes: 210
         env:
           LASTFM_ONLY: ${{ inputs.lastfm_only || false }}
+          BANDCAMP_PARALLEL_CHECK: ${{ inputs.bandcamp_parallel_check || false }}
           LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+          PARALLEL_API_KEY: ${{ secrets.PARALLEL_API_KEY }}
           DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
           REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
           REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
@@ -130,7 +136,26 @@ jobs:
           release_year="$(date +%Y)"
           update_log="$RUNNER_TEMP/release-update.log"
           update_args=(--year "$((release_year - 1))" "$release_year")
-          if [[ "$LASTFM_ONLY" == 'true' ]]; then
+          if [[ "$BANDCAMP_PARALLEL_CHECK" == 'true' ]]; then
+            export PARALLEL_API_KEY=''
+            check_dir="$(mktemp -d "$RUNNER_TEMP/parallel-bandcamp.XXXXXX")"
+            python - "$check_dir" <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+
+          target = Path(sys.argv[1])
+          genres = json.loads(Path("sources.json").read_text())["genres"]
+          (target / "sources.json").write_text(json.dumps({
+              "genres": genres, "bandcamp_tag_search": True, "musicbrainz": False,
+          }))
+          (target / "seeds.json").write_text("[]")
+          (target / "corrections.json").write_text("[]")
+          PY
+            update_args=(--year "$release_year" --config "$check_dir/sources.json"
+                         --output-dir "$check_dir/catalog" --cache-dir "$check_dir/http"
+                         --corrections "$check_dir/corrections.json")
+          elif [[ "$LASTFM_ONLY" == 'true' ]]; then
             update_args+=(--lastfm-only)
           fi
           set +e
@@ -148,11 +173,42 @@ jobs:
             fi
             echo '::warning::Some sources could not be refreshed; publishing successful updates and retaining previous data. See the job summary.'
           fi
+          if [[ "$BANDCAMP_PARALLEL_CHECK" == 'true' ]]; then
+            python - "$check_dir" <<'PY' | tee -a "$update_log"
+          from datetime import date
+          import json
+          from pathlib import Path
+          import sys
+          from update import matches_genres, read_catalog
+
+          target = Path(sys.argv[1])
+          genres = json.loads((target / "sources.json").read_text())["genres"]
+          today = date.today()
+          month = today.replace(day=1).isoformat()
+          albums = [row for row in read_catalog(target / "catalog")
+                    if month <= row["release_date"] <= today.isoformat()]
+          counts = {}
+          for genre in genres:
+              matches = [row for row in albums if matches_genres(row["styles"], (genre,))]
+              counts[genre] = len(matches)
+              print(f"Parallel keyless {genre}: {len(matches)} verified albums since {month}")
+              for row in matches:
+                  print(f'Parallel release: {row["release_date"]} {row["artist"]} — {row["album"]}')
+          (target / "observations.json").write_text(json.dumps(albums, ensure_ascii=False))
+          if not all(counts.values()):
+              raise SystemExit("Parallel did not verify released albums for every configured tag")
+          PY
+            python -u update.py --year "$release_year" --input "$check_dir/observations.json" 2>&1 | tee -a "$update_log"
+          fi
           {
             echo '### Album release update'
-            echo "Years: $((release_year - 1)), $release_year"
+            if [[ "$BANDCAMP_PARALLEL_CHECK" == 'true' ]]; then
+              echo "Year: $release_year (keyless Parallel check)"
+            else
+              echo "Years: $((release_year - 1)), $release_year"
+            fi
             echo '```text'
-            grep -E '^[0-9]{4}:|^Warning:' "$update_log" || true
+            grep -E '^[0-9]{4}:|^Warning:|^Parallel keyless |^Parallel release:|^Last.fm: using' "$update_log" || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -172,6 +228,7 @@ jobs:
             echo 'No catalog changes to publish.'
             exit 0
           fi
+          git diff --cached --name-status
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "chore: update post-rock releases ($(date +%F))"

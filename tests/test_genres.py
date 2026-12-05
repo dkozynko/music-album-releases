@@ -1,6 +1,13 @@
+import html
+import io
 import json
+import os
 import unittest
-from datetime import date
+from datetime import date, timedelta
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlsplit
 
 from test_discogs import page, release, summary
@@ -10,6 +17,31 @@ import sputnik
 
 
 GENRES = ["post-rock", "post-metal"]
+
+
+def mcp_response(result=None, *, identifier=1, session=False):
+    body = "" if result is None else json.dumps({"jsonrpc": "2.0", "id": identifier, "result": result})
+    response = io.BytesIO(body.encode())
+    response.status = 202 if result is None else 200
+    response.headers = {"Content-Type": "application/json"}
+    if session:
+        response.headers["Mcp-Session-Id"] = "test-session"
+    return response
+
+
+def search_responses(*results):
+    responses = [mcp_response({"protocolVersion": "2025-03-26"}, session=True), mcp_response()]
+    for identifier, urls in enumerate(results, 2):
+        if isinstance(urls, Exception):
+            responses.append(urls)
+        else:
+            body = json.dumps({"jsonrpc": "2.0", "id": identifier, "result": {
+                "structuredContent": {"results": [{"url": url} for url in urls]}}})
+            response = io.BytesIO(f"event: message\ndata: {body}\n\n".encode())
+            response.status = 200
+            response.headers = {"Content-Type": "text/event-stream"}
+            responses.append(response)
+    return responses
 
 
 class GenreTests(unittest.TestCase):
@@ -172,6 +204,117 @@ class GenreTests(unittest.TestCase):
         document = bandcamp_document("30 Oct 2026 00:00:00 GMT").replace("New Album", "Studio Demos")
         row = m.parse_bandcamp_album(document, "https://example.bandcamp.com/album/studio-demos")
         self.assertEqual(m.merge_catalog([row]), [])
+
+    def test_bandcamp_skips_merchandise_and_live_sets_listed_as_albums(self):
+        m = updater()
+        for extra, kind in (({"trackinfo": []}, "excluded"),
+                            ({"trackinfo": [{"duration": 1200}], "current": {"about": "Live set from October gigs"}}, "live")):
+            document = bandcamp_document("01 Nov 2026 00:00:00 GMT")
+            page = m.BandcampPage(document)
+            data = page.data
+            data["current"].update(extra.get("current", {}))
+            data["trackinfo"] = extra["trackinfo"]
+            document = '<script data-tralbum="' + html.escape(json.dumps(data), quote=True) + '"></script>'
+            row = m.parse_bandcamp_album(document, "https://example.bandcamp.com/album/record")
+            self.assertEqual(row["release_type"], kind)
+
+    def test_bandcamp_tag_search_discovers_artists_with_an_empty_catalog(self):
+        m = updater()
+        released = date.today() - timedelta(days=7)
+        rock = "https://unlisted-rock.bandcamp.com/album/first"
+        metal = "https://unlisted-metal.bandcamp.com/album/second"
+        untagged = "https://different-genre.bandcamp.com/album/third"
+        fixture = bandcamp_document(released.strftime("%d %b %Y") + " 00:00:00 GMT")
+        pages = {
+            rock: fixture.replace("Example Act", "Unlisted Rock").replace("New Album", "First"),
+            metal: (fixture.replace("Example Act", "Unlisted Metal").replace("New Album", "Second")
+                    .replace("post-rock", "post-metal").replace("123", "124")),
+            untagged: fixture.replace("post-rock", "shoegaze"),
+        }
+        responses = search_responses((rock + "?from=search", untagged, "https://example.org/album/other"),
+                                     (metal, rock, "https://unlisted-metal.bandcamp.com/track/single"))
+        config = {"genres": GENRES, "bandcamp_tag_search": True, "musicbrainz": False}
+        with TemporaryDirectory() as directory:
+            client = m.HTTPClient(Path(directory))
+            with patch.object(client, "get", side_effect=FixtureClient(pages).get), \
+                    patch.object(m, "urlopen", side_effect=responses) as search, patch.dict(os.environ, {"PARALLEL_API_KEY": ""}):
+                rows, errors = m.collect_sources(config, {released.year}, client, [])
+        self.assertEqual(errors, [])
+        self.assertCountEqual([(row["artist"], row["album"]) for row in rows],
+                              [("Unlisted Rock", "First"), ("Unlisted Metal", "Second")])
+        requests = [call.args[0] for call in search.call_args_list]
+        payloads = [json.loads(request.data) for request in requests]
+        self.assertEqual([payload["method"] for payload in payloads],
+                         ["initialize", "notifications/initialized", "tools/call", "tools/call"])
+        for genre, call, request in zip(GENRES, payloads[2:], requests[2:], strict=True):
+            self.assertEqual(request.get_header("Mcp-session-id"), "test-session")
+            self.assertIsNone(request.get_header("Authorization"))
+            params = call["params"]
+            self.assertEqual(params["name"], "web_search")
+            self.assertTrue(all(f"site:bandcamp.com {genre}" in query for query in params["arguments"]["search_queries"]))
+
+    def test_bandcamp_tag_search_skips_failed_query_and_imports_the_available_tag(self):
+        m = updater()
+        released = date.today() - timedelta(days=7)
+        album_url = "https://unlisted.bandcamp.com/album/record"
+        pages = {
+            album_url: bandcamp_document(released.strftime("%d %b %Y") + " 00:00:00 GMT").replace("post-rock", "post-metal"),
+        }
+        failure = HTTPError("https://mcp.parallel.ai/mcp", 503, "Unavailable", {}, None)
+        config = {"genres": GENRES, "bandcamp_tag_search": True, "musicbrainz": False}
+        with TemporaryDirectory() as directory:
+            client = m.HTTPClient(Path(directory))
+            with patch.object(client, "get", side_effect=FixtureClient(pages).get), \
+                    patch.object(m, "urlopen", side_effect=search_responses(failure, (album_url,))):
+                rows, errors = m.collect_sources(config, {released.year}, client, [])
+        self.assertEqual([row["source_urls"] for row in rows], [[album_url]])
+        self.assertEqual(len(errors), 1)
+        self.assertIn("post-rock", errors[0])
+
+    def test_bandcamp_tag_search_reports_stale_release_dates_and_keeps_the_fresh_tag(self):
+        m = updater()
+        today = date.today()
+        old_date = today - timedelta(days=180)
+        rock = "https://older-rock.bandcamp.com/album/old"
+        metal = "https://current-metal.bandcamp.com/album/new"
+        pages = {
+            rock: bandcamp_document(old_date.strftime("%d %b %Y") + " 00:00:00 GMT"),
+            metal: (bandcamp_document(today.strftime("%d %b %Y") + " 00:00:00 GMT")
+                    .replace("post-rock", "post-metal").replace("123", "124")),
+        }
+        config = {"genres": GENRES, "bandcamp_tag_search": True, "musicbrainz": False}
+        with TemporaryDirectory() as directory:
+            client = m.HTTPClient(Path(directory))
+            with patch.object(client, "get", side_effect=FixtureClient(pages).get), \
+                    patch.object(m, "urlopen", side_effect=search_responses((rock,), (metal,))):
+                rows, errors = m.collect_sources(config, {old_date.year, today.year}, client, [])
+        self.assertEqual([row["source_urls"] for row in rows], [[metal]])
+        self.assertEqual(len(errors), 1)
+        self.assertIn("post-rock", errors[0])
+        self.assertIn(old_date.isoformat(), errors[0])
+
+    def test_bandcamp_search_can_replay_candidates_offline_and_use_a_configured_key(self):
+        m = updater()
+        album_url = "https://unlisted.bandcamp.com/album/record"
+        with TemporaryDirectory() as directory, patch.dict(os.environ, {"PARALLEL_API_KEY": "test-key"}), \
+                patch.object(m, "urlopen", side_effect=search_responses((album_url,))) as search:
+            path = Path(directory)
+            self.assertEqual(m.HTTPClient(path).search_bandcamp_albums("post-rock"), {album_url})
+            self.assertEqual(m.HTTPClient(path, offline=True).search_bandcamp_albums("post-rock"), {album_url})
+        self.assertEqual(search.call_count, 3)
+        request = search.call_args.args[0]
+        self.assertEqual(request.unredirected_hdrs["Authorization"], "Bearer test-key")
+
+    def test_bandcamp_search_honors_rate_limit_across_runs(self):
+        m = updater()
+        response = HTTPError("https://mcp.parallel.ai/mcp", 429, "Too Many Requests", {"Retry-After": "600"}, None)
+        with TemporaryDirectory() as directory, patch.dict(os.environ, {"PARALLEL_API_KEY": ""}), \
+                patch.object(m, "urlopen", side_effect=response) as search:
+            with self.assertRaisesRegex(ValueError, "429"):
+                m.HTTPClient(Path(directory)).search_bandcamp_albums("post-rock")
+            with self.assertRaisesRegex(ValueError, "rate limit"):
+                m.HTTPClient(Path(directory)).search_bandcamp_albums("post-metal")
+        search.assert_called_once()
 
     def test_sputnik_metal_listing_has_its_own_provenance_without_false_rock_tag(self):
         metal = BASE + "/newreleases.php?t=38"

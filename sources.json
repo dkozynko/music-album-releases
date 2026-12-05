@@ -7,6 +7,7 @@
   "reddit": true,
   "reddit_mode": "auto",
   "musicbrainz": true,
+  "bandcamp_tag_search": true,
   "bandcamp_discovery": true,
   "seed_file": "seeds.json",
   "bandcamp_catalogs": [
