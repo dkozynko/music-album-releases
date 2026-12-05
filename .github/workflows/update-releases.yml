@@ -188,9 +188,10 @@ jobs:
             echo '::warning::Some sources could not be refreshed; publishing successful updates and retaining previous data. See the job summary.'
           fi
           if [[ -n "$bandcamp_check" ]]; then
-            python - "$check_dir" "$bandcamp_check" <<'PY' | tee -a "$update_log"
+            python - "$check_dir" "$bandcamp_check" <<'PY' 2>&1 | tee -a "$update_log"
           from datetime import date, timedelta
           import json
+          import os
           from pathlib import Path
           import sys
           from update import BANDCAMP_SEARCH_DAYS, matches_genres, read_catalog
@@ -211,9 +212,14 @@ jobs:
               print(f"{search_label} {genre}: {len(matches)} verified albums since {cutoff}")
               for row in matches:
                   print(f'{label} release: {row["release_date"]} {row["artist"]} — {row["album"]}')
-          (target / "observations.json").write_text(json.dumps(albums, ensure_ascii=False))
           if parallel and not all(counts.values()):
               raise SystemExit("Parallel did not verify released albums for every configured tag")
+          source = json.loads(Path("sources.json").read_text())
+          if albums and source.get("lastfm_artist_tags") and os.environ.get("LASTFM_API_KEY", "").strip():
+              from lastfm import enrich
+              for warning in enrich(albums, {today.year}, Path(".cache/http")):
+                  print(f"Warning: {warning}")
+          (target / "observations.json").write_text(json.dumps(albums, ensure_ascii=False))
           PY
             python -u update.py --year "$release_year" --input "$check_dir/observations.json" 2>&1 | tee -a "$update_log"
           fi
