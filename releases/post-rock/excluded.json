@@ -1672,6 +1672,27 @@
     "notes": ""
   },
   {
+    "year": 2026,
+    "artist": "After-Math",
+    "album": "I'm not going down without a fight",
+    "styles": [],
+    "release_date": "2026-12-03",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-03"
+    ],
+    "source_ids": [
+      "postrocknation:70409"
+    ],
+    "source_urls": [
+      "https://after-math.postrocknation.com",
+      "https://postrocknation.com/albums/70409/im-not-going-down-without-a-fight",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
     "year": 2025,
     "artist": "After-Math",
     "album": "Let It Go",
@@ -3998,6 +4019,32 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "Arctic Bay",
+    "album": "Unwanted Demos 2",
+    "styles": [
+      "ambient",
+      "Kyiv",
+      "post-metal",
+      "post-rock",
+      "rock"
+    ],
+    "release_date": "2026-08-19",
+    "date_status": "primary",
+    "release_type": "demo",
+    "date_candidates": [
+      "2026-08-19"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://arcticbay.bandcamp.com/album/unwanted-demos-2",
+      "bandcamp:3386497724"
+    ],
+    "source_urls": [
+      "https://arcticbay.bandcamp.com/album/unwanted-demos-2"
+    ],
+    "notes": ""
+  },
+  {
     "year": 2025,
     "artist": "Arctic Palms",
     "album": "Ritual in Transfigured Time EP",
@@ -4158,6 +4205,27 @@
     ],
     "source_urls": [
       "https://postrocknation.com/albums/38968/mara",
+      "https://postrocknation.com/bands/436/asas-mezzanine",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Asa's Mezzanine",
+    "album": "Whiteout",
+    "styles": [],
+    "release_date": "2026-12-04",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-04"
+    ],
+    "source_ids": [
+      "postrocknation:70408"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70408/whiteout",
       "https://postrocknation.com/bands/436/asas-mezzanine",
       "https://postrocknation.com/page/release-archive"
     ],
@@ -11110,6 +11178,27 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "Details",
+    "album": "I'm Balancing The Scales In Time For My Inevitable Death",
+    "styles": [],
+    "release_date": "2026-12-04",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-04"
+    ],
+    "source_ids": [
+      "postrocknation:70406"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70406/im-balancing-the-scales-in-time-for-my-inevitable-death",
+      "https://postrocknation.com/bands/3226/details",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
     "year": 2025,
     "artist": "Details",
     "album": "Nice Try, God",
@@ -13777,6 +13866,27 @@
   },
   {
     "year": 2026,
+    "artist": "False Hope for the Savage",
+    "album": "XII (Temples)",
+    "styles": [],
+    "release_date": "2026-12-04",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-04"
+    ],
+    "source_ids": [
+      "postrocknation:70416"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70416/xii-temples",
+      "https://postrocknation.com/bands/720/false-hope-for-the-savage",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
     "artist": "False Horizon",
     "album": "Lost in Winter",
     "styles": [],
@@ -14278,6 +14388,27 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "Fish Basket",
+    "album": "Live at MCK Katowice",
+    "styles": [],
+    "release_date": "2026-11-27",
+    "date_status": "reported",
+    "release_type": "live",
+    "date_candidates": [
+      "2026-11-27"
+    ],
+    "source_ids": [
+      "postrocknation:70414"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70414/live-at-mck-katowice",
+      "https://postrocknation.com/bands/579/fish-basket",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
     "year": 2025,
     "artist": "Flaw & Order",
     "album": "Crown Shyness",
@@ -14318,6 +14449,33 @@
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2025,
+    "artist": "Flies Are Spies From Hell",
+    "album": "Demos + Live 2004-2007",
+    "styles": [
+      "ambient",
+      "epic",
+      "instrumental",
+      "London",
+      "post-rock",
+      "rock"
+    ],
+    "release_date": "2025-05-16",
+    "date_status": "primary",
+    "release_type": "demo",
+    "date_candidates": [
+      "2025-05-16"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://fliesarespiesfromhell.bandcamp.com/album/demos-live-2004-2007",
+      "bandcamp:1443727863"
+    ],
+    "source_urls": [
+      "https://fliesarespiesfromhell.bandcamp.com/album/demos-live-2004-2007"
+    ],
+    "notes": ""
   },
   {
     "year": 2025,
@@ -18818,6 +18976,32 @@
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Horfang",
+    "album": "demo 2026",
+    "styles": [
+      "Beauvais",
+      "instrumental rock",
+      "post-rock",
+      "rock",
+      "shoegaze"
+    ],
+    "release_date": "2026-05-06",
+    "date_status": "primary",
+    "release_type": "demo",
+    "date_candidates": [
+      "2026-05-06"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://horfang.bandcamp.com/album/demo-2026",
+      "bandcamp:3397361687"
+    ],
+    "source_urls": [
+      "https://horfang.bandcamp.com/album/demo-2026"
+    ],
+    "notes": ""
   },
   {
     "year": 2026,
@@ -37308,6 +37492,78 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "six by seven",
+    "album": "Autosensation EP",
+    "styles": [
+      "Nottingham",
+      "post-rock",
+      "rock"
+    ],
+    "release_date": "2026-06-19",
+    "date_status": "primary",
+    "release_type": "ep",
+    "date_candidates": [
+      "2026-06-19"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://sixbyseven.bandcamp.com/album/autosensation-ep",
+      "bandcamp:2496859456"
+    ],
+    "source_urls": [
+      "https://sixbyseven.bandcamp.com/album/autosensation-ep"
+    ],
+    "notes": ""
+  },
+  {
+    "year": 2026,
+    "artist": "six by seven",
+    "album": "(more) 4 Track Demos",
+    "styles": [
+      "Nottingham",
+      "post-rock",
+      "rock"
+    ],
+    "release_date": "2026-11-24",
+    "date_status": "primary",
+    "release_type": "demo",
+    "date_candidates": [
+      "2026-11-24"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://sixbyseven.bandcamp.com/album/more-4-track-demos",
+      "bandcamp:3235066418"
+    ],
+    "source_urls": [
+      "https://sixbyseven.bandcamp.com/album/more-4-track-demos"
+    ],
+    "notes": ""
+  },
+  {
+    "year": 2026,
+    "artist": "six by seven",
+    "album": "Studio Demos",
+    "styles": [
+      "Nottingham",
+      "post-rock",
+      "rock"
+    ],
+    "release_date": "2026-10-30",
+    "date_status": "primary",
+    "release_type": "demo",
+    "date_candidates": [
+      "2026-10-30"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://sixbyseven.bandcamp.com/album/studio-demos-2",
+      "bandcamp:2287323986"
+    ],
+    "source_urls": [
+      "https://sixbyseven.bandcamp.com/album/studio-demos-2"
+    ],
+    "notes": ""
+  },
+  {
     "year": 2025,
     "artist": "Six Days Of Calm",
     "album": "Dawn",
@@ -37533,6 +37789,27 @@
     "source_urls": [
       "https://postrocknation.com/albums/20571/veto-powder",
       "https://postrocknation.com/bands/3315/skloss",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Sky Flying By",
+    "album": "Less Than a Mile",
+    "styles": [],
+    "release_date": "2026-12-04",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-04"
+    ],
+    "source_ids": [
+      "postrocknation:70412"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70412/less-than-a-mile",
+      "https://postrocknation.com/bands/510/sky-flying-by",
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
@@ -40253,6 +40530,27 @@
   {
     "year": 2026,
     "artist": "Summer Fades Away时过夏末",
+    "album": "In June",
+    "styles": [],
+    "release_date": "2026-06-06",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-06-06"
+    ],
+    "source_ids": [
+      "postrocknation:70400"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70400/in-june",
+      "https://postrocknation.com/bands/2963/summer-fades-away",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Summer Fades Away时过夏末",
     "album": "Where the Breeze Still Blows",
     "styles": [],
     "release_date": "2026-07-31",
@@ -40266,6 +40564,27 @@
     ],
     "source_urls": [
       "https://postrocknation.com/albums/22508/where-the-breeze-still-blows",
+      "https://postrocknation.com/bands/2963/summer-fades-away",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Summer Fades Away时过夏末",
+    "album": "Where the Breeze Still Blows",
+    "styles": [],
+    "release_date": "2026-07-31",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-07-31"
+    ],
+    "source_ids": [
+      "postrocknation:70399"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70399/where-the-breeze-still-blows",
       "https://postrocknation.com/bands/2963/summer-fades-away",
       "https://postrocknation.com/page/release-archive"
     ],
@@ -41629,6 +41948,27 @@
     ],
     "source_urls": [
       "https://postrocknation.com/albums/38991/eliminate",
+      "https://postrocknation.com/bands/665/tenchio",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Tenchio",
+    "album": "Lame Man's Terms",
+    "styles": [],
+    "release_date": "2026-12-04",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-04"
+    ],
+    "source_ids": [
+      "postrocknation:70415"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70415/lame-mans-terms",
       "https://postrocknation.com/bands/665/tenchio",
       "https://postrocknation.com/page/release-archive"
     ],
@@ -46099,6 +46439,27 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "Through a Glass, Darkly",
+    "album": "Through a Glass, Darkly (Live at Blackheart)",
+    "styles": [],
+    "release_date": "2026-12-04",
+    "date_status": "reported",
+    "release_type": "live",
+    "date_candidates": [
+      "2026-12-04"
+    ],
+    "source_ids": [
+      "postrocknation:70411"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70411/through-a-glass-darkly-live-at-blackheart",
+      "https://postrocknation.com/bands/486/through-a-glass-darkly",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
     "year": 2025,
     "artist": "THRØSK",
     "album": "Signal Failure",
@@ -48909,6 +49270,27 @@
     "notes": ""
   },
   {
+    "year": 2026,
+    "artist": "Vaudlow Summer Fades Away时过夏末",
+    "album": "Get Together",
+    "styles": [],
+    "release_date": "2026-09-23",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-09-23"
+    ],
+    "source_ids": [
+      "postrocknation:22856"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/22856/get-together",
+      "https://postrocknation.com/bands/827/vaudlow",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
     "year": 2025,
     "artist": "Verbian",
     "album": "Fruta caída do mar",
@@ -49868,6 +50250,27 @@
     "source_urls": [
       "https://postrocknation.com/albums/22889/this-machine",
       "https://postrocknation.com/bands/3338/warrington-runcorn-new-town-development-plan",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Way For Nothing",
+    "album": "Le passage",
+    "styles": [],
+    "release_date": "2026-12-04",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-04"
+    ],
+    "source_ids": [
+      "postrocknation:70410"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70410/le-passage",
+      "https://postrocknation.com/bands/313/way-for-nothing",
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
@@ -51856,6 +52259,34 @@
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2025,
+    "artist": "yellow6",
+    "album": "Live at Bishops House 210325",
+    "styles": [
+      "ambient",
+      "drone",
+      "Leicester",
+      "minimalist",
+      "post-rock",
+      "shoegaze",
+      "soundscape"
+    ],
+    "release_date": "2025-04-06",
+    "date_status": "primary",
+    "release_type": "live",
+    "date_candidates": [
+      "2025-04-06"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://yellow6.bandcamp.com/album/live-at-bishops-house-210325",
+      "bandcamp:2922344237"
+    ],
+    "source_urls": [
+      "https://yellow6.bandcamp.com/album/live-at-bishops-house-210325"
+    ],
+    "notes": ""
   },
   {
     "year": 2026,
