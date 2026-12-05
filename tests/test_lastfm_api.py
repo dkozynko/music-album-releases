@@ -74,6 +74,27 @@ class LastfmAPITests(unittest.TestCase):
         self.assertNotIn(KEY, str(caught.exception))
         self.assertIn('10', str(caught.exception))
 
+    def test_http_403_preserves_distinction_between_key_errors_and_access_challenges(self):
+        cases = (
+            ({'Content-Type': 'application/json; charset=utf-8'},
+             json.dumps({'error': 10, 'message': KEY}).encode(), lastfm.InvalidAPIKey, 'error 10'),
+            ({'Content-Type': 'application/json'},
+             json.dumps({'error': '26', 'message': KEY}).encode(), lastfm.InvalidAPIKey, 'error 26'),
+            ({'Content-Type': 'text/html', 'cf-mitigated': 'challenge'},
+             f'<html>{KEY}</html>'.encode(), lastfm.Unavailable, 'Cloudflare challenge'),
+        )
+        for headers, body, exception, diagnosis in cases:
+            with self.subTest(diagnosis=diagnosis):
+                error = HTTPError('https://ws.audioscrobbler.com/2.0/?api_key='+KEY,
+                                  403, 'Forbidden', headers, io.BytesIO(body))
+                transport = Transport(error)
+                with self.assertRaises(exception) as caught:
+                    self.client(transport).get_tags('Example Act')
+                self.assertIn('HTTP 403', str(caught.exception))
+                self.assertIn(diagnosis, str(caught.exception))
+                self.assertNotIn(KEY, str(caught.exception))
+                self.assertEqual(len(transport.requests), 1)
+
     def test_rate_limit_is_retried_then_returns_valid_tags(self):
         transport = Transport({'error':29,'message':'Rate limit exceeded'}, payload())
         with patch('lastfm_api.time.sleep'):

@@ -11,6 +11,20 @@ from lastfm import InvalidAPIKey, Unavailable, artist_key, tag_list
 
 
 API_ROOT = 'https://ws.audioscrobbler.com/2.0/'
+KEY_ERRORS = {4: 'API access denied', 10: 'invalid API key', 26: 'suspended API key'}
+
+
+def http_error_code(response):
+    media_type = response.headers.get('Content-Type', '').split(';', 1)[0].strip().lower()
+    if media_type != 'application/json':
+        return None
+    try:
+        raw = response.read(4097)
+        payload = json.loads(raw) if len(raw) <= 4096 else None
+    except (ValueError, OSError, HTTPException):
+        return None
+    code = str(payload.get('error')) if isinstance(payload, dict) else ''
+    return int(code) if code.isascii() and code.isdigit() and len(code) <= 3 else None
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -48,12 +62,19 @@ class ArtistTagsClient:
                 except (ValueError, UnicodeError):
                     raise Unavailable('Last.fm API returned invalid JSON') from None
             except HTTPError as error:
-                status = error.code
-                retry_after = (error.headers or {}).get('Retry-After', '')
-                error.close()
-                if status == 401:
-                    raise InvalidAPIKey('Last.fm API key rejected (HTTP 401)') from None
-                failure = f'Last.fm API HTTP {status}'
+                with error:
+                    status = error.code
+                    headers = error.headers or {}
+                    retry_after = headers.get('Retry-After', '')
+                    failure = f'Last.fm API HTTP {status}'
+                    if status in {401, 403}:
+                        code = http_error_code(error) if headers else None
+                        if code in KEY_ERRORS:
+                            raise InvalidAPIKey(f'{failure} (error {code}: {KEY_ERRORS[code]})') from None
+                        if headers.get('cf-mitigated') == 'challenge':
+                            failure += ' (Cloudflare challenge)'
+                        elif status == 401:
+                            raise InvalidAPIKey(failure) from None
                 if status not in {429,500,502,503,504}:
                     raise Unavailable(failure) from None
                 if retry_after.isdigit() and len(retry_after) <= 4:
@@ -73,8 +94,8 @@ class ArtistTagsClient:
                 if not isinstance(code, (int, str)) or len(str(code)) > 3 or not str(code).isdigit():
                     raise Unavailable('Last.fm API returned an invalid error code')
                 code = int(code)
-                if code in {4,10,26}:
-                    raise InvalidAPIKey(f'Last.fm API key rejected (error {code})')
+                if code in KEY_ERRORS:
+                    raise InvalidAPIKey(f'Last.fm API key rejected (error {code}: {KEY_ERRORS[code]})')
                 if code in {6,7}:
                     raise ValueError(f'Last.fm API artist lookup failed (error {code})')
                 failure = f'Last.fm API error {code}'
