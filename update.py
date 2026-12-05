@@ -5,7 +5,7 @@ import argparse
 import base64
 import calendar
 import csv
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 import hashlib
 import html
@@ -41,6 +41,8 @@ LIST_FIELDS = {"styles", "lastfm_artist_tags", "date_candidates", "source_ids", 
 STATUSES = {"unknown", "reported", "primary", "corrected", "conflict"}
 NON_ALBUMS = {"ep", "single", "live", "compilation", "remix", "demo", "reissue", "excluded"}
 DISCOGS_STYLES = {"post-rock": "Post Rock", "post-metal": "Post-Metal"}
+BANDCAMP_DISCOVERY_DAYS = 90
+BANDCAMP_DISCOVERY_ALBUMS = 12
 
 
 def normalize_date(value):
@@ -398,7 +400,7 @@ class BandcampPage(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.data = None
         self.client_items = []
-        self.links = set()
+        self.links = []
         self.tags = []
         self.is_catalog = False
         self._tag = False
@@ -419,7 +421,7 @@ class BandcampPage(HTMLParser):
         if tag == "a":
             self._tag = "tag" in attrs.get("class", "").split()
             if "/album/" in attrs.get("href", ""):
-                self.links.add(attrs["href"])
+                self.links.append(attrs["href"])
 
     def handle_data(self, data):
         if self._tag and data.strip():
@@ -430,7 +432,7 @@ class BandcampPage(HTMLParser):
             self._tag = False
 
 
-def parse_bandcamp_catalog(document, url):
+def parse_bandcamp_catalog(document, url, *, limit=None):
     page = BandcampPage(document)
     if not page.is_catalog:
         # Bandcamp redirects a one-album artist's /music page straight to that album.
@@ -440,16 +442,18 @@ def parse_bandcamp_catalog(document, url):
             if urlsplit(candidate).hostname == urlsplit(url).hostname and urlsplit(candidate).path.startswith("/album/"):
                 return [candidate]
         raise ValueError("Bandcamp catalog markup missing (possibly a challenge/error page)")
-    links = page.links | {item["page_url"] for item in page.client_items
-                          if item.get("type") == "album" and item.get("page_url")}
-    output = set()
+    links = page.links + [item["page_url"] for item in page.client_items
+                          if item.get("type") == "album" and item.get("page_url")]
+    output = {}
     for link in links:
         try:
             candidate = bandcamp_url(urljoin(url, link))
         except ValueError:
             continue
         if urlsplit(candidate).path.startswith("/album/"):
-            output.add(candidate)
+            output[candidate] = None
+    if limit is not None:
+        return list(output)[:limit]
     return sorted(output)
 
 
@@ -468,6 +472,8 @@ def parse_bandcamp_album(document, url):
         kind = "ep"
     elif re.search(r"\blive\s*(?:@|at\b|in\b|from\b)", title, re.I) or "livealbum" in tags:
         kind = "live"
+    elif re.search(r"\bdemos?\b", title, re.I) or tags & {"demo", "demos"}:
+        kind = "demo"
     elif "compilation" in tags or normalized(current.get("artist") or data.get("artist", "")) in {"various", "variousartists"}:
         kind = "compilation"
     return {
@@ -1047,11 +1053,22 @@ def collect_sources(config, years, client, seeds, existing=()):
             except (ValueError, KeyError, TypeError) as error:
                 errors.append(f"MusicBrainz {year}: {error}")
     explicit = {bandcamp_url(v) for v in config.get("bandcamp_albums", [])}
+    catalogs = {}
+    for url in config.get("bandcamp_catalogs", []):
+        try:
+            catalogs[bandcamp_url(url)] = None
+        except ValueError as error:
+            errors.append(f"Bandcamp catalog {url}: {error}")
+    discovery_cutoff = (date.today() - timedelta(days=BANDCAMP_DISCOVERY_DAYS)).isoformat()
+    discovered = set()
     known_years = {}
     selected = list(rows) + [r for r in existing if int(r["year"]) in years]
     for row in selected:
         if row.get("release_type", "album") in NON_ALBUMS:
             continue
+        discover = (config.get("bandcamp_discovery", False) and
+                    (row.get("release_date") or "") >= discovery_cutoff and
+                    matches_genres(row.get("styles", []), genres))
         for url in row.get("source_urls", []):
             try:
                 url = bandcamp_url(url)
@@ -1060,12 +1077,17 @@ def collect_sources(config, years, client, seeds, existing=()):
             if urlsplit(url).path.startswith("/album/"):
                 explicit.add(url)
                 known_years[url] = int(row.get("year") or row["release_date"][:4])
+                if discover:
+                    discovered.add(urljoin(url, "/music"))
+    if config.get("bandcamp_discovery", False):
+        print(f"Bandcamp discovery: {len(discovered)} artist or label catalogs", file=sys.stderr, flush=True)
+    for url in sorted(discovered):
+        catalogs.setdefault(url, BANDCAMP_DISCOVERY_ALBUMS)
     albums = set(explicit)
-    for url in config.get("bandcamp_catalogs", []):
+    for url, limit in catalogs.items():
         try:
-            url = bandcamp_url(url)
-            albums.update(parse_bandcamp_catalog(client.get(url), url))
-        except (ValueError, KeyError, TypeError) as error:
+            albums.update(parse_bandcamp_catalog(client.get(url), url, limit=limit))
+        except (ValueError, KeyError, TypeError, OSError) as error:
             errors.append(f"Bandcamp catalog {url}: {error}")
     for index, url in enumerate(sorted(albums), 1):
         try:

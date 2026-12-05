@@ -1,5 +1,6 @@
 import json
 import unittest
+from datetime import date
 from urllib.parse import parse_qs, urlsplit
 
 from test_discogs import page, release, summary
@@ -119,6 +120,58 @@ class GenreTests(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["styles"], ["post-metal"])
+
+    def test_bandcamp_finds_new_tagged_albums_from_catalog_links_without_configured_labels(self):
+        m = updater()
+        today = date.today()
+        release_date = today.strftime("%d %b %Y") + " 00:00:00 GMT"
+        origin = "https://label.bandcamp.com"
+        known_url = origin + "/album/known"
+        metal_url = "https://new-band.bandcamp.com/album/metal"
+        unrelated_url = origin + "/album/unrelated"
+        existing = m.prepare({"year": today.year, "release_date": today.isoformat(),
+                              "artist": "Known Act", "album": "Known Album",
+                              "styles": ["Post Rock"], "source_urls": [known_url]})
+        fixture = bandcamp_document(release_date)
+        documents = {
+            known_url: fixture.replace("New Album", "Known Album"),
+            origin + "/music": (f'<ol id="music-grid"><a href="{metal_url}?from=label">Metal</a>'
+                                f'<a href="{unrelated_url}">Unrelated</a></ol>'),
+            metal_url: fixture.replace("123", "124").replace("New Album", "Metal Album").replace("post-rock", "post-metal"),
+            unrelated_url: fixture.replace("123", "125").replace("New Album", "Unrelated").replace("post-rock", "shoegaze"),
+        }
+        config = {"genres": GENRES, "musicbrainz": False, "bandcamp_discovery": True}
+        rows, errors = m.collect_sources(config, {today.year}, FixtureClient(documents), [], [existing])
+        self.assertEqual(errors, [])
+        self.assertEqual({row["album"] for row in rows}, {"Known Album", "Metal Album"})
+        imported = next(row for row in rows if row["album"] == "Metal Album")
+        self.assertEqual(imported["styles"], ["post-metal"])
+        self.assertEqual(imported["source_urls"], [metal_url])
+
+    def test_bandcamp_discovery_reads_a_bounded_set_in_storefront_order(self):
+        m = updater()
+        today = date.today()
+        origin = "https://label.bandcamp.com"
+        fixture = bandcamp_document(today.strftime("%d %b %Y") + " 00:00:00 GMT")
+        storefront_order = ["zzz", *(f"item-{number:02d}" for number in range(13))]
+        known_url = origin + "/album/known"
+        contents = "".join(f'<a href="/album/{slug}">{slug}</a>' for slug in storefront_order)
+        documents = {known_url: fixture, origin + "/music": f'<ol id="music-grid">{contents}</ol>'}
+        documents.update({f"{origin}/album/{slug}": fixture.replace("New Album", slug).replace("123", str(identifier))
+                          for identifier, slug in enumerate(storefront_order, 124)})
+        known = m.prepare({"year": today.year, "release_date": today.isoformat(),
+                           "artist": "Known Act", "album": "New Album",
+                           "styles": ["Post-Metal"], "source_urls": [known_url]})
+        rows, errors = m.collect_sources({"genres": GENRES, "bandcamp_discovery": True, "musicbrainz": False},
+                                        {today.year}, FixtureClient(documents), [], [known])
+        self.assertEqual(errors, [])
+        self.assertEqual({row["album"] for row in rows}, {"New Album", *storefront_order[:12]})
+
+    def test_bandcamp_discovery_excludes_demos_listed_in_the_album_format(self):
+        m = updater()
+        document = bandcamp_document("30 Oct 2026 00:00:00 GMT").replace("New Album", "Studio Demos")
+        row = m.parse_bandcamp_album(document, "https://example.bandcamp.com/album/studio-demos")
+        self.assertEqual(m.merge_catalog([row]), [])
 
     def test_sputnik_metal_listing_has_its_own_provenance_without_false_rock_tag(self):
         metal = BASE + "/newreleases.php?t=38"

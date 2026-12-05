@@ -7,6 +7,7 @@
   "reddit": true,
   "reddit_mode": "auto",
   "musicbrainz": true,
+  "bandcamp_discovery": true,
   "seed_file": "seeds.json",
   "bandcamp_catalogs": [
     "https://dunkrecords.bandcamp.com/music",
