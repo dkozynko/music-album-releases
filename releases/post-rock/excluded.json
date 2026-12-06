@@ -1693,6 +1693,26 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "After-Math",
+    "album": "I'm not going down without a fight",
+    "styles": [],
+    "release_date": "2026-12-03",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-03"
+    ],
+    "source_ids": [
+      "reddit-wiki:2026:6f386679a191455c"
+    ],
+    "source_urls": [
+      "https://after-mathlondon.bandcamp.com/track/im-not-going-down-without-a-fight",
+      "https://www.reddit.com/r/postrock/wiki/albums/2026/"
+    ],
+    "notes": ""
+  },
+  {
     "year": 2025,
     "artist": "After-Math",
     "album": "Let It Go",
@@ -4230,6 +4250,26 @@
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Asa's Mezzanine",
+    "album": "Whiteout",
+    "styles": [],
+    "release_date": "2026-12-04",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-04"
+    ],
+    "source_ids": [
+      "reddit-wiki:2026:5efda2537b134367"
+    ],
+    "source_urls": [
+      "https://asasmezzanine.bandcamp.com/track/whiteout",
+      "https://www.reddit.com/r/postrock/wiki/albums/2026/"
+    ],
+    "notes": ""
   },
   {
     "year": 2025,
@@ -7383,6 +7423,26 @@
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Breathe In. Asphyxiate.",
+    "album": "A Signal in the Silence",
+    "styles": [],
+    "release_date": "2026-12-01",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-01"
+    ],
+    "source_ids": [
+      "reddit-wiki:2026:1ecbee2eeb8b5247"
+    ],
+    "source_urls": [
+      "https://breatheinasphyxiate.bandcamp.com/track/a-signal-in-the-silence",
+      "https://www.reddit.com/r/postrock/wiki/albums/2026/"
+    ],
+    "notes": ""
   },
   {
     "year": 2025,
@@ -16301,6 +16361,26 @@
   },
   {
     "year": 2026,
+    "artist": "GOD IS AN ASTRONAUT",
+    "album": "Dreamless",
+    "styles": [],
+    "release_date": "2026-12-04",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-04"
+    ],
+    "source_ids": [
+      "reddit-wiki:2026:9d2b11b4ecb7b52f"
+    ],
+    "source_urls": [
+      "https://god-is-an-astronaut.bandcamp.com/track/dreamless",
+      "https://www.reddit.com/r/postrock/wiki/albums/2026/"
+    ],
+    "notes": ""
+  },
+  {
+    "year": 2026,
     "artist": "God Is An Astronaut",
     "album": "Frozen Twilight (2026)",
     "styles": [],
@@ -16398,6 +16478,27 @@
     ],
     "source_urls": [
       "https://goldenhymns.bandcamp.com/track/worn-round-yr-neck-2",
+      "https://www.reddit.com/r/postrock/wiki/albums/2026/"
+    ],
+    "notes": ""
+  },
+  {
+    "year": 2026,
+    "artist": "Goodbye, Kings",
+    "album": "T//T - Live In China",
+    "styles": [],
+    "release_date": "2026-12-04",
+    "date_status": "reported",
+    "release_type": "live",
+    "date_candidates": [
+      "2026-12-04"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://goodbyekings.bandcamp.com/album/t-t-live-in-china",
+      "reddit-wiki:2026:3797429d8b12a14b"
+    ],
+    "source_urls": [
+      "https://goodbyekings.bandcamp.com/album/t-t-live-in-china",
       "https://www.reddit.com/r/postrock/wiki/albums/2026/"
     ],
     "notes": ""
@@ -16628,6 +16729,26 @@
     ],
     "source_urls": [
       "https://www.reddit.com/r/postrock/wiki/albums/2025/"
+    ],
+    "notes": ""
+  },
+  {
+    "year": 2026,
+    "artist": "Grey Phase",
+    "album": "Rush",
+    "styles": [],
+    "release_date": "2026-12-05",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-05"
+    ],
+    "source_ids": [
+      "reddit-wiki:2026:014311129281f86c"
+    ],
+    "source_urls": [
+      "https://greyphase.bandcamp.com/track/rush",
+      "https://www.reddit.com/r/postrock/wiki/albums/2026/"
     ],
     "notes": ""
   },
@@ -19401,6 +19522,27 @@
   },
   {
     "year": 2026,
+    "artist": "iamaband",
+    "album": "the fall EP",
+    "styles": [],
+    "release_date": "2026-12-02",
+    "date_status": "reported",
+    "release_type": "ep",
+    "date_candidates": [
+      "2026-12-02"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://iamabandofficial.bandcamp.com/album/the-fall-ep",
+      "reddit-wiki:2026:0bf4aa23f880401f"
+    ],
+    "source_urls": [
+      "https://iamabandofficial.bandcamp.com/album/the-fall-ep",
+      "https://www.reddit.com/r/postrock/wiki/albums/2026/"
+    ],
+    "notes": ""
+  },
+  {
+    "year": 2026,
     "artist": "IAMONE",
     "album": "Drown With Me",
     "styles": [],
@@ -20967,6 +21109,26 @@
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "ISLAN",
+    "album": "Hermann",
+    "styles": [],
+    "release_date": "2026-11-15",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-11-15"
+    ],
+    "source_ids": [
+      "reddit-wiki:2026:da546c5483038457"
+    ],
+    "source_urls": [
+      "https://islan.bandcamp.com/track/hermann",
+      "https://www.reddit.com/r/postrock/wiki/albums/2026/"
+    ],
+    "notes": ""
   },
   {
     "year": 2026,
@@ -27211,6 +27373,26 @@
   },
   {
     "year": 2026,
+    "artist": "Meine Stille",
+    "album": "Graustein",
+    "styles": [],
+    "release_date": "2026-11-24",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-11-24"
+    ],
+    "source_ids": [
+      "reddit-wiki:2026:044252cf4e5951f9"
+    ],
+    "source_urls": [
+      "https://meinestille.bandcamp.com/track/graustein",
+      "https://www.reddit.com/r/postrock/wiki/albums/2026/"
+    ],
+    "notes": ""
+  },
+  {
+    "year": 2026,
     "artist": "Menhyr",
     "album": "Aqua Cunserva Dream",
     "styles": [],
@@ -29389,6 +29571,26 @@
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "New Skies",
+    "album": "Vesuv",
+    "styles": [],
+    "release_date": "2026-10-30",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-10-30"
+    ],
+    "source_ids": [
+      "reddit-wiki:2026:991956cc90049ee6"
+    ],
+    "source_urls": [
+      "https://new-skies.bandcamp.com/track/vesuv",
+      "https://www.reddit.com/r/postrock/wiki/albums/2026/"
+    ],
+    "notes": ""
   },
   {
     "year": 2026,
@@ -32597,6 +32799,26 @@
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "POST MAGRITT",
+    "album": "FAREWELL HUMAN",
+    "styles": [],
+    "release_date": "2026-11-27",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-11-27"
+    ],
+    "source_ids": [
+      "reddit-wiki:2026:ca25bad5bfe4baca"
+    ],
+    "source_urls": [
+      "https://postmagritt.bandcamp.com/track/farewell-human",
+      "https://www.reddit.com/r/postrock/wiki/albums/2026/"
+    ],
+    "notes": ""
   },
   {
     "year": 2026,
@@ -39061,6 +39283,27 @@
     ],
     "source_urls": [
       "https://musicbrainz.org/release-group/e61a6f6b-dd07-4ea7-87ba-a4141d58c2b1"
+    ],
+    "notes": ""
+  },
+  {
+    "year": 2026,
+    "artist": "Souvenirs to Forget",
+    "album": "Blessed Realm",
+    "styles": [],
+    "release_date": "2026-12-03",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-03"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://souvenirstoforget.bandcamp.com/album/blessed-realm-single",
+      "reddit-wiki:2026:1dccabc4702866b8"
+    ],
+    "source_urls": [
+      "https://souvenirstoforget.bandcamp.com/album/blessed-realm-single",
+      "https://www.reddit.com/r/postrock/wiki/albums/2026/"
     ],
     "notes": ""
   },
@@ -46450,6 +46693,27 @@
       "2026-12-04"
     ],
     "source_ids": [
+      "bandcamp-url:https://throughaglassdarklyforever.bandcamp.com/album/through-a-glass-darkly-live-at-blackheart",
+      "reddit-wiki:2026:62a399ebc5c5c578"
+    ],
+    "source_urls": [
+      "https://throughaglassdarklyforever.bandcamp.com/album/through-a-glass-darkly-live-at-blackheart",
+      "https://www.reddit.com/r/postrock/wiki/albums/2026/"
+    ],
+    "notes": ""
+  },
+  {
+    "year": 2026,
+    "artist": "Through a Glass, Darkly",
+    "album": "Through a Glass, Darkly (Live at Blackheart)",
+    "styles": [],
+    "release_date": "2026-12-04",
+    "date_status": "reported",
+    "release_type": "live",
+    "date_candidates": [
+      "2026-12-04"
+    ],
+    "source_ids": [
       "postrocknation:70411"
     ],
     "source_urls": [
@@ -50277,6 +50541,26 @@
   },
   {
     "year": 2026,
+    "artist": "Way For Nothing",
+    "album": "Le passage",
+    "styles": [],
+    "release_date": "2026-12-04",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-04"
+    ],
+    "source_ids": [
+      "reddit-wiki:2026:018ec70735607f68"
+    ],
+    "source_urls": [
+      "https://open.spotify.com/album/6PFX6om3mrT2gHbouTEDZm?si=Ebwn83iGTJSVZvCUpl5D8A",
+      "https://www.reddit.com/r/postrock/wiki/albums/2026/"
+    ],
+    "notes": ""
+  },
+  {
+    "year": 2026,
     "artist": "Weal",
     "album": "Eudaimonia",
     "styles": [],
@@ -51456,6 +51740,26 @@
     ],
     "source_urls": [
       "https://whenwavescollide.bandcamp.com/track/carnyx",
+      "https://www.reddit.com/r/postrock/wiki/albums/2026/"
+    ],
+    "notes": ""
+  },
+  {
+    "year": 2026,
+    "artist": "When Waves Collide",
+    "album": "Red Hill",
+    "styles": [],
+    "release_date": "2026-11-20",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-11-20"
+    ],
+    "source_ids": [
+      "reddit-wiki:2026:03728c439008f07f"
+    ],
+    "source_urls": [
+      "https://whenwavescollide.bandcamp.com/track/red-hill",
       "https://www.reddit.com/r/postrock/wiki/albums/2026/"
     ],
     "notes": ""
