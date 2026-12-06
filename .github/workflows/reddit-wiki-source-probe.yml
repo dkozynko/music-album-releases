@@ -1,6 +1,12 @@
 name: Check Reddit wiki source
 
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      old_reddit:
+        description: Check the wiki pages on old.reddit.com
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -14,6 +20,7 @@ jobs:
         year: [2025, 2026]
     env:
       WIKI_YEAR: ${{ matrix.year }}
+      OLD_REDDIT: ${{ inputs.old_reddit }}
     steps:
       - uses: actions/setup-python@v6
         with:
@@ -42,11 +49,22 @@ jobs:
           }"""
 
           year = os.environ['WIKI_YEAR']
-          url = f'https://www.reddit.com/r/postrock/wiki/albums/{year}/?show_source='
+          path = f'/r/postrock/wiki/albums/{year}/'
+          if os.environ.get('OLD_REDDIT') == 'true':
+              url = f'https://old.reddit.com{path}'
+          else:
+              url = f'https://www.reddit.com{path}?show_source='
           with sync_playwright() as playwright:
               browser = playwright.chromium.launch(channel='chrome', headless=True)
               page = browser.new_page()
               response = page.goto(url, wait_until='domcontentloaded', timeout=30_000)
+              request = response.request
+              while request.redirected_from is not None:
+                  request = request.redirected_from
+              initial_response = request.response()
+              initial_status = initial_response.status
+              if initial_response.url != response.url:
+                  print(f'{year}: HTTP {initial_status} {initial_response.url} (redirected)')
               status = response.status
               print(f'{year}: HTTP {status} {response.url}')
               if response.ok:
@@ -61,7 +79,7 @@ jobs:
           result = f'{year}: HTML release table {html}; Markdown release table {markdown}'
           print(result)
           with Path(os.environ['GITHUB_STEP_SUMMARY']).open('a') as summary:
-              summary.write('| Year | HTTP | HTML release table | Markdown release table |\n')
-              summary.write('| --- | --- | --- | --- |\n')
-              summary.write(f'| {year} | {status} | {html} | {markdown} |\n')
+              summary.write('| Year | Initial HTTP | Final HTTP | HTML release table | Markdown release table |\n')
+              summary.write('| --- | --- | --- | --- | --- |\n')
+              summary.write(f'| {year} | {initial_status} | {status} | {html} | {markdown} |\n')
           PY
