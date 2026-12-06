@@ -1,0 +1,67 @@
+name: Check Reddit wiki source
+
+on: workflow_dispatch
+
+permissions: {}
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        year: [2025, 2026]
+    env:
+      WIKI_YEAR: ${{ matrix.year }}
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install Playwright
+        run: python -m pip install 'playwright>=1.52,<2'
+      - name: Check HTTP status and release tables
+        run: |
+          python -u - <<'PY'
+          import os
+          from pathlib import Path
+
+          from playwright.sync_api import TimeoutError, sync_playwright
+
+          inspect_page = r"""() => {
+              const htmlTable = [...document.querySelectorAll('table')].some(table => {
+                  if (table.rows.length < 2) return false;
+                  const cells = [...table.rows[0].cells].map(cell => cell.textContent.trim().toLowerCase());
+                  return cells[0] === 'release date' && ['band', 'artist'].includes(cells[1]) &&
+                      cells[2]?.startsWith('album');
+              });
+              const sourceText = [document.body?.innerText ?? '',
+                  ...[...document.querySelectorAll('textarea')].map(field => field.value)].join('\n');
+              const markdownTable = /^[ \t]*\|?[ \t]*release date[ \t]*\|[ \t]*(?:band|artist)[ \t]*\|[ \t]*album[^\n]*\n[ \t]*\|?[ \t]*:?-{3,}[^\n]*\n[ \t]*\|?[^\n|]+\|[^\n|]+\|[^\n|]+/im;
+              return {htmlTable, markdownTable: markdownTable.test(sourceText)};
+          }"""
+
+          year = os.environ['WIKI_YEAR']
+          url = f'https://www.reddit.com/r/postrock/wiki/albums/{year}/?show_source='
+          with sync_playwright() as playwright:
+              browser = playwright.chromium.launch(channel='chrome', headless=True)
+              page = browser.new_page()
+              response = page.goto(url, wait_until='domcontentloaded', timeout=30_000)
+              status = response.status
+              print(f'{year}: HTTP {status} {response.url}')
+              if response.ok:
+                  try:
+                      page.wait_for_function(f'() => Object.values(({inspect_page})()).some(Boolean)', timeout=12_000)
+                  except TimeoutError:
+                      pass
+              tables = page.evaluate(inspect_page)
+
+          html = 'yes' if tables['htmlTable'] else 'no'
+          markdown = 'yes' if tables['markdownTable'] else 'no'
+          result = f'{year}: HTML release table {html}; Markdown release table {markdown}'
+          print(result)
+          with Path(os.environ['GITHUB_STEP_SUMMARY']).open('a') as summary:
+              summary.write('| Year | HTTP | HTML release table | Markdown release table |\n')
+              summary.write('| --- | --- | --- | --- |\n')
+              summary.write(f'| {year} | {status} | {html} | {markdown} |\n')
+          PY
