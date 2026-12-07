@@ -25,26 +25,29 @@ def tags_page(artist='Example Act', tags=('post-rock', 'ambient'), next_page=Non
 class LastfmTests(unittest.TestCase):
     def test_column_isolated_from_styles_and_survives_partial_album_refresh(self):
         m = updater()
-        rows = m.merge_catalog([observation(styles=['Post Rock'], lastfm_artist_tags=['ambient', 'post-rock'])])
+        rows = m.merge_catalog([observation(styles=['Post Rock'], lastfm_artist_tags=['ambient', 'post-rock'], lastfm_listeners=25)])
         self.assertEqual(rows[0].get('lastfm_artist_tags'), ['ambient', 'post-rock'])
         self.assertEqual(rows[0]['styles'], ['Post Rock'])
         refreshed = m.merge_catalog([observation(styles=['Drone'])], rows)
         self.assertEqual(refreshed[0]['lastfm_artist_tags'], ['ambient', 'post-rock'])
         self.assertEqual(refreshed[0]['styles'], ['Drone', 'Post Rock'])
+        self.assertEqual(refreshed[0]['lastfm_listeners'], 25)
+        self.assertEqual(m.merge_catalog([observation(lastfm_listeners=20)], refreshed)[0]['lastfm_listeners'], 20)
 
     def test_artist_change_does_not_keep_another_bands_tags(self):
         m = updater()
-        old = m.merge_catalog([observation(lastfm_artist_tags=['synthpop'])])
+        old = m.merge_catalog([observation(lastfm_artist_tags=['synthpop'], lastfm_listeners=20)])
         corrections = [{'artist': old[0]['artist'], 'album': old[0]['album'], 'canonical_artist': 'Different Band'}]
         rows = m.merge_catalog([], old, corrections)
         self.assertEqual(rows[0].get('lastfm_artist_tags'), [])
+        self.assertIsNone(rows[0]['lastfm_listeners'])
 
     def test_markdown_has_separate_escaped_lastfm_column(self):
         m = updater()
         rows = m.merge_catalog([observation(styles=['Post Rock'], lastfm_artist_tags=['ambient | drone & noise'])])
         document = m.render_markdown(2026, rows)
-        self.assertIn('<th nowrap align="left"><sub>Last.fm artist tags</sub></th><th nowrap align="left"><sub>Styles</sub></th>', document)
-        self.assertIn('<td nowrap><sub>ambient | drone &amp; noise</sub></td><td nowrap><sub>Post Rock</sub></td>', document)
+        self.assertIn('<th nowrap align="left"><sub>Last.fm artist tags</sub></th><th nowrap align="left"><sub>Last.fm listeners</sub></th>', document)
+        self.assertIn('<td nowrap><sub>ambient | drone &amp; noise</sub></td><td nowrap><sub>—</sub></td><td nowrap><sub>Post Rock</sub></td>', document)
 
     def test_csv_migrates_the_current_schema_without_losing_album_facts(self):
         m = updater()
@@ -106,6 +109,7 @@ class LastfmTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory); cache = root / 'cache'; output = root / 'output'
             lastfm.save_cache(cache, 'Example Act', ['ambient', 'post-rock'])
+            lastfm.save_cache(cache, 'Example Act', 12345, 'listeners')
             saved = m.merge_catalog([observation(artist='Example Act'), observation(artist='Example Act', album='Second Album')])
             with contextlib.redirect_stdout(io.StringIO()): m.write_catalog(output, saved, {2026})
             args = ['--year','2026','--lastfm-only','--offline','--cache-dir',str(cache),'--output-dir',str(output)]
@@ -117,8 +121,10 @@ class LastfmTests(unittest.TestCase):
                 self.assertEqual(first, {p.name:p.read_bytes() for p in output.iterdir()})
             rows = m.read_catalog(output)
             self.assertTrue(all(r['lastfm_artist_tags'] == ['ambient','post-rock'] for r in rows))
-            self.assertEqual([{k:v for k,v in r.items() if k != 'lastfm_artist_tags'} for r in rows],
-                             [{k:v for k,v in r.items() if k != 'lastfm_artist_tags'} for r in saved])
+            self.assertTrue(all(r['lastfm_listeners'] == 12345 for r in rows))
+            fields = {'lastfm_artist_tags', 'lastfm_listeners'}
+            self.assertEqual([{k:v for k,v in r.items() if k not in fields} for r in rows],
+                             [{k:v for k,v in r.items() if k not in fields} for r in saved])
 
     def test_failed_refresh_keeps_saved_tags_and_does_not_mix_styles(self):
         import lastfm

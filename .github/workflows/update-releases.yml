@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       lastfm_only:
-        description: Refresh Last.fm artist tags only
+        description: Refresh Last.fm artist tags and listener counts
         type: boolean
         default: false
       reddit_probe:

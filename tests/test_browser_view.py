@@ -51,7 +51,7 @@ class BrowserViewTests(unittest.TestCase):
             root = Path(directory)
             path = root / '2026.csv'
             with path.open('w', newline='') as stream:
-                writer = csv.DictWriter(stream, fieldnames=m.STYLE_FIRST_FIELDS)
+                writer = csv.DictWriter(stream, fieldnames=m.STYLE_FIRST_FIELDS, extrasaction='ignore')
                 writer.writeheader()
                 writer.writerow({key: json.dumps(value) if isinstance(value, list) else value for key, value in row.items()})
             saved = m.read_catalog(root)
@@ -60,18 +60,22 @@ class BrowserViewTests(unittest.TestCase):
             with path.open(newline='') as stream:
                 header = next(csv.reader(stream))
             self.assertLess(header.index('lastfm_artist_tags'), header.index('styles'))
+            self.assertEqual(header[header.index('lastfm_artist_tags') + 1], 'lastfm_listeners')
             for extension in ('md', 'html'):
                 document = path.with_suffix('.' + extension).read_text()
                 self.assertLess(document.index('Last.fm artist tags'), document.index('Styles'))
-                values = ('<td nowrap><sub>ambient, post-rock</sub></td><td nowrap><sub>Post Rock</sub></td>' if extension == 'md'
-                          else '<td nowrap>ambient, post-rock</td><td nowrap>Post Rock</td>')
+                values = ('<td nowrap><sub>ambient, post-rock</sub></td><td nowrap><sub>—</sub></td><td nowrap><sub>Post Rock</sub></td>'
+                          if extension == 'md' else '<td nowrap>ambient, post-rock</td><td nowrap>—</td><td nowrap>Post Rock</td>')
                 self.assertIn(values, document)
 
     def test_standalone_view_preserves_escaped_values_and_year_navigation(self):
         m = updater()
         row = m.merge_catalog([observation(artist='A < B', album='<script>not code</script>',
-                                          lastfm_artist_tags=['ambient & drone'])])[0]
+                                          lastfm_artist_tags=['ambient & drone'], lastfm_listeners='12345')])[0]
         document = m.render_html(2026, [row], {2025, 2026})
+        self.assertIn('Last.fm listeners', document)
+        self.assertIn('12,345', document)
+        self.assertIn('12,345', m.render_markdown(2026, [row]))
         self.assertNotIn('<script>', document)
         self.assertIn('A &lt; B', document)
         self.assertIn('&lt;script&gt;not code&lt;/script&gt;', document)

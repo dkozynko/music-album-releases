@@ -24,6 +24,10 @@ def payload(artist='Example Act', tags=('post-rock', 'ambient')):
                         '@attr': {'artist':artist}}}
 
 
+def artist_info(artist='Example Act', listeners='12345'):
+    return {'artist': {'name': artist, 'stats': {'listeners': listeners, 'playcount': '98989'}}}
+
+
 class Transport:
     def __init__(self, *responses):
         self.responses, self.requests = list(responses), []
@@ -195,7 +199,7 @@ class LastfmAPITests(unittest.TestCase):
         self.assertEqual(len(transport.requests), 2)
 
     def test_api_enrichment_updates_all_albums_once_and_caches_no_key(self):
-        transport = Transport(payload())
+        transport = Transport(payload(), artist_info())
         rows = [{'artist':'Example Act','year':2026,'styles':['Drone'],'lastfm_artist_tags':[]},
                 {'artist':'Example Act','year':2025,'styles':['Post Rock'],'lastfm_artist_tags':[]}]
         with tempfile.TemporaryDirectory() as directory:
@@ -204,24 +208,43 @@ class LastfmAPITests(unittest.TestCase):
                 errors = lastfm.enrich(rows, {2025,2026}, Path(directory))
             self.assertEqual(errors, [])
             self.assertEqual([r['lastfm_artist_tags'] for r in rows], [['ambient','post-rock']]*2)
+            self.assertEqual([r.get('lastfm_listeners') for r in rows], [12345, 12345])
             self.assertEqual([r['styles'] for r in rows], [['Drone'],['Post Rock']])
-            self.assertEqual(len(transport.requests), 1)
-            snapshot = next(Path(directory).rglob('*.json')).read_text()
-            self.assertNotIn(KEY, snapshot)
-            self.assertNotIn('api_key', snapshot)
+            self.assertEqual([parse_qs(urlsplit(req.full_url).query)['method'][0] for req in transport.requests],
+                             ['artist.getTopTags', 'artist.getInfo'])
+            for entry in Path(directory).rglob('*.json'):
+                self.assertNotIn(KEY, entry.read_text())
+                self.assertNotIn('api_key', entry.read_text())
             with patch.dict(os.environ, {'LASTFM_API_KEY':KEY}), patch('lastfm_api.build_opener', side_effect=AssertionError('Cache must avoid HTTP')):
                 self.assertEqual(lastfm.enrich(rows, {2025,2026}, Path(directory)), [])
 
+    def test_existing_tag_cache_fetches_listeners_from_exact_artist_only(self):
+        transport = Transport(artist_info('Another Act'))
+        rows = [{'artist': 'Example Act', 'year': 2026, 'lastfm_listeners': 7}]
+        with tempfile.TemporaryDirectory() as directory:
+            cache = Path(directory)
+            lastfm.save_cache(cache, 'Example Act', ['post-rock'])
+            with patch.dict(os.environ, {'LASTFM_API_KEY':KEY}), patch('lastfm_api.build_opener', return_value=transport):
+                errors = lastfm.enrich(rows, {2026}, cache)
+            self.assertEqual(len(errors), 1)
+            self.assertEqual(rows[0]['lastfm_listeners'], 7)
+            self.assertEqual(rows[0]['lastfm_artist_tags'], ['post-rock'])
+            params = parse_qs(urlsplit(transport.requests[0].full_url).query)
+            self.assertEqual(params['method'], ['artist.getInfo'])
+            self.assertEqual(params['autocorrect'], ['0'])
+
     def test_unknown_artist_does_not_stop_following_artist_and_preserves_tags(self):
-        transport = Transport({'error':6,'message':'Artist not found'}, payload('Band B'))
+        transport = Transport({'error':6,'message':'Artist not found'}, payload('Band B'),
+                              {'error':6,'message':'Artist not found'}, artist_info('Band B', '0'))
         rows = [{'artist':'Band A','year':2026,'lastfm_artist_tags':['saved']},
                 {'artist':'Band B','year':2026,'lastfm_artist_tags':[]}]
         with tempfile.TemporaryDirectory() as directory:
             with patch.dict(os.environ, {'LASTFM_API_KEY':KEY}), patch('lastfm_api.build_opener',return_value=transport), patch('lastfm_api.time.sleep'):
                 errors = lastfm.enrich(rows, {2026}, Path(directory))
-        self.assertEqual(len(errors), 1)
+        self.assertEqual(len(errors), 2)
         self.assertEqual(rows[0]['lastfm_artist_tags'], ['saved'])
         self.assertEqual(rows[1]['lastfm_artist_tags'], ['ambient','post-rock'])
+        self.assertEqual(rows[1]['lastfm_listeners'], 0)
 
     def test_key_error_does_not_launch_browser_or_repeat_for_every_artist(self):
         transport = Transport({'error':10,'message':KEY})

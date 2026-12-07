@@ -1,5 +1,6 @@
-"""Last.fm artist tags: official API when configured, public browser fallback."""
+"""Last.fm artist tags and listener counts."""
 
+from contextlib import contextmanager
 import hashlib
 import html
 from html.parser import HTMLParser
@@ -29,6 +30,11 @@ class InvalidAPIKey(Unavailable):
 
 def artist_key(artist):
     return ' '.join(unicodedata.normalize('NFKC', artist).split()).casefold()
+
+
+def listener_count(value):
+    text = str(value).strip() if type(value) in {int, str} else ''
+    return int(text) if re.fullmatch(r'[0-9]{1,15}', text) else None
 
 
 def artist_url(artist):
@@ -199,14 +205,16 @@ def read_artist(page, artist, timeout=20, *, render_timeout=None):
     return tag_list(tags)
 
 
-def cache_path(cache_dir, artist):
-    return Path(cache_dir) / 'lastfm-artists' / (hashlib.sha256(artist_key(artist).encode()).hexdigest() + '.json')
+def cache_path(cache_dir, artist, metric='tags'):
+    folder = 'lastfm-artists' if metric == 'tags' else 'lastfm-listeners'
+    return Path(cache_dir) / folder / (hashlib.sha256(artist_key(artist).encode()).hexdigest() + '.json')
 
 
-def save_cache(cache_dir, artist, tags):
-    path = cache_path(cache_dir, artist)
+def save_cache(cache_dir, artist, value, metric='tags'):
+    path = cache_path(cache_dir, artist, metric)
     path.parent.mkdir(parents=True, exist_ok=True)
-    payload = {'artist': artist, 'url': artist_url(artist), 'tags': tag_list(tags)}
+    value = tag_list(value) if metric == 'tags' else listener_count(value)
+    payload = {'artist': artist, 'url': artist_url(artist), metric: value}
     with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=path.parent, delete=False) as stream:
         temporary = Path(stream.name)
         json.dump(payload, stream, ensure_ascii=False)
@@ -216,65 +224,94 @@ def save_cache(cache_dir, artist, tags):
         temporary.unlink(missing_ok=True)
 
 
-def enrich(rows, years, cache_dir, offline=False, refresh=False):
-    artists = {artist_key(row['artist']): row['artist'] for row in rows if row['year'] in years}
-    results, pending, errors = {}, [], []
+def collect_metric(artists, cache_dir, metric, reader, errors, offline, refresh, interval=0):
+    description = 'tags' if metric == 'tags' else 'listener counts'
+    normalize = tag_list if metric == 'tags' else listener_count
+    results, pending = {}, []
     for key, artist in sorted(artists.items()):
-        path = cache_path(cache_dir, artist)
+        path = cache_path(cache_dir, artist, metric)
         try:
             snapshot = json.loads(path.read_text(encoding='utf-8'))
             if artist_key(snapshot['artist']) != key or snapshot['url'] != artist_url(snapshot['artist']):
                 raise ValueError('Cached Last.fm artist identity differs')
-            cached = tag_list(snapshot['tags'])
-            if offline or not refresh and time.time() - path.stat().st_mtime < 86400:
+            cached = normalize(snapshot[metric])
+            if cached is not None and (offline or not refresh and time.time() - path.stat().st_mtime < 86400):
                 results[key] = cached
                 continue
         except (OSError, ValueError, KeyError, TypeError):
             pass
-        if offline:
-            errors.append(f'Last.fm artist {artist}: no valid cached artist tags; kept previous tags')
-        else:
+        if reader is not None:
             pending.append((key, artist))
-    def collect(reader, interval):
-        failures = 0
-        for index, (key, artist) in enumerate(pending):
-            detail = ''
-            try:
-                tags = reader(artist)
-                save_cache(cache_dir, artist, tags)
-                results[key] = tags
-                detail = f'; {artist}: {len(tags)} tags'
-                failures = 0
-            except (ValueError, OSError) as error:
-                errors.append(f'Last.fm artist {artist}: {error}; kept previous tags')
-                detail = f'; {artist}: {error}'
-                if isinstance(error, InvalidAPIKey):
-                    print('Last.fm: API key rejected; stopped artist refresh', file=sys.stderr, flush=True)
-                    break
-                failures = failures + 1 if isinstance(error, Unavailable) else 0
-            print(f'Last.fm: checked {index + 1}/{len(pending)} artists{detail}', file=sys.stderr, flush=True)
-            if failures >= 3:
-                errors.append(f'Last.fm: stopped after 3 service failures; kept previous tags for {len(pending) - index - 1} remaining artists')
-                break
-            if interval:
-                time.sleep(interval)
+        elif offline and metric == 'tags':
+            errors.append(f'Last.fm artist {artist}: no valid cached artist tags; kept previous tags')
+    if not pending:
+        return results, True
 
-    if pending:
-        api_key = os.environ.get('LASTFM_API_KEY', '').strip()
-        try:
-            if api_key:
-                from lastfm_api import ArtistTagsClient
-                print('Last.fm: using artist.getTopTags API', file=sys.stderr, flush=True)
-                collect(ArtistTagsClient(api_key).get_tags, 0)
-            else:
-                from reddit_browser import RedditBrowser
-                with tempfile.TemporaryDirectory(prefix='music-album-releases-lastfm-') as profile:
-                    with RedditBrowser(profile, headless=True) as browser:
-                        collect(lambda artist: read_artist(browser.page, artist), 1.1)
-        except (ValueError, OSError) as error:
-            errors.append(f'Last.fm source: {error}; kept previous artist tags')
+    try:
+        with reader() as fetch:
+            failures = 0
+            for index, (key, artist) in enumerate(pending):
+                try:
+                    value = fetch(artist)
+                    save_cache(cache_dir, artist, value, metric)
+                    results[key] = value
+                    detail = f'{len(value)} tags' if metric == 'tags' else f'{value} listeners'
+                    failures = 0
+                except (ValueError, OSError) as error:
+                    errors.append(f'Last.fm artist {artist}: {error}; kept previous {description}')
+                    detail = str(error)
+                    if isinstance(error, InvalidAPIKey):
+                        print('Last.fm: API key rejected; stopped artist refresh', file=sys.stderr, flush=True)
+                        return results, False
+                    failures = failures + 1 if isinstance(error, Unavailable) else 0
+                print(f'Last.fm: checked {index + 1}/{len(pending)} artists; {artist}: {detail}', file=sys.stderr, flush=True)
+                if failures >= 3:
+                    errors.append(f'Last.fm: stopped after 3 service failures; kept previous {description} for {len(pending) - index - 1} remaining artists')
+                    return results, False
+                if interval:
+                    time.sleep(interval)
+    except (ValueError, OSError) as error:
+        errors.append(f'Last.fm source: {error}; kept previous artist {description}')
+        return results, False
+    return results, True
+
+
+@contextmanager
+def browser_tags():
+    from reddit_browser import RedditBrowser
+    with tempfile.TemporaryDirectory(prefix='music-album-releases-lastfm-') as profile:
+        with RedditBrowser(profile, headless=True) as browser:
+            yield lambda artist: read_artist(browser.page, artist)
+
+
+def enrich(rows, years, cache_dir, offline=False, refresh=False):
+    artists = {artist_key(row['artist']): row['artist'] for row in rows if row['year'] in years}
+    errors = []
+    api_key = os.environ.get('LASTFM_API_KEY', '').strip()
+    client = None
+
+    @contextmanager
+    def api_reader(method, read):
+        nonlocal client
+        if client is None:
+            from lastfm_api import ArtistTagsClient
+            client = ArtistTagsClient(api_key)
+        print(f'Last.fm: using {method} API', file=sys.stderr, flush=True)
+        yield getattr(client, read)
+
+    tag_reader = None
+    if not offline:
+        tag_reader = (lambda: api_reader('artist.getTopTags', 'get_tags')) if api_key else browser_tags
+    tags, available = collect_metric(artists, cache_dir, 'tags', tag_reader, errors, offline, refresh,
+                                     interval=1.1 if tag_reader is browser_tags else 0)
+    listeners_reader = None
+    if not offline and api_key and available:
+        listeners_reader = lambda: api_reader('artist.getInfo', 'get_listeners')
+    listeners, _ = collect_metric(artists, cache_dir, 'listeners', listeners_reader, errors, offline, refresh)
     for row in rows:
         key = artist_key(row['artist'])
-        if key in results:
-            row['lastfm_artist_tags'] = list(results[key])
+        if key in tags:
+            row['lastfm_artist_tags'] = list(tags[key])
+        if key in listeners:
+            row['lastfm_listeners'] = listeners[key]
     return errors

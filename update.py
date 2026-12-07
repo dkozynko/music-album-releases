@@ -26,14 +26,15 @@ from urllib.parse import urlencode, urljoin, urlsplit, urlunsplit, quote
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 
-from lastfm import artist_key as lastfm_artist_key, tag_list as lastfm_tag_list
+from lastfm import artist_key as lastfm_artist_key, listener_count, tag_list as lastfm_tag_list
 
 
 ROOT = Path(__file__).resolve().parent
 USER_AGENT = "music-album-releases/0.1 (https://github.com/dkozynko/music-album-releases)"
-FIELDS = ["id", "year", "artist", "album", "lastfm_artist_tags", "styles", "release_date", "added_date", "date_status",
-          "release_type", "date_candidates", "source_ids", "source_urls", "notes"]
-STYLE_FIRST_FIELDS = FIELDS.copy()
+TAGS_FIRST_FIELDS = ["id", "year", "artist", "album", "lastfm_artist_tags", "styles", "release_date", "added_date",
+                     "date_status", "release_type", "date_candidates", "source_ids", "source_urls", "notes"]
+FIELDS = [*TAGS_FIRST_FIELDS[:5], "lastfm_listeners", *TAGS_FIRST_FIELDS[5:]]
+STYLE_FIRST_FIELDS = TAGS_FIRST_FIELDS.copy()
 STYLE_FIRST_FIELDS[4:6] = ["styles", "lastfm_artist_tags"]
 PREVIOUS_FIELDS = [field for field in STYLE_FIRST_FIELDS if field != "added_date"]
 STYLE_FIELDS = [field for field in PREVIOUS_FIELDS if field != "lastfm_artist_tags"]
@@ -153,6 +154,7 @@ def prepare(record):
         raise ValueError(f"Unknown release type: {row['release_type']}")
     row["styles"] = style_list(string_list(row.get("styles", [])) + string_list(row.get("tags", [])))
     row["lastfm_artist_tags"] = lastfm_tag_list(row.get("lastfm_artist_tags", []))
+    row["lastfm_listeners"] = listener_count(row.get("lastfm_listeners"))
     row["source_ids"] = sorted({v for v in string_list(row.get("source_ids", []))
                                 if v.partition(":")[2] and v.partition(":")[2] not in {"0", "null", "None"}})
     row["source_urls"] = sorted({checked_url(v) for v in string_list(row.get("source_urls", []))})
@@ -199,6 +201,7 @@ def apply_corrections(row, corrections):
         artist = correction.get("canonical_artist", row["artist"])
         if lastfm_artist_key(artist) != lastfm_artist_key(row["artist"]):
             row["lastfm_artist_tags"] = []
+            row["lastfm_listeners"] = None
         row["artist"] = artist
         row["album"] = correction.get("canonical_album", row["album"])
         if "canonical_artist" in correction or "canonical_album" in correction:
@@ -327,13 +330,15 @@ def merge_catalog(observations, existing=(), corrections=(), *, added_on=None):
             key = album_key(preferred["artist"], preferred["album"]) + "\0" + str(suffix)
             identifier = "pr_" + hashlib.sha256(key.encode()).hexdigest()[:16]
         assigned_ids.add(identifier)
+        lastfm_artist = lastfm_artist_key(preferred["artist"])
+        artist_rows = [r for r in group if lastfm_artist_key(r["artist"]) == lastfm_artist]
         output.append({
             "id": identifier, "year": int(value[:4]) if value else preferred["year"],
             "artist": preferred["artist"], "album": preferred["album"],
             "styles": style_list([v for r in group for v in r["styles"]]),
-            "lastfm_artist_tags": lastfm_tag_list([v for r in group
-                if lastfm_artist_key(r["artist"]) == lastfm_artist_key(preferred["artist"])
-                for v in r["lastfm_artist_tags"]]),
+            "lastfm_artist_tags": lastfm_tag_list([v for r in artist_rows for v in r["lastfm_artist_tags"]]),
+            "lastfm_listeners": next((r["lastfm_listeners"] for r in reversed(artist_rows)
+                                      if r["lastfm_listeners"] is not None), None),
             "release_date": value, "date_status": status, "release_type": "album",
             "added_date": min((r["added_date"] for r in group if r["added_date"]),
                               default="" if any(r.get("_saved") for r in group) else added_on),
@@ -1320,7 +1325,7 @@ def read_catalog(output_dir):
     for path in sorted(output_dir.glob("[0-9][0-9][0-9][0-9].csv")):
         with path.open(encoding="utf-8", newline="") as stream:
             reader = csv.DictReader(stream)
-            if reader.fieldnames not in (FIELDS, STYLE_FIRST_FIELDS, PREVIOUS_FIELDS, STYLE_FIELDS, LEGACY_FIELDS):
+            if reader.fieldnames not in (FIELDS, TAGS_FIRST_FIELDS, STYLE_FIRST_FIELDS, PREVIOUS_FIELDS, STYLE_FIELDS, LEGACY_FIELDS):
                 raise ValueError(f"Unexpected CSV columns in {path}; use --input to import other formats")
             rows.extend(prepare(r) for r in reader)
     return rows
@@ -1397,7 +1402,8 @@ def retained_exclusions(existing, observations):
         if row["release_type"] not in NON_ALBUMS:
             continue
         key = (album_key(row["artist"], row["album"]), row["release_type"], tuple(row["source_ids"]))
-        records[key] = {field: row[field] for field in FIELDS if field not in {"id", "lastfm_artist_tags", "added_date"}}
+        records[key] = {field: row[field] for field in FIELDS
+                        if field not in {"id", "lastfm_artist_tags", "lastfm_listeners", "added_date"}}
     return [records[key] for key in sorted(records)]
 
 
@@ -1413,7 +1419,7 @@ def source_link(url):
     return f'<a href="{href}">{table_text(name)}</a>'
 
 
-TABLE_HEADINGS = ["Date", "Added", "Release", "Last.fm artist tags", "Styles", "Date status", "Sources", "Notes"]
+TABLE_HEADINGS = ["Date", "Added", "Release", "Last.fm artist tags", "Last.fm listeners", "Styles", "Date status", "Sources", "Notes"]
 RELEASE_PREVIEW_LENGTH = 40
 
 
@@ -1434,8 +1440,10 @@ def album_table_row(row, compact=False, small_text=False):
     artist = row["artist"].replace("\r", " ").replace("\n", " ")
     album = row["album"].replace("\r", " ").replace("\n", " ")
     release = f"{artist} — {album}"
+    listeners = listener_count(row.get("lastfm_listeners"))
     cells = [row["release_date"] or "Unresolved", row.get("added_date") or "—", release,
              ", ".join(lastfm_tag_list(row.get("lastfm_artist_tags", []))) or "—",
+             f"{listeners:,}" if listeners is not None else "—",
              ", ".join(style_list(row.get("styles", []))) or "—", row["date_status"]]
     links = " ".join(source_link(u) for u in string_list(row["source_urls"]))
     values = [*(table_text(v) for v in cells), links, table_text(row["notes"])]
@@ -1468,7 +1476,7 @@ def render_markdown(year, rows):
              "Generated from the CSV. An evolving catalog, not an exhaustive census.", "",
              "Each album stays on one line; scroll tables horizontally to see all columns and tags.", "",
              "Added is the first date recorded in this catalog (UTC), independent of the release date; — means unknown.", "",
-             "Artist tags are supplied by [Last.fm](https://www.last.fm) and describe the artist, not the album.", "",
+             "Artist tags and listener counts are supplied by [Last.fm](https://www.last.fm).", "",
              "Dates stay partial when the day/month is unknown. Future dates are announced releases and may change.", "",
              "Date status: **primary** = artist/label page; **reported** = catalog; **corrected** = sourced manual correction; **conflict** = sources disagree.", ""]
     for month, selected in month_groups(year, rows):
@@ -1523,7 +1531,7 @@ def main(argv=None):
     parser.add_argument("--offline", action="store_true", help="Use cached source data only; no browser or network")
     parser.add_argument("--refresh", action="store_true", help="Ignore the 24-hour source cache lifetime")
     parser.add_argument("--render-only", action="store_true", help="Regenerate Markdown and browser HTML from CSV without changing CSV")
-    parser.add_argument("--lastfm-only", action="store_true", help="Refresh Last.fm artist tags on saved albums without fetching release sources")
+    parser.add_argument("--lastfm-only", action="store_true", help="Refresh Last.fm artist tags and listeners on saved albums without fetching release sources")
     parser.add_argument("--reddit-browser", action="store_true", help="Read Reddit wiki with headless Chrome instead of the API")
     parser.add_argument("--reddit-wiki", action="append", default=[], metavar="YEAR=HTML",
                         help="Backfill from a saved public release wiki table, without fetching other sources. Repeat for more years.")

@@ -1,4 +1,4 @@
-"""Read public artist tags through Last.fm's official API."""
+"""Read public artist metadata through Last.fm's official API."""
 
 import json
 from http.client import HTTPException
@@ -7,7 +7,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from lastfm import InvalidAPIKey, Unavailable, artist_key, tag_list
+from lastfm import InvalidAPIKey, Unavailable, artist_key, listener_count, tag_list
 
 
 API_ROOT = 'https://ws.audioscrobbler.com/2.0/'
@@ -47,7 +47,26 @@ class ArtistTagsClient:
         self.last_request = None
 
     def get_tags(self, artist):
-        url = API_ROOT + '?' + urlencode({'method':'artist.getTopTags', 'artist':artist,
+        tags = self.parse_tags(self.get('artist.getTopTags', artist), artist)
+        if any(self.api_key in tag for tag in tags):
+            raise Unavailable('Last.fm API returned invalid public tag data')
+        return tags
+
+    def get_listeners(self, artist):
+        info = self.get('artist.getInfo', artist).get('artist')
+        if not isinstance(info, dict) or not isinstance(info.get('name'), str):
+            raise Unavailable('Last.fm API listener artist identity is missing')
+        if artist_key(info['name']) != artist_key(artist):
+            raise ValueError('Last.fm API returned a different artist')
+        stats = info.get('stats')
+        number = stats.get('listeners') if isinstance(stats, dict) else None
+        listeners = listener_count(number)
+        if listeners is None or self.api_key in str(number):
+            raise Unavailable('Last.fm API listener count is missing or invalid')
+        return listeners
+
+    def get(self, method, artist):
+        url = API_ROOT + '?' + urlencode({'method':method, 'artist':artist,
             'autocorrect':0, 'format':'json', 'api_key':self.api_key})
         failure = 'Last.fm API request failed'
         for attempt in range(3):
@@ -92,10 +111,7 @@ class ArtistTagsClient:
                     raise Unavailable('Last.fm API response is not an object')
                 code = payload.get('error')
                 if code is None:
-                    tags = self.parse_tags(payload, artist)
-                    if any(self.api_key in tag for tag in tags):
-                        raise Unavailable('Last.fm API returned invalid public tag data')
-                    return tags
+                    return payload
                 if not isinstance(code, (int, str)) or len(str(code)) > 3 or not str(code).isdigit():
                     raise Unavailable('Last.fm API returned an invalid error code')
                 code = int(code)
