@@ -1,5 +1,7 @@
 import csv
 import json
+import re
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 import tempfile
@@ -64,9 +66,25 @@ class BrowserViewTests(unittest.TestCase):
             for extension in ('md', 'html'):
                 document = path.with_suffix('.' + extension).read_text()
                 self.assertLess(document.index('Last.fm artist tags'), document.index('Styles'))
-                values = ('<td nowrap><sub>ambient, post-rock</sub></td><td nowrap><sub>—</sub></td><td nowrap><sub>Post Rock</sub></td>'
-                          if extension == 'md' else '<td nowrap>ambient, post-rock</td><td nowrap>—</td><td nowrap>Post Rock</td>')
-                self.assertIn(values, document)
+                self.assertIn('ambient, post-rock', document)
+                self.assertIn('Post Rock', document)
+
+    def test_long_lastfm_tags_have_a_short_markdown_preview_and_keep_the_full_value(self):
+        m = updater()
+        tags = ['ambient', 'a very long tag with "quotes" & <brackets> and many more words than fit in the table']
+        row = m.merge_catalog([observation(lastfm_artist_tags=tags)])[0]
+        full = ', '.join(row['lastfm_artist_tags'])
+        markdown = m.render_markdown(2026, [row])
+        escaped = re.search(r'<span title="([^"]*a very long tag[^"]*)">([^<]*)</span>', markdown)
+        self.assertIsNotNone(escaped)
+        self.assertEqual(unescape(escaped[1]), full)
+        self.assertLessEqual(len(unescape(escaped[2])), 50)
+        self.assertTrue(escaped[2].endswith('…'))
+        html = m.render_html(2026, [row])
+        span = re.search(r'<span class="lastfm-tags" title="([^"]*)">([^<]*)</span>', html)
+        self.assertIsNotNone(span)
+        self.assertEqual(unescape(span[1]), full)
+        self.assertEqual(unescape(span[2]), full)
 
     def test_standalone_view_preserves_escaped_values_and_year_navigation(self):
         m = updater()
