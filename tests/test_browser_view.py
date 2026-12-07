@@ -69,22 +69,29 @@ class BrowserViewTests(unittest.TestCase):
                 self.assertIn('ambient, post-rock', document)
                 self.assertIn('Post Rock', document)
 
-    def test_long_lastfm_tags_have_a_short_markdown_preview_and_keep_the_full_value(self):
+    def test_long_tags_and_styles_have_a_markdown_preview_and_keep_the_full_value(self):
         m = updater()
-        tags = ['ambient', 'a very long tag with "quotes" & <brackets> and many more words than fit in the table']
-        row = m.merge_catalog([observation(lastfm_artist_tags=tags)])[0]
-        full = ', '.join(row['lastfm_artist_tags'])
+        suffix = ' with "quotes" & <brackets> and many more words than fit in the table with the other columns on screen'
+        tags = ['ambient', 'a very long tag' + suffix]
+        styles = ['Post Rock', 'a very long style' + suffix]
+        row = m.merge_catalog([observation(lastfm_artist_tags=tags, styles=styles)])[0]
         markdown = m.render_markdown(2026, [row])
-        escaped = re.search(r'<span title="([^"]*a very long tag[^"]*)">([^<]*)</span>', markdown)
-        self.assertIsNotNone(escaped)
-        self.assertEqual(unescape(escaped[1]), full)
-        self.assertLessEqual(len(unescape(escaped[2])), 50)
-        self.assertTrue(escaped[2].endswith('…'))
         html = m.render_html(2026, [row])
-        span = re.search(r'<span class="lastfm-tags" title="([^"]*)">([^<]*)</span>', html)
-        self.assertIsNotNone(span)
-        self.assertEqual(unescape(span[1]), full)
-        self.assertEqual(unescape(span[2]), full)
+        for field, phrase, css_class in (('lastfm_artist_tags', 'a very long tag', 'lastfm-tags'),
+                                         ('styles', 'a very long style', 'style-tags')):
+            with self.subTest(field=field):
+                full = ', '.join(row[field])
+                escaped = re.search(rf'<span title="([^"]*{phrase}[^"]*)">([^<]*)</span>', markdown)
+                self.assertIsNotNone(escaped)
+                self.assertEqual(unescape(escaped[1]), full)
+                visible = unescape(escaped[2])
+                self.assertGreater(len(visible), 50)
+                self.assertLessEqual(len(visible), 100)
+                self.assertTrue(visible.endswith('…'))
+                span = re.search(rf'<span class="{css_class}" title="([^"]*)">([^<]*)</span>', html)
+                self.assertIsNotNone(span)
+                self.assertEqual(unescape(span[1]), full)
+                self.assertEqual(unescape(span[2]), full)
 
     def test_standalone_view_preserves_escaped_values_and_year_navigation(self):
         m = updater()

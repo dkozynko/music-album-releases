@@ -1421,7 +1421,7 @@ def source_link(url):
 
 TABLE_HEADINGS = ["Date", "Added", "Release", "Last.fm artist tags", "Last.fm listeners", "Styles", "Date status", "Sources", "Notes"]
 RELEASE_PREVIEW_LENGTH = 40
-LASTFM_TAGS_PREVIEW_LENGTH = 50
+TAG_PREVIEW_LENGTH = 100
 
 
 def clipped(value, limit):
@@ -1446,11 +1446,11 @@ def album_table_row(row, compact=False, small_text=False):
     album = row["album"].replace("\r", " ").replace("\n", " ")
     release = f"{artist} — {album}"
     tags = ", ".join(lastfm_tag_list(row.get("lastfm_artist_tags", [])))
+    styles = ", ".join(style_list(row.get("styles", [])))
     listeners = listener_count(row.get("lastfm_listeners"))
     cells = [row["release_date"] or "Unresolved", row.get("added_date") or "—", release,
-             tags or "—",
-             f"{listeners:,}" if listeners is not None else "—",
-             ", ".join(style_list(row.get("styles", []))) or "—", row["date_status"]]
+             tags or "—", f"{listeners:,}" if listeners is not None else "—",
+             styles or "—", row["date_status"]]
     links = " ".join(source_link(u) for u in string_list(row["source_urls"]))
     values = [*(table_text(v) for v in cells), links, table_text(row["notes"])]
     preview = release
@@ -1462,10 +1462,11 @@ def album_table_row(row, compact=False, small_text=False):
         preview = clipped(artist, artist_limit) + " — " + clipped(album, album_limit)
     identity_class = ' class="identity"' if compact else ''
     values[2] = f'<span{identity_class} title="{html.escape(release, quote=True)}">{table_text(preview)}</span>'
-    if tags and (compact or len(tags) > LASTFM_TAGS_PREVIEW_LENGTH):
-        tags_class = ' class="lastfm-tags"' if compact else ''
-        tags_preview = tags if compact else clipped(tags, LASTFM_TAGS_PREVIEW_LENGTH)
-        values[3] = f'<span{tags_class} title="{html.escape(tags, quote=True)}">{table_text(tags_preview)}</span>'
+    for column, text, css_class in ((3, tags, "lastfm-tags"), (5, styles, "style-tags")):
+        if text and (compact or len(text) > TAG_PREVIEW_LENGTH):
+            span_class = f' class="{css_class}"' if compact else ''
+            preview = text if compact else clipped(text, TAG_PREVIEW_LENGTH)
+            values[column] = f'<span{span_class} title="{html.escape(text, quote=True)}">{table_text(preview)}</span>'
     if small_text:
         values = [f"<sub>{value}</sub>" for value in values]
     return "<tr>" + "".join(f"<td nowrap>{value}</td>" for value in values) + "</tr>"
@@ -1482,7 +1483,7 @@ def render_markdown(year, rows):
     lines = [f"# Post-rock / post-metal albums — {year}", "", f"{len(rows)} albums. [Download CSV]({year}.csv).", "",
              f"[Open compact browser view](https://dkozynko.github.io/music-album-releases/releases/post-rock/{year:04d}.html).", "",
              "Generated from the CSV. An evolving catalog, not an exhaustive census.", "",
-             "Each album stays on one line. Hover over shortened Last.fm tags or download the CSV for the full list.", "",
+             "Each album stays on one line. Hover over shortened Last.fm tags or styles for the full list.", "",
              "Added is the first date recorded in this catalog (UTC), independent of the release date; — means unknown.", "",
              "Artist tags and listener counts are supplied by [Last.fm](https://www.last.fm).", "",
              "Dates stay partial when the day/month is unknown. Future dates are announced releases and may change.", "",

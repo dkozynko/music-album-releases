@@ -6,7 +6,7 @@ from html import escape
 CSS = """
 :root { color-scheme: light dark; --bg: #fff; --fg: #20242a; --muted: #59636e;
   --line: #d8dee5; --stripe: #f5f7fa; --accent: #075bc4;
-  --date-width: 92px; --release-width: 300px; --lastfm-tags-width: 300px; }
+  --date-width: 92px; --release-width: 300px; --tag-column-width: 600px; }
 @media (prefers-color-scheme: dark) {
   :root { --bg: #171b21; --fg: #e2e7ed; --muted: #a6b1be;
     --line: #38414c; --stripe: #20262e; --accent: #83bcff; }
@@ -34,10 +34,11 @@ thead th:nth-child(1), tbody td:nth-child(1) { left: 0; min-width: var(--date-wi
 thead th:nth-child(2), tbody td:nth-child(2) { left: var(--date-width); min-width: var(--date-width); }
 thead th:nth-child(3), tbody td:nth-child(3) { left: calc(2 * var(--date-width));
   width: var(--release-width); min-width: var(--release-width); max-width: var(--release-width); }
-.identity, .lastfm-tags { display: block; overflow: hidden; text-overflow: ellipsis; }
+.identity, .lastfm-tags, .style-tags { display: block; overflow: hidden; text-overflow: ellipsis; }
 td:nth-child(3) .identity { width: calc(var(--release-width) - 14px); }
-thead th:nth-child(4), tbody td:nth-child(4) { max-width: var(--lastfm-tags-width); }
-.lastfm-tags { max-width: calc(var(--lastfm-tags-width) - 14px); }
+thead th:is(:nth-child(4), :nth-child(6)), tbody td:is(:nth-child(4), :nth-child(6)) {
+  max-width: var(--tag-column-width); }
+.lastfm-tags, .style-tags { max-width: calc(var(--tag-column-width) - 14px); }
 tbody tr:nth-child(even) td { background: var(--stripe); }
 tbody tr:hover td { background: var(--line); }
 .month th { padding-top: 10px; padding-bottom: 6px; background: var(--stripe); }
@@ -62,7 +63,7 @@ def render(year, month_rows, headings, years):
              f' <span>{count:,} albums</span> <a href="{year:04d}.csv" download>Download CSV</a>' +
              f' <a href="{year:04d}.md">Markdown</a></nav>',
              '<p>Added = first recorded date in this catalog (UTC). '
-             'Hover over Last.fm artist tags or download the CSV for the full list.</p>', '</header>',
+             'Hover over Last.fm artist tags or styles for the full list.</p>', '</header>',
              '<main class="table-scroll" tabindex="0" aria-label="Album releases">', '<table>',
              '<thead><tr>' + ''.join(f'<th scope="col">{escape(label)}</th>' for label in headings) + '</tr></thead>']
     for month, rows in month_rows:
