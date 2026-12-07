@@ -1129,6 +1129,27 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "Adam Dodson",
+    "album": "As Far As I Can",
+    "styles": [],
+    "release_date": "2026-12-04",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-04"
+    ],
+    "source_ids": [
+      "postrocknation:70422"
+    ],
+    "source_urls": [
+      "https://adamdodson.postrocknation.com",
+      "https://postrocknation.com/albums/70422/as-far-as-i-can",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
     "year": 2025,
     "artist": "Adam Dodson",
     "album": "Bolero Of Fire",
@@ -7420,6 +7441,27 @@
     "source_urls": [
       "https://postrocknation.com/albums/22486/tumannost",
       "https://postrocknation.com/bands/27/break-my-fucking-sky",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Breathe In. Asphyxiate.",
+    "album": "A Signal in the Silence",
+    "styles": [],
+    "release_date": "2026-12-01",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-01"
+    ],
+    "source_ids": [
+      "postrocknation:70420"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70420/a-signal-in-the-silence",
+      "https://postrocknation.com/bands/3355/breathe-in-asphyxiate",
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
@@ -20770,6 +20812,27 @@
     ],
     "source_urls": [
       "https://postrocknation.com/albums/17572/forest-solitude",
+      "https://postrocknation.com/bands/2918/interstellar-noise",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Interstellar Noise",
+    "album": "Italo Space Station",
+    "styles": [],
+    "release_date": "2026-12-04",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-04"
+    ],
+    "source_ids": [
+      "postrocknation:70425"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70425/italo-space-station",
       "https://postrocknation.com/bands/2918/interstellar-noise",
       "https://postrocknation.com/page/release-archive"
     ],
@@ -35286,6 +35349,27 @@
   {
     "year": 2026,
     "artist": "SaaR",
+    "album": "Unconditional Love",
+    "styles": [],
+    "release_date": "2026-12-03",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-03"
+    ],
+    "source_ids": [
+      "postrocknation:70421"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70421/unconditional-love",
+      "https://postrocknation.com/bands/1128/saar",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "SaaR",
     "album": "Wafadaari",
     "styles": [],
     "release_date": "2026-10-24",
@@ -38221,6 +38305,27 @@
       "https://postrocknation.com/albums/17198/emergence",
       "https://postrocknation.com/page/release-archive",
       "https://sleeptoken.postrocknation.com"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Sliknita",
+    "album": "Dagestan",
+    "styles": [],
+    "release_date": "2026-12-04",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-04"
+    ],
+    "source_ids": [
+      "postrocknation:70444"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70444/dagestan",
+      "https://postrocknation.com/bands/2972/sliknita",
+      "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
@@ -41655,6 +41760,27 @@
   {
     "year": 2026,
     "artist": "Syndrome",
+    "album": "Notepad",
+    "styles": [],
+    "release_date": "2026-12-07",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-07"
+    ],
+    "source_ids": [
+      "postrocknation:70439"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70439/notepad",
+      "https://postrocknation.com/bands/2259/syndrome",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Syndrome",
     "album": "POPPIN' OFF",
     "styles": [],
     "release_date": "2026-04-03",
@@ -42067,6 +42193,35 @@
     "source_urls": [
       "https://tarenottear.bandcamp.com/album/courage-to-play-the-big-amp-demo",
       "https://www.reddit.com/r/postrock/wiki/albums/2026/"
+    ],
+    "notes": ""
+  },
+  {
+    "year": 2025,
+    "artist": "TARIFFS",
+    "album": "Goldentone Demos",
+    "styles": [
+      "alternative",
+      "math rock",
+      "post-rock",
+      "punk",
+      "rumah sakit",
+      "St. Augustine",
+      "sweep the leg johnny",
+      "terror management band"
+    ],
+    "release_date": "2025-07-06",
+    "date_status": "primary",
+    "release_type": "demo",
+    "date_candidates": [
+      "2025-07-06"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://tariffsband.bandcamp.com/album/goldentone-demos",
+      "bandcamp:1634460510"
+    ],
+    "source_urls": [
+      "https://tariffsband.bandcamp.com/album/goldentone-demos"
     ],
     "notes": ""
   },
@@ -51065,6 +51220,27 @@
   {
     "year": 2026,
     "artist": "wegoingnowhere",
+    "album": "war",
+    "styles": [],
+    "release_date": "2026-12-04",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-04"
+    ],
+    "source_ids": [
+      "postrocknation:70423"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70423/war",
+      "https://postrocknation.com/bands/3413/wegoingnowhere",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "wegoingnowhere",
     "album": "why?",
     "styles": [],
     "release_date": "2026-11-20",
@@ -51743,6 +51919,27 @@
       "https://www.reddit.com/r/postrock/wiki/albums/2026/"
     ],
     "notes": ""
+  },
+  {
+    "year": 2026,
+    "artist": "When Waves Collide",
+    "album": "Red Hill",
+    "styles": [],
+    "release_date": "2026-12-04",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-04"
+    ],
+    "source_ids": [
+      "postrocknation:70428"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70428/red-hill",
+      "https://postrocknation.com/bands/1863/when-waves-collide",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
     "year": 2026,
@@ -52632,6 +52829,27 @@
       "https://yermaband.bandcamp.com/track/fuimos-gigantes"
     ],
     "notes": ""
+  },
+  {
+    "year": 2026,
+    "artist": "Yerma",
+    "album": "Vestigios",
+    "styles": [],
+    "release_date": "2026-12-04",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-04"
+    ],
+    "source_ids": [
+      "postrocknation:70436"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70436/vestigios",
+      "https://postrocknation.com/bands/3240/yerma",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
     "year": 2026,
