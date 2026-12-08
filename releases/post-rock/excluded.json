@@ -46964,6 +46964,39 @@
   },
   {
     "year": 2025,
+    "artist": "Thy Catafalque",
+    "album": "Cor Cordium (Demo 1999)",
+    "styles": [
+      "ambient",
+      "atmospheric black metal",
+      "atmospheric metal",
+      "avantgarde black metal",
+      "avantgarde metal",
+      "black metal",
+      "Hungary",
+      "metal",
+      "post black metal",
+      "post-metal",
+      "post-rock",
+      "symphonic black metal"
+    ],
+    "release_date": "2025-08-01",
+    "date_status": "primary",
+    "release_type": "demo",
+    "date_candidates": [
+      "2025-08-01"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://fractionsofliferecords.bandcamp.com/album/cor-cordium-demo-1999",
+      "bandcamp:3670768721"
+    ],
+    "source_urls": [
+      "https://fractionsofliferecords.bandcamp.com/album/cor-cordium-demo-1999"
+    ],
+    "notes": ""
+  },
+  {
+    "year": 2025,
     "artist": "Tides From Nebula",
     "album": "Aura (Live)",
     "styles": [],
