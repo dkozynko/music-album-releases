@@ -1,7 +1,10 @@
 """Public Sputnikmusic post-rock / post-metal listings and catalog metadata."""
 
 import calendar
-from datetime import date
+from collections import defaultdict
+from datetime import date, datetime
+from hashlib import sha256
+from html import unescape
 from html.parser import HTMLParser
 import re
 import sys
@@ -12,6 +15,12 @@ BASE = "https://www.sputnikmusic.com"
 LISTING_URL = BASE + "/newreleases.php?t=6"
 GENRES = {"post-rock": ("6", "Post Rock"), "post-metal": ("38", "Post Metal")}
 MONTHS = {name.lower(): i for i, name in enumerate(calendar.month_name) if name}
+MONTH_ABBREVIATIONS = {name.lower(): i for i, name in enumerate(calendar.month_abbr) if name}
+MAX_INDEX_AGE_DAYS = 7
+INDEX_HEADING = re.compile(r"^[ \t]*\|?[ \t]*#{1,6}[ \t]+(.+)$", re.M)
+INDEX_CARD = re.compile(
+    r'\[((?:\\.|[^\]\\\r\n])+)\]\((https://[^\s)]+)(?: +"(?:\\.|[^"\\])*")?\)'
+)
 SECTIONS = {"LPs": "album", "EPs": "ep", "Live Albums": "live", "Compilations": "compilation",
             "Singles": "single", "Demos": "demo", "Remixes": "remix"}
 
@@ -191,6 +200,144 @@ def listing_data(page, genre, month=None):
 
 def parse_listing(document, genre="post-rock"):
     return listing_data(Page(document), genre)
+
+
+def title_release_type(title):
+    for kind, pattern in (("ep", r"\bEP\b|\bE\.P\."), ("single", r"\(single\)|\[single\]"),
+                          ("demo", r"[\[(]demo\b"),
+                          ("live", r"\(live\)|\blive (?:at|in|from)\b"),
+                          ("reissue", r"\b(?:reissue|repress|remastered|re-?recordings|anniversary edition|deluxe edition)\b")):
+        if re.search(pattern, title, re.I):
+            return kind
+    return "album"
+
+
+def indexed_sections(document, label, indexed_on):
+    month_heading = re.compile(
+        rf"(?:All )?New {label} Albums (?:Released in|of) ([A-Za-z]+) (\d{{4}})", re.I
+    )
+    week_heading = re.compile(
+        r"Out Last Week\s+([A-Za-z]{3}) (\d{1,2})\s*[-–—]\s*([A-Za-z]{3}) (\d{1,2})", re.I
+    )
+    sections = INDEX_HEADING.split(document)
+    for heading, content in zip(sections[1::2], sections[2::2]):
+        heading = heading.strip().rstrip("|").strip()
+        monthly = month_heading.fullmatch(heading)
+        if monthly and (month := MONTHS.get(monthly[1].lower())):
+            year = int(monthly[2])
+            if (year, month) <= (indexed_on.year, indexed_on.month):
+                yield year, f"{year:04d}-{month:02d}", False, content
+        weekly = week_heading.fullmatch(heading)
+        if weekly:
+            start_month = MONTH_ABBREVIATIONS.get(weekly[1].lower())
+            end_month = MONTH_ABBREVIATIONS.get(weekly[3].lower())
+            if start_month is None or end_month is None:
+                continue
+            end_year = indexed_on.year - (end_month > indexed_on.month)
+            end = date(end_year, end_month, int(weekly[4]))
+            start = date(end_year - (start_month > end_month), start_month, int(weekly[2]))
+            if (end - start).days not in (6, 7) or not 0 <= (indexed_on - end).days <= 14:
+                continue
+            if start.year == end.year:
+                month = end.isoformat()[:7] if start.month == end.month else ""
+                yield end.year, month, True, content
+
+
+def indexed_cards(page, label, indexed_on):
+    """Use the listing's card labels and month headings as published."""
+    monthly_cards, weekly_cards = {}, {}
+    for year, month, weekly, content in indexed_sections(page["full_content"], label, indexed_on):
+        for card in INDEX_CARD.finditer(content):
+            parts = native_path(card[2])
+            review = parts and re.fullmatch(r"/review/([1-9]\d*)(?:/.*)?", parts.path)
+            identifier = album_id(card[2])
+            if not identifier and not review:
+                continue
+            href = BASE + parts.path
+            if parts.path == "/soundoff.php":
+                href += f"?albumid={identifier}"
+            text = unescape(re.sub(r"\\([^\w\s])", r"\1", card[1]))
+            caption, marker, details = text.partition(" album cover")
+            if not marker:
+                continue
+            names = [(caption[:m.start()].strip(), caption[m.end():].strip())
+                     for m in re.finditer(r" - ", caption)]
+            if len(names) != 1:
+                names = [(artist, album) for artist, album in names if f"{artist} {album}" in details]
+            if len(names) != 1 or not all(names[0]):
+                continue
+            artist, album = names[0]
+            key = (artist.casefold(), album.casefold(), year)
+            entry = (artist, album, year, month, identifier, href)
+            if weekly:
+                weekly_cards[key] = entry
+            else:
+                monthly_cards[key, month] = entry
+    monthly_names = {key for key, _ in monthly_cards}
+    return list(monthly_cards.values()) + [
+        entry for key, entry in weekly_cards.items() if key not in monthly_names
+    ]
+
+
+def collect_indexed_sputnik(client, years, existing, genres, excluded=()):
+    from update import album_key, prepare
+
+    urls = {genre: f"{BASE}/newreleases/{genre}/" for genre in genres}
+    try:
+        pages = client.fetch_indexed_sputnik(list(urls.values()))
+    except (ValueError, KeyError, TypeError, OSError) as error:
+        return [], [f"Sputnikmusic index: {error}"]
+
+    saved_by_name, saved_by_id = defaultdict(list), {}
+    for row in existing:
+        saved_by_name[album_key(row["artist"], row["album"])].append(row)
+        for identifier in row.get("source_ids", ()):
+            saved_by_id[identifier] = row
+    excluded_names = {album_key(row["artist"], row["album"]) for row in excluded}
+    excluded_ids = {source_id for row in excluded for source_id in row.get("source_ids", ())}
+    rows, warnings = [], []
+    today = date.today()
+    for genre, url in urls.items():
+        try:
+            page = pages.get(url)
+            if not page or not isinstance(page.get("full_content"), str):
+                raise ValueError("the index returned no full listing")
+            timestamp = page.get("acquired_at")
+            if not isinstance(timestamp, str):
+                raise ValueError("the indexed copy has no acquisition date")
+            indexed_on = datetime.fromisoformat(timestamp.replace("Z", "+00:00")).date()
+            if not -1 <= (today - indexed_on).days <= MAX_INDEX_AGE_DAYS:
+                raise ValueError(f"indexed copy from {indexed_on} is outside the {MAX_INDEX_AGE_DAYS}-day window")
+            label = GENRES[genre][1]
+            cards = indexed_cards(page, label, indexed_on)
+            if not cards:
+                raise ValueError(f"indexed copy from {indexed_on} has no readable release cards")
+        except (ValueError, KeyError, TypeError) as error:
+            warnings.append(f"Sputnikmusic {genre}: {error}")
+            continue
+        start = len(rows)
+        for artist, album, year, month, identifier, href in cards:
+            name = album_key(artist, album)
+            digest = sha256(name.encode()).hexdigest()[:16]
+            source_id = f"sputnikmusic:{identifier}" if identifier else f"sputnikmusic-list:{genre}:{digest}"
+            saved = saved_by_name[name]
+            match = saved_by_id.get(source_id) or (saved[0] if len(saved) == 1 else None)
+            if match:
+                year = match["year"]
+            if (year not in years or source_id in excluded_ids or title_release_type(album) != "album"
+                    or (not match and (saved or name in excluded_names))
+                    or (match and match.get("release_type", "album") != "album")):
+                continue
+            row = prepare(match or {"artist": artist, "album": album, "year": year,
+                                    "release_date": month, "date_status": "reported" if month else "unknown"})
+            row["source_ids"] = sorted(set(row["source_ids"]) | {source_id})
+            row["source_urls"] = sorted(set(row["source_urls"]) | {url, href})
+            row["styles"] = sorted(set(row["styles"]) | {label})
+            rows.append(row)
+        print(f"Sputnikmusic {genre}: index {indexed_on}, {len(cards)} cards, {len(rows) - start} release observations",
+              file=sys.stderr, flush=True)
+    print(f"Sputnikmusic: {len(rows)} release observations", file=sys.stderr, flush=True)
+    return rows, warnings
 
 
 def discover_listings(client, genre, years):

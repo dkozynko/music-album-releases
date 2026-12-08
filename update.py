@@ -49,6 +49,7 @@ BANDCAMP_SEARCH_DAYS = 30
 BANDCAMP_FEED_ITEMS = 20
 BANDCAMP_FEED_PLAYERS = 20
 PARALLEL_SEARCH = "https://mcp.parallel.ai/mcp?tools=web_search"
+PARALLEL_FETCH = "https://mcp.parallel.ai/mcp?tools=web_fetch"
 
 
 def normalize_date(value):
@@ -982,8 +983,8 @@ def atomic_write(path, content):
         temporary.unlink(missing_ok=True)
 
 
-def parallel_rpc(message, headers, key):
-    request = Request(PARALLEL_SEARCH, data=json.dumps({"jsonrpc": "2.0", **message}).encode(), headers=headers)
+def parallel_rpc(message, headers, key, *, endpoint=PARALLEL_SEARCH):
+    request = Request(endpoint, data=json.dumps({"jsonrpc": "2.0", **message}).encode(), headers=headers)
     if key:
         request.add_unredirected_header("Authorization", "Bearer " + key)
     with urlopen(request, timeout=30) as response:
@@ -1012,6 +1013,23 @@ def parallel_rpc(message, headers, key):
         if not isinstance(result, dict) or result.get("id") != message.get("id"):
             raise ValueError("Unexpected Parallel response")
         return result, session_id
+
+
+def start_parallel_session(rpc, key):
+    headers = {"User-Agent": USER_AGENT, "Accept": "application/json, text/event-stream",
+               "Content-Type": "application/json"}
+    protocol = "2025-03-26"
+    reply, session = rpc({
+        "id": 1, "method": "initialize", "params": {
+            "protocolVersion": protocol, "capabilities": {},
+            "clientInfo": {"name": "music-album-releases", "version": "0.1.0"}}}, headers, key)
+    if "result" not in reply:
+        raise ValueError("Parallel could not initialize the search session")
+    headers["MCP-Protocol-Version"] = reply["result"].get("protocolVersion", protocol)
+    if session:
+        headers["Mcp-Session-Id"] = session
+    rpc({"method": "notifications/initialized"}, headers, key)
+    return headers
 
 
 class HTTPClient:
@@ -1090,6 +1108,26 @@ class HTTPClient:
             return cached["body"]
         raise ValueError(f"Could not fetch {url}: {failure}") from failure
 
+    def fetch_indexed_sputnik(self, urls):
+        key = os.environ.get("PARALLEL_API_KEY", "").strip()
+
+        def rpc(message, headers, key):
+            return parallel_rpc(message, headers, key, endpoint=PARALLEL_FETCH)
+
+        headers = start_parallel_session(rpc, key)
+        reply, _ = rpc({
+            "id": 2, "method": "tools/call",
+            "params": {"name": "web_fetch", "arguments": {
+                "urls": urls, "full_content": True, "allow_live_fetch": False}},
+        }, headers, key)
+        result = reply.get("result", {})
+        data = result.get("structuredContent", {})
+        results = data.get("results") if isinstance(data, dict) else None
+        if result.get("isError") or not isinstance(results, list):
+            raise ValueError("Parallel returned no indexed pages")
+        return {page["url"]: page for page in results
+                if isinstance(page, dict) and isinstance(page.get("url"), str) and page["url"] in urls}
+
     def search_bandcamp_albums(self, genre):
         if genre not in DISCOGS_STYLES:
             raise ValueError(f"Unknown Bandcamp search genre: {genre}")
@@ -1119,20 +1157,7 @@ class HTTPClient:
             queries = [f"site:bandcamp.com {genre} {term} {month} {today.year}" for term in ("album", "released")]
         try:
             if self.parallel_headers is None:
-                headers = {"User-Agent": USER_AGENT, "Accept": "application/json, text/event-stream",
-                           "Content-Type": "application/json"}
-                protocol = "2025-03-26"
-                reply, session = parallel_rpc({
-                    "id": 1, "method": "initialize", "params": {
-                        "protocolVersion": protocol, "capabilities": {},
-                        "clientInfo": {"name": "music-album-releases", "version": "0.1.0"}}}, headers, key)
-                if "result" not in reply:
-                    raise ValueError("Parallel could not initialize the search session")
-                headers["MCP-Protocol-Version"] = reply["result"].get("protocolVersion", protocol)
-                if session:
-                    headers["Mcp-Session-Id"] = session
-                parallel_rpc({"method": "notifications/initialized"}, headers, key)
-                self.parallel_headers = headers
+                self.parallel_headers = start_parallel_session(parallel_rpc, key)
             self.parallel_request_id += 1
             reply, _ = parallel_rpc({
                 "id": self.parallel_request_id, "method": "tools/call",
@@ -1166,7 +1191,7 @@ class HTTPClient:
                               r"name=[\"']js_challenge[\"']|you've been blocked by network security", body, re.I))
 
 
-def collect_sources(config, years, client, seeds, existing=()):
+def collect_sources(config, years, client, seeds, existing=(), excluded=()):
     genres = selected_genres(config)
     rows, errors = list(seeds), []
     if config.get("postrocknation", False):
@@ -1175,8 +1200,12 @@ def collect_sources(config, years, client, seeds, existing=()):
         rows.extend(batch)
         errors.extend(warnings)
     if config.get("sputnikmusic", False):
-        from sputnik import collect_sputnik
-        batch, warnings = collect_sputnik(client, years, existing, genres=genres)
+        if getattr(client, "offline", False):
+            from sputnik import collect_sputnik
+            batch, warnings = collect_sputnik(client, years, existing, genres=genres)
+        else:
+            from sputnik import collect_indexed_sputnik
+            batch, warnings = collect_indexed_sputnik(client, years, existing, genres, excluded)
         rows.extend(batch)
         errors.extend(warnings)
     if config.get("discogs", False):
@@ -1610,7 +1639,7 @@ def main(argv=None):
             seeds = load_list(args.config.parent / config.get("seed_file", "seeds.json"))
             seeds = [r for r in seeds if int(r.get("year") or r["release_date"][:4]) in args.year]
             client = HTTPClient(args.cache_dir, args.offline, args.refresh)
-            observations, errors = collect_sources(config, set(args.year), client, seeds, existing)
+            observations, errors = collect_sources(config, set(args.year), client, seeds, existing, excluded)
             errors += client.errors
         observations, existing = reconcile_bandcamp_references(observations, existing, corrections)
         rows = merge_catalog(list(observations) + excluded, existing, corrections)

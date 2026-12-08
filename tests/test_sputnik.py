@@ -1,11 +1,13 @@
 import contextlib
 import csv
+from datetime import date
 import hashlib
 import io
 import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 from urllib.parse import urlencode
 
 from test_update import updater
@@ -52,6 +54,81 @@ def pages():
 
 
 class SputnikTests(unittest.TestCase):
+    def test_indexed_cards_prefer_the_monthly_section_for_a_weekly_release(self):
+        matched = (f'[Example - Matched album cover 4.0 1 rating Example Matched]'
+                   f'({BASE}/album-ratings/101/Sample/ "Example - Matched")')
+        weekly = (f'[Example - Week Only album cover New Example Week Only]'
+                  f'({BASE}/album-ratings/102/Sample/ "Example - Week Only")')
+        document = (f'## Out Last Week Nov 28 – Dec 4\n{matched} {weekly}\n'
+                    f'## All New Post Rock Albums Released in December 2026\n{matched}')
+        cards = sputnik.indexed_cards({'full_content': document}, 'Post Rock', date(2026, 12, 8))
+        self.assertEqual([(card[1], card[2], card[3]) for card in cards],
+                         [('Matched', 2026, '2026-12'), ('Week Only', 2026, '')])
+
+    def test_regular_update_reads_only_the_parallel_index_and_keeps_saved_releases(self):
+        m = updater()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            config, corrections, output = root / 'sources.json', root / 'corrections.json', root / 'output'
+            config.write_text(json.dumps({'genres': ['post-rock', 'post-metal'], 'sputnikmusic': True, 'musicbrainz': False}))
+            seeds = root / 'seeds.json'
+            seeds.write_text('[]')
+            corrections.write_text('[]')
+            cache = root / 'http'
+            cache.mkdir()
+            args = ['--year', '2026', '--config', str(config), '--corrections', str(corrections),
+                    '--cache-dir', str(cache), '--output-dir', str(output)]
+            class DecemberDate(date):
+                @classmethod
+                def today(cls):
+                    return cls(2026, 12, 8)
+
+            urls = [BASE + f'/newreleases/{genre}/' for genre in ('post-rock', 'post-metal')]
+            def indexed_page(index, artist, album, link, acquired='2026-12-07'):
+                label = ('Post Rock', 'Post Metal')[index]
+                document = (f'## All New {label} Albums Released in December 2026\n\n'
+                            f'[{artist} - {album} album cover 4.0 1 rating {artist} {album}]'
+                            f'({BASE}/{link}/Sample/ "{artist} - {album}")')
+                return {'url': urls[index], 'acquired_at': acquired + 'T00:00:00Z', 'full_content': document}
+
+            first = indexed_page(0, 'First Act', 'Earlier Album', 'album-ratings/101')
+            metal = indexed_page(1, 'Second Act', 'Metal Album', 'review/91299')
+            fresh = indexed_page(0, 'Third Act', 'Fresh Album', 'album-ratings/103')
+            stale = indexed_page(1, 'Cached Act', 'Cached Album', 'album-ratings/104', '2026-11-27')
+
+            def response(request, **_):
+                payload = json.loads(request.data)
+                self.assertEqual(request.full_url, 'https://mcp.parallel.ai/mcp?tools=web_fetch')
+                if payload['method'] == 'initialize':
+                    result = {'protocolVersion': '2025-03-26'}
+                elif payload['method'] == 'notifications/initialized':
+                    reply = io.BytesIO()
+                    reply.status, reply.headers = 202, {}
+                    return reply
+                else:
+                    self.assertEqual(payload['params'], {'name': 'web_fetch', 'arguments': {
+                        'urls': urls, 'full_content': True, 'allow_live_fetch': False}})
+                    result = {'structuredContent': {'results': next(pages)}}
+                reply = io.BytesIO(json.dumps({'id': payload['id'], 'result': result}).encode())
+                reply.status, reply.headers = 200, {}
+                return reply
+
+            pages = iter(([first, metal], [fresh, stale], [fresh, metal]))
+            with patch.object(m, 'urlopen', side_effect=response) as reader, patch.object(sputnik, 'date', DecemberDate), \
+                    contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as errors:
+                self.assertEqual(m.main(args), 0)
+                seeds.write_text(json.dumps([{'year': 2026, 'artist': 'Other Act', 'album': 'Other Source Album'}]))
+                self.assertEqual(m.main(args), 1)
+                self.assertIn('Warning: Sputnikmusic post-metal: indexed copy from 2026-11-27', errors.getvalue())
+                self.assertEqual({row['album'] for row in m.read_catalog(output)},
+                                 {'Earlier Album', 'Metal Album', 'Fresh Album', 'Other Source Album'})
+                self.assertEqual(m.main(args), 0)
+                self.assertEqual(reader.call_count, 9)
+            saved = {row['album']: row for row in m.read_catalog(output)}
+            self.assertEqual(set(saved), {'Earlier Album', 'Metal Album', 'Fresh Album', 'Other Source Album'})
+            self.assertEqual(saved['Metal Album']['release_date'], '2026-12')
+            self.assertEqual(saved['Fresh Album']['source_ids'], ['sputnikmusic:103'])
+
     def test_discovers_older_month_from_the_canonical_genre_listing(self):
         root = BASE + '/newreleases/post-rock/'
         archive = root + '2026-03/'

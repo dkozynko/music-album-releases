@@ -231,7 +231,7 @@ jobs:
               echo "Years: $((release_year - 1)), $release_year"
             fi
             echo '```text'
-            grep -E '^[0-9]{4}:|^Warning:|^Parallel (keyless|release:)|^Bandcamp reviews |^Bandcamp review feeds:|^Last.fm: using' "$update_log" || true
+            grep -E '^[0-9]{4}:|^Warning:|^Parallel (keyless|release:)|^Bandcamp reviews |^Bandcamp review feeds:|^Last.fm: using|^Sputnikmusic( post-(rock|metal))?: ' "$update_log" || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
