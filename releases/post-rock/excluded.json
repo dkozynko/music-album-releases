@@ -15232,6 +15232,27 @@
   {
     "year": 2026,
     "artist": "Francesco Berta",
+    "album": "Winter Light",
+    "styles": [],
+    "release_date": "2026-12-08",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-08"
+    ],
+    "source_ids": [
+      "postrocknation:70474"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70474/winter-light",
+      "https://postrocknation.com/bands/553/francesco-berta",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Francesco Berta",
     "album": "Winter Song",
     "styles": [],
     "release_date": "2026-08-07",
@@ -21967,6 +21988,27 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "James Dorsett",
+    "album": "Drawn Down",
+    "styles": [],
+    "release_date": "2026-12-10",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-10"
+    ],
+    "source_ids": [
+      "postrocknation:70477"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70477/drawn-down",
+      "https://postrocknation.com/bands/3028/james-dorsett",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
     "year": 2025,
     "artist": "James Dorsett",
     "album": "Seasons",
@@ -23837,6 +23879,27 @@
     "source_urls": [
       "https://postrocknation.com/albums/22610/antistete",
       "https://postrocknation.com/bands/1971/labirinto",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "La Ciencia Simple",
+    "album": "Amatista",
+    "styles": [],
+    "release_date": "2026-12-10",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-10"
+    ],
+    "source_ids": [
+      "postrocknation:70478"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70478/amatista",
+      "https://postrocknation.com/bands/767/la-ciencia-simple",
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
@@ -42647,6 +42710,27 @@
   },
   {
     "year": 2026,
+    "artist": "Tars",
+    "album": "It's not a Weapon, it's a Gift",
+    "styles": [],
+    "release_date": "2026-12-07",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-07"
+    ],
+    "source_ids": [
+      "postrocknation:70475"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70475/its-not-a-weapon-its-a-gift",
+      "https://postrocknation.com/bands/3068/tars",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
     "artist": "Tenchio",
     "album": "ELIMINATE",
     "styles": [],
@@ -42682,6 +42766,27 @@
     ],
     "source_urls": [
       "https://postrocknation.com/albums/70415/lame-mans-terms",
+      "https://postrocknation.com/bands/665/tenchio",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Tenchio",
+    "album": "Lame Man's Terms (Viticz Remix)",
+    "styles": [],
+    "release_date": "2026-12-09",
+    "date_status": "reported",
+    "release_type": "remix",
+    "date_candidates": [
+      "2026-12-09"
+    ],
+    "source_ids": [
+      "postrocknation:70476"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70476/lame-mans-terms-viticz-remix",
       "https://postrocknation.com/bands/665/tenchio",
       "https://postrocknation.com/page/release-archive"
     ],
