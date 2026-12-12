@@ -24551,6 +24551,27 @@
   {
     "year": 2026,
     "artist": "Laughing At Oblivion",
+    "album": "Six Twelve",
+    "styles": [],
+    "release_date": "2026-12-10",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-10"
+    ],
+    "source_ids": [
+      "postrocknation:70481"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70481/six-twelve",
+      "https://postrocknation.com/bands/3109/laughing-at-oblivion",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Laughing At Oblivion",
     "album": "Three Nine",
     "styles": [],
     "release_date": "2026-09-10",
