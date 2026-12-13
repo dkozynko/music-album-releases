@@ -3161,6 +3161,27 @@
   {
     "year": 2026,
     "artist": "Alpha du Centaure",
+    "album": "No Shore",
+    "styles": [],
+    "release_date": "2026-12-11",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-11"
+    ],
+    "source_ids": [
+      "postrocknation:70483"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70483/no-shore",
+      "https://postrocknation.com/bands/2151/alpha-du-centaure",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Alpha du Centaure",
     "album": "Silence Of Bees",
     "styles": [],
     "release_date": "2026-11-12",
@@ -11062,6 +11083,27 @@
     ],
     "source_urls": [
       "https://postrocknation.com/albums/22980/unprocessed-spring-26",
+      "https://postrocknation.com/bands/3426/dan-van-nard",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Dan Van Nard",
+    "album": "V",
+    "styles": [],
+    "release_date": "2026-12-08",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-08"
+    ],
+    "source_ids": [
+      "postrocknation:70491"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70491/v",
       "https://postrocknation.com/bands/3426/dan-van-nard",
       "https://postrocknation.com/page/release-archive"
     ],
@@ -29196,6 +29238,27 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "Mutilated Perception",
+    "album": "IGHT, (aight)/ight: Alright",
+    "styles": [],
+    "release_date": "2026-12-11",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-11"
+    ],
+    "source_ids": [
+      "postrocknation:70493"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70493/ight-aightight-alright",
+      "https://postrocknation.com/bands/3303/mutilated-perception",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
     "year": 2025,
     "artist": "Mutilated Perception",
     "album": "Painless",
@@ -37418,6 +37481,27 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "Shiner",
+    "album": "Stoned (Demo)",
+    "styles": [],
+    "release_date": "2026-12-11",
+    "date_status": "reported",
+    "release_type": "demo",
+    "date_candidates": [
+      "2026-12-11"
+    ],
+    "source_ids": [
+      "postrocknation:70485"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70485/stoned-demo",
+      "https://postrocknation.com/bands/2340/shiner",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
     "year": 2025,
     "artist": "Shiner",
     "album": "The Alligator",
@@ -44164,6 +44248,27 @@
     ],
     "source_urls": [
       "https://postrocknation.com/albums/18594/the-slow-wait-part-one-dear-gravity-rework",
+      "https://postrocknation.com/bands/3020/the-american-dollar",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "The American Dollar",
+    "album": "The Spirit Lives (Z.e.a.L Rework)",
+    "styles": [],
+    "release_date": "2026-12-11",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-11"
+    ],
+    "source_ids": [
+      "postrocknation:70490"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70490/the-spirit-lives-zeal-rework",
       "https://postrocknation.com/bands/3020/the-american-dollar",
       "https://postrocknation.com/page/release-archive"
     ],
@@ -53716,6 +53821,27 @@
     "source_urls": [
       "https://postrocknation.com/albums/22343/the-martian",
       "https://postrocknation.com/bands/116/zipten",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Zorya",
+    "album": "Mourning",
+    "styles": [],
+    "release_date": "2026-12-11",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-11"
+    ],
+    "source_ids": [
+      "postrocknation:70482"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70482/mourning",
+      "https://postrocknation.com/bands/2128/zorya",
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
