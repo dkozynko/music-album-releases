@@ -9079,6 +9079,27 @@
     "notes": ""
   },
   {
+    "year": 2026,
+    "artist": "City of the Lost",
+    "album": "Imago",
+    "styles": [],
+    "release_date": "2026-12-10",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-10"
+    ],
+    "source_ids": [
+      "postrocknation:70496"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70496/imago",
+      "https://postrocknation.com/bands/213/city-of-the-lost",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
     "year": 2025,
     "artist": "City of the Lost",
     "album": "Keep Pushing Forward",
@@ -22678,6 +22699,27 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "Julie's Haircut",
+    "album": "Becoming",
+    "styles": [],
+    "release_date": "2026-12-01",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-01"
+    ],
+    "source_ids": [
+      "postrocknation:70502"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70502/becoming",
+      "https://postrocknation.com/bands/944/julies-haircut",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
     "year": 2025,
     "artist": "Julie's Haircut",
     "album": "To The Sacred Mantle",
@@ -23639,6 +23681,27 @@
     ],
     "source_urls": [
       "https://postrocknation.com/albums/21072/clifton",
+      "https://postrocknation.com/bands/516/kjjjjjjjjj",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Kjjjjjjjjj",
+    "album": "Clifton / Caribe EP",
+    "styles": [],
+    "release_date": "2026-12-11",
+    "date_status": "reported",
+    "release_type": "ep",
+    "date_candidates": [
+      "2026-12-11"
+    ],
+    "source_ids": [
+      "postrocknation:70503"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70503/clifton-caribe-ep",
       "https://postrocknation.com/bands/516/kjjjjjjjjj",
       "https://postrocknation.com/page/release-archive"
     ],
@@ -27519,6 +27582,27 @@
   },
   {
     "year": 2026,
+    "artist": "MASSA",
+    "album": "Vervlogen",
+    "styles": [],
+    "release_date": "2026-12-11",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-11"
+    ],
+    "source_ids": [
+      "postrocknation:70495"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70495/vervlogen",
+      "https://postrocknation.com/bands/198/massa",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
     "artist": "Matote",
     "album": "Tardor",
     "styles": [],
@@ -31035,6 +31119,27 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "Old Nobody",
+    "album": "Kinderwunsch",
+    "styles": [],
+    "release_date": "2026-12-11",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-11"
+    ],
+    "source_ids": [
+      "postrocknation:70500"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70500/kinderwunsch",
+      "https://postrocknation.com/bands/432/old-nobody",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
     "year": 2025,
     "artist": "Old Nobody",
     "album": "Schoolyard",
@@ -34487,6 +34592,27 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "Rhian Sheehan",
+    "album": "Paradigm Shift (25th Anniversary Remaster)",
+    "styles": [],
+    "release_date": "2026-12-10",
+    "date_status": "reported",
+    "release_type": "reissue",
+    "date_candidates": [
+      "2026-12-10"
+    ],
+    "source_ids": [
+      "postrocknation:70497"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70497/paradigm-shift-25th-anniversary-remaster",
+      "https://postrocknation.com/bands/250/rhian-sheehan",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
     "year": 2025,
     "artist": "Rhian Sheehan",
     "album": "Sahar",
@@ -35511,6 +35637,30 @@
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2025,
+    "artist": "rum 8",
+    "album": "Exposition 2022-2025",
+    "styles": [
+      "drone",
+      "folk",
+      "post-rock",
+      "psychedelic"
+    ],
+    "release_date": "2025-04-18",
+    "date_status": "reported",
+    "release_type": "compilation",
+    "date_candidates": [
+      "2025-04-18"
+    ],
+    "source_ids": [
+      "musicbrainz:bff64fc5-a302-4c95-bfcf-729316992aa6"
+    ],
+    "source_urls": [
+      "https://musicbrainz.org/release-group/bff64fc5-a302-4c95-bfcf-729316992aa6"
+    ],
+    "notes": ""
   },
   {
     "year": 2026,
@@ -49105,6 +49255,27 @@
     "source_urls": [
       "https://postrocknation.com/albums/68099/pando-alt-mix",
       "https://postrocknation.com/bands/336/turpentine-valley",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Tutu Tango",
+    "album": "Alas",
+    "styles": [],
+    "release_date": "2026-12-11",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-11"
+    ],
+    "source_ids": [
+      "postrocknation:70499"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70499/alas",
+      "https://postrocknation.com/bands/3363/tutu-tango",
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
