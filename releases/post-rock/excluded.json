@@ -5639,6 +5639,27 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "BANTAR",
+    "album": "A Day At The Park",
+    "styles": [],
+    "release_date": "2026-12-12",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-12"
+    ],
+    "source_ids": [
+      "postrocknation:70509"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70509/a-day-at-the-park",
+      "https://postrocknation.com/bands/2959/bantar",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
     "year": 2025,
     "artist": "Barrens",
     "album": "A Nothing Expands",
@@ -31896,6 +31917,27 @@
   {
     "year": 2026,
     "artist": "Oöhna Call",
+    "album": "JuLBuKK (a christmas song)",
+    "styles": [],
+    "release_date": "2026-12-15",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-15"
+    ],
+    "source_ids": [
+      "postrocknation:70508"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70508/julbukk-a-christmas-song",
+      "https://postrocknation.com/bands/933/oohna-call",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Oöhna Call",
     "album": "PaLiNDRoMe",
     "styles": [],
     "release_date": "2026-09-01",
@@ -34697,6 +34739,27 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "Rhone",
+    "album": "Falling Clouds",
+    "styles": [],
+    "release_date": "2026-12-15",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-15"
+    ],
+    "source_ids": [
+      "postrocknation:70506"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70506/falling-clouds",
+      "https://postrocknation.com/bands/756/rhone",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
     "year": 2025,
     "artist": "rhubiqs",
     "album": "A Final Transmission from the Edge of Nowhere",
@@ -34964,6 +35027,27 @@
     ],
     "source_urls": [
       "https://postrocknation.com/albums/20069/infinite-dusk",
+      "https://postrocknation.com/bands/947/rhubiqs",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "rhubiqs",
+    "album": "introspection",
+    "styles": [],
+    "release_date": "2026-12-11",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-11"
+    ],
+    "source_ids": [
+      "postrocknation:70507"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70507/introspection",
       "https://postrocknation.com/bands/947/rhubiqs",
       "https://postrocknation.com/page/release-archive"
     ],
