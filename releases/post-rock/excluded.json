@@ -16632,7 +16632,7 @@
   },
   {
     "year": 2026,
-    "artist": "GOD IS AN ASTRONAUT",
+    "artist": "God Is An Astronaut",
     "album": "Dreamless",
     "styles": [],
     "release_date": "2026-12-04",
@@ -24072,7 +24072,7 @@
   },
   {
     "year": 2026,
-    "artist": "LA CIENCIA SIMPLE",
+    "artist": "La Ciencia Simple",
     "album": "Amatista",
     "styles": [],
     "release_date": "2026-12-10",
@@ -30470,6 +30470,26 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "noomn",
+    "album": "God Emperor",
+    "styles": [],
+    "release_date": "2026-12-14",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-14"
+    ],
+    "source_ids": [
+      "reddit-wiki:2026:143100dcf29505b8"
+    ],
+    "source_urls": [
+      "https://noomn.bandcamp.com/track/god-emperor",
+      "https://www.reddit.com/r/postrock/wiki/albums/2026/"
+    ],
+    "notes": ""
+  },
+  {
     "year": 2025,
     "artist": "NOOMN",
     "album": "Tales of Wind",
@@ -34758,6 +34778,26 @@
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Rhone",
+    "album": "Falling Clouds",
+    "styles": [],
+    "release_date": "2026-12-15",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-15"
+    ],
+    "source_ids": [
+      "reddit-wiki:2026:7fb44c36da4cc280"
+    ],
+    "source_urls": [
+      "https://rhonechicago.bandcamp.com/track/falling-clouds-single",
+      "https://www.reddit.com/r/postrock/wiki/albums/2026/"
+    ],
+    "notes": ""
   },
   {
     "year": 2025,
