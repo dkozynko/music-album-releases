@@ -4935,6 +4935,27 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "Atonalita",
+    "album": "Mechanical Tears (Post-Rock Version)",
+    "styles": [],
+    "release_date": "2026-12-11",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-11"
+    ],
+    "source_ids": [
+      "postrocknation:70513"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70513/mechanical-tears-post-rock-version",
+      "https://postrocknation.com/bands/1245/atonalita",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
     "year": 2025,
     "artist": "Atonalita",
     "album": "The Final Chapter",
@@ -9453,6 +9474,27 @@
       "https://musicbrainz.org/release-group/28077162-0c50-43ba-8145-9b900e4c53c8"
     ],
     "notes": ""
+  },
+  {
+    "year": 2026,
+    "artist": "Clay K.",
+    "album": "Animal Control",
+    "styles": [],
+    "release_date": "2026-12-11",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-11"
+    ],
+    "source_ids": [
+      "postrocknation:70510"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70510/animal-control",
+      "https://postrocknation.com/bands/3246/clay-k",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
     "year": 2026,
@@ -36763,6 +36805,27 @@
     ],
     "source_urls": [
       "https://postrocknation.com/albums/18092/off-the-coast-of-consideration",
+      "https://postrocknation.com/bands/1228/seabreather",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Seabreather",
+    "album": "What Will I Learn In the Evening",
+    "styles": [],
+    "release_date": "2026-12-16",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-16"
+    ],
+    "source_ids": [
+      "postrocknation:70512"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70512/what-will-i-learn-in-the-evening",
       "https://postrocknation.com/bands/1228/seabreather",
       "https://postrocknation.com/page/release-archive"
     ],
