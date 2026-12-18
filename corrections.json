@@ -52,5 +52,18 @@
     "album": "Unbecoming",
     "release_date": "2023-11-09",
     "source_url": "https://vyva-melinkolyaky.bandcamp.com/album/unbecoming-2"
+  },
+  {
+    "source_id": "bandcamp-url:https://couldseed.bandcamp.com/album/terminal",
+    "release_type": "album",
+    "release_date": "2026-08-26",
+    "source_url": "https://couldseed.bandcamp.com/album/terminal",
+    "note": "The artist's seven-track digital album is dated August 26; the Klonosphere edition is listed for October 23."
+  },
+  {
+    "source_id": "sputnikmusic:550599",
+    "canonical_album": "What Is Lost Will Return",
+    "release_date": "2026-09-04",
+    "source_url": "https://swimhq.bandcamp.com/album/what-is-lost-will-return"
   }
 ]
