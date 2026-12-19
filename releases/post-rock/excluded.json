@@ -10713,6 +10713,27 @@
   {
     "year": 2026,
     "artist": "Dalia Gardenia",
+    "album": "Control",
+    "styles": [],
+    "release_date": "2026-12-19",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-19"
+    ],
+    "source_ids": [
+      "postrocknation:70525"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70525/control",
+      "https://postrocknation.com/bands/247/dalia-gardenia",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Dalia Gardenia",
     "album": "Signos",
     "styles": [],
     "release_date": "2026-11-21",
@@ -30076,6 +30097,27 @@
   {
     "year": 2026,
     "artist": "New Skies",
+    "album": "Anchors",
+    "styles": [],
+    "release_date": "2026-12-18",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-18"
+    ],
+    "source_ids": [
+      "postrocknation:70521"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70521/anchors",
+      "https://postrocknation.com/bands/3433/new-skies",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "New Skies",
     "album": "Vesuv",
     "styles": [],
     "release_date": "2026-10-30",
@@ -30506,6 +30548,27 @@
     ],
     "source_urls": [
       "https://postrocknation.com/albums/20272/first-act",
+      "https://postrocknation.com/bands/3113/noomn",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "NOOMN",
+    "album": "God Emperor",
+    "styles": [],
+    "release_date": "2026-12-14",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-14"
+    ],
+    "source_ids": [
+      "postrocknation:70520"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70520/god-emperor",
       "https://postrocknation.com/bands/3113/noomn",
       "https://postrocknation.com/page/release-archive"
     ],
@@ -30945,6 +31008,27 @@
     "source_urls": [
       "https://postrocknation.com/albums/22948/superstar-destroyer",
       "https://postrocknation.com/bands/1190/ocean-districts",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Of the Vine",
+    "album": "All Lights Dim",
+    "styles": [],
+    "release_date": "2026-12-18",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-18"
+    ],
+    "source_ids": [
+      "postrocknation:70517"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70517/all-lights-dim",
+      "https://postrocknation.com/bands/2632/of-the-vine",
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
@@ -38280,6 +38364,27 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "Sigils",
+    "album": "Inertia (Live Recording Session)",
+    "styles": [],
+    "release_date": "2026-12-14",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-14"
+    ],
+    "source_ids": [
+      "postrocknation:70515"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70515/inertia-live-recording-session",
+      "https://postrocknation.com/bands/3201/sigils",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
     "year": 2025,
     "artist": "Sigils",
     "album": "Shores",
@@ -38466,6 +38571,27 @@
       "https://www.reddit.com/r/postrock/wiki/albums/2025/"
     ],
     "notes": ""
+  },
+  {
+    "year": 2026,
+    "artist": "Silent Whale Becomes a Dream",
+    "album": "North Remastered",
+    "styles": [],
+    "release_date": "2026-12-06",
+    "date_status": "reported",
+    "release_type": "reissue",
+    "date_candidates": [
+      "2026-12-06"
+    ],
+    "source_ids": [
+      "postrocknation:70516"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70516/north-remastered",
+      "https://postrocknation.com/bands/2229/silent-whale-becomes-a-dream",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
     "year": 2025,
@@ -41067,6 +41193,27 @@
       "https://www.reddit.com/r/postrock/wiki/albums/2026/"
     ],
     "notes": ""
+  },
+  {
+    "year": 2026,
+    "artist": "Spoiwo",
+    "album": "Seiche (Live)",
+    "styles": [],
+    "release_date": "2026-12-18",
+    "date_status": "reported",
+    "release_type": "live",
+    "date_candidates": [
+      "2026-12-18"
+    ],
+    "source_ids": [
+      "postrocknation:70526"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70526/seiche-live",
+      "https://postrocknation.com/bands/281/spoiwo",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
     "year": 2026,
@@ -44278,6 +44425,27 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "The American Dollar",
+    "album": "Graceful Voyager (Teemu Nätynki Rework)",
+    "styles": [],
+    "release_date": "2026-12-18",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-18"
+    ],
+    "source_ids": [
+      "postrocknation:70518"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70518/graceful-voyager-teemu-natynki-rework",
+      "https://postrocknation.com/bands/3020/the-american-dollar",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
     "year": 2025,
     "artist": "The American Dollar",
     "album": "Heavy Eyes Ignite (Andy Leech Rework)",
@@ -44398,6 +44566,27 @@
     ],
     "source_urls": [
       "https://postrocknation.com/albums/18370/peterson-from-somewhere-quiet-rework",
+      "https://postrocknation.com/bands/3020/the-american-dollar",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "The American Dollar",
+    "album": "Quieto Enfoque Sacude (Reimagined)",
+    "styles": [],
+    "release_date": "2026-12-18",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-18"
+    ],
+    "source_ids": [
+      "postrocknation:70519"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70519/quieto-enfoque-sacude-reimagined",
       "https://postrocknation.com/bands/3020/the-american-dollar",
       "https://postrocknation.com/page/release-archive"
     ],
