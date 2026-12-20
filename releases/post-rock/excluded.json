@@ -27350,6 +27350,27 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "Maneframe",
+    "album": "Linked Up With a Lion",
+    "styles": [],
+    "release_date": "2026-03-08",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-03-08"
+    ],
+    "source_ids": [
+      "postrocknation:70527"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70527/linked-up-with-a-lion",
+      "https://postrocknation.com/bands/2921/maneframe",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
     "year": 2025,
     "artist": "Maneframe",
     "album": "Lion-Made 100%",
@@ -42154,6 +42175,33 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "Sunlit Steel",
+    "album": "The EP",
+    "styles": [
+      "ambient",
+      "electronic",
+      "experimental",
+      "idm",
+      "post-rock",
+      "United States"
+    ],
+    "release_date": "2026-10-18",
+    "date_status": "primary",
+    "release_type": "ep",
+    "date_candidates": [
+      "2026-10-18"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://sunlitsteel.bandcamp.com/album/the-ep",
+      "bandcamp:2044497975"
+    ],
+    "source_urls": [
+      "https://sunlitsteel.bandcamp.com/album/the-ep"
+    ],
+    "notes": ""
+  },
+  {
     "year": 2025,
     "artist": "Sun Shines Cold",
     "album": "A Feeling Unknown",
@@ -51713,6 +51761,27 @@
   },
   {
     "year": 2026,
+    "artist": "Walking Across Jupiter",
+    "album": "KPACUBO",
+    "styles": [],
+    "release_date": "2026-12-18",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-18"
+    ],
+    "source_ids": [
+      "postrocknation:70530"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70530/kpacubo",
+      "https://postrocknation.com/bands/543/walking-across-jupiter",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
     "artist": "WARAW",
     "album": "Blue Paste",
     "styles": [],
@@ -53879,6 +53948,27 @@
     "source_urls": [
       "https://postrocknation.com/albums/22303/port-susan",
       "https://postrocknation.com/bands/788/x-suns",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "yassno",
+    "album": "Dissolving",
+    "styles": [],
+    "release_date": "2026-12-19",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-19"
+    ],
+    "source_ids": [
+      "postrocknation:70529"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70529/dissolving",
+      "https://postrocknation.com/bands/3371/yassno",
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
