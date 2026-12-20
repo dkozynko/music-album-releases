@@ -31056,6 +31056,26 @@
   },
   {
     "year": 2026,
+    "artist": "Of the Vine",
+    "album": "All Lights Dim",
+    "styles": [],
+    "release_date": "2026-12-18",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-18"
+    ],
+    "source_ids": [
+      "reddit-wiki:2026:f8593dd06a2a2da0"
+    ],
+    "source_urls": [
+      "https://ofthevine.bandcamp.com/track/all-lights-dim",
+      "https://www.reddit.com/r/postrock/wiki/albums/2026/"
+    ],
+    "notes": ""
+  },
+  {
+    "year": 2026,
     "artist": "Oh Hiroshima",
     "album": "Broken Sunlight",
     "styles": [],
