@@ -245,11 +245,38 @@ def resolve_dates(rows):
     return "-".join(shared), "conflict", candidates
 
 
+def reconcile_wiki_tracks(rows):
+    """A wiki album cell can link to an unrelated track, even in saved exclusions."""
+    confirmed = {
+        (album_key(row["artist"], row["album"]), day)
+        for row in rows
+        if row["release_type"] == "album" and (row.get("_saved") or row.get("bandcamp_track_count", 0) > 1)
+        and any(value.startswith("bandcamp:") for value in row["source_ids"])
+        for day in row["date_candidates"] if len(day) == 10
+    }
+    for row in rows:
+        if row["release_type"] != "single" or row.get("_type_corrected"):
+            continue
+        if not any(value.startswith("reddit-wiki:") for value in row["source_ids"]):
+            continue
+        if (album_key(row["artist"], row["album"]), row["release_date"]) not in confirmed:
+            continue
+        tracks = [url for url in row["source_urls"] if re.match(r"https?://[\w-]+\.bandcamp\.com/track/", url)]
+        if len(tracks) != 1:
+            continue
+        slug = urlsplit(tracks[0]).path.rstrip("/").split("/")[-1]
+        if normalized(slug.removesuffix("-single")) == normalized(row["album"]):
+            continue
+        row["release_type"] = "album"
+        row["source_urls"].remove(tracks[0])
+
+
 def merge_catalog(observations, existing=(), corrections=(), *, added_on=None):
     validate_corrections(corrections)
     added_on = normalize_added_date(added_on or datetime.now(timezone.utc).date().isoformat())
     saved = [dict(r, _saved=True) for r in existing]
     rows = [apply_corrections(prepare(r), corrections) for r in saved + list(observations)]
+    reconcile_wiki_tracks(rows)
     parents = list(range(len(rows)))
     seen = {}
 
@@ -494,6 +521,7 @@ def parse_bandcamp_album(document, url):
         "artist": current.get("artist") or data.get("artist"), "album": title,
         "year": int(value[:4]) if value else None,
         "release_date": value, "date_status": "primary" if value else "unknown",
+        "bandcamp_track_count": len(data.get("trackinfo") or []),
         "release_type": kind, "source_ids": [f"bandcamp:{current['id']}", "bandcamp-url:" + bandcamp_url(url)],
         "source_urls": [bandcamp_url(url)], "notes": "", "tags": page.tags, "styles": style_list(page.tags),
     }

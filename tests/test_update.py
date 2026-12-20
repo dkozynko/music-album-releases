@@ -43,8 +43,9 @@ def observation(artist="Example Act", album="New Album", date="2026-10-16", **ex
     return row
 
 
-def bandcamp_document(release_date):
+def bandcamp_document(release_date, tracks=2):
     payload = {
+        "trackinfo": [{} for _ in range(tracks)],
         "artist": "Example Act", "album_release_date": release_date,
         "current": {"id": 123, "type": "album", "title": "New Album", "artist": None,
                     "release_date": release_date, "publish_date": "01 Jun 2026 00:00:00 GMT"},
@@ -355,6 +356,44 @@ def wiki_payload(table_rows, year=2026):
 
 
 class RedditTests(unittest.TestCase):
+    def test_wrong_wiki_track_link_cannot_remove_a_matching_bandcamp_album(self):
+        m = updater()
+        track = "https://other.bandcamp.com/track/unrelated"
+        wiki = m.parse_reddit(wiki_payload(
+            f'<tr><td>Oct 16</td><td>Example Act</td><td><a href="{track}">New Album</a></td></tr>'
+        ), 2026)
+        album_url = "https://example.bandcamp.com/album/new-album"
+        album = m.parse_bandcamp_album(bandcamp_document("16 Oct 2026 00:00:00 GMT"), album_url)
+        exclusions = m.retained_exclusions([], wiki)
+        self.assertEqual(m.merge_catalog(wiki), [])
+        restored = m.merge_catalog([album, *exclusions])
+        self.assertEqual(len(restored), 1)
+        self.assertIn(wiki[0]["source_ids"][0], restored[0]["source_ids"])
+        self.assertEqual(restored[0]["source_urls"], [album_url, "https://www.reddit.com/r/postrock/wiki/albums/2026/"])
+        self.assertEqual(m.merge_catalog(wiki + exclusions, restored), restored)
+        self.assertEqual(m.merge_catalog(wiki, m.merge_catalog([album])), restored)
+
+    def test_mismatched_track_needs_independent_album_confirmation(self):
+        m = updater()
+        wiki = m.parse_reddit(wiki_payload(
+            '<tr><td>Oct 16</td><td>Example Act</td><td><a href="https://other.bandcamp.com/track/b">New Album</a></td></tr>'
+        ), 2026)
+        self.assertEqual(m.merge_catalog(wiki + [observation()]), [])
+        album = m.parse_bandcamp_album(bandcamp_document("16 Oct 2026 00:00:00 GMT"),
+                                       "https://example.bandcamp.com/album/new-album")
+        self.assertEqual(m.merge_catalog(wiki + [album], corrections=[
+            {"source_id": wiki[0]["source_ids"][0], "release_type": "single"}
+        ]), [])
+
+    def test_single_track_bandcamp_page_cannot_override_a_wiki_single(self):
+        m = updater()
+        wiki = m.parse_reddit(wiki_payload(
+            '<tr><td>Oct 16</td><td>Example Act</td><td><a href="https://example.bandcamp.com/track/b">New Album</a> (single)</td></tr>'
+        ), 2026)
+        document = bandcamp_document("16 Oct 2026 00:00:00 GMT", tracks=1)
+        album = m.parse_bandcamp_album(document, "https://example.bandcamp.com/album/new-album")
+        self.assertEqual(m.merge_catalog(wiki + [album]), [])
+
     def test_saved_wiki_import_keeps_valid_rows_and_reports_a_malformed_row(self):
         m = updater()
         document = wiki_payload(
