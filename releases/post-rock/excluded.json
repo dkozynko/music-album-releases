@@ -50310,6 +50310,48 @@
   },
   {
     "year": 2025,
+    "artist": "Under The Big Bright Yellow Sun",
+    "album": "Bias",
+    "styles": [],
+    "release_date": "2025-07-18",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2025-07-18"
+    ],
+    "source_ids": [
+      "postrocknation:70535"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70535/bias",
+      "https://postrocknation.com/bands/2097/under-the-big-bright-yellow-sun",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2025,
+    "artist": "Under The Big Bright Yellow Sun",
+    "album": "Merdeka",
+    "styles": [],
+    "release_date": "2025-07-18",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2025-07-18"
+    ],
+    "source_ids": [
+      "postrocknation:70536"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70536/merdeka",
+      "https://postrocknation.com/bands/2097/under-the-big-bright-yellow-sun",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2025,
     "artist": "Untitled With Drums",
     "album": "Candle",
     "styles": [],
