@@ -1,0 +1,54 @@
+name: Extract Discogs editions
+
+on:
+  push:
+    branches: [main]
+    paths: [discogs_snapshot.py]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: discogs-editions
+
+jobs:
+  extract:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Stream the latest public Discogs release archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          for date in "$(date -u +%Y%m01)" "$(date -u -d "$(date -u +%Y-%m-01) -1 day" +%Y%m01)"; do
+            url="https://data.discogs.com/?download=data%2F${date:0:4}%2Fdiscogs_${date}_releases.xml.gz"
+            if headers=$(curl -fsSIL --retry 2 "$url"); then break; fi
+          done
+          echo "Discogs snapshot $date"
+          size=$(awk 'tolower($1)=="content-length:" {n=$2} END {print n}' <<< "$headers" | tr -d '\r')
+          [[ "$size" =~ ^[0-9]+$ && "$size" -gt 0 ]]
+          # Retry individual ranges without storing the archive or restarting a multi-GB transfer.
+          stream() {
+            chunk=$((128 * 1024 * 1024))
+            for ((offset=0; offset<size; offset+=chunk)); do
+              end=$((offset+chunk<size ? offset+chunk-1 : size-1))
+              curl -fsSL --retry 3 --retry-all-errors --connect-timeout 30 --speed-limit 1024 --speed-time 90 \
+                --range "$offset-$end" --max-filesize "$chunk" -o "$RUNNER_TEMP/part" "$url"
+              test "$(stat -c %s "$RUNNER_TEMP/part")" -eq "$((end-offset+1))"
+              cat "$RUNNER_TEMP/part"
+            done
+          }
+          stream | gzip -dc | python -u discogs_snapshot.py --snapshot "$date"
+      - name: Publish only the matched edition metadata
+        run: |
+          git add -- reports/discogs-editions.csv
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Collect Discogs editions for albums missing release dates"
+          git push origin HEAD:main
