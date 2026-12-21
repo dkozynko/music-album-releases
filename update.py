@@ -26,7 +26,7 @@ from urllib.parse import urlencode, urljoin, urlsplit, urlunsplit, quote
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 
-from lastfm import artist_key as lastfm_artist_key, listener_count, tag_list as lastfm_tag_list
+from lastfm import artist_key as lastfm_artist_key, fill_known_artists, listener_count, tag_list as lastfm_tag_list
 
 
 ROOT = Path(__file__).resolve().parent
@@ -375,6 +375,7 @@ def merge_catalog(observations, existing=(), corrections=(), *, added_on=None):
             "source_urls": sorted({v for r in group for v in r["source_urls"]}),
             "notes": "\n".join(sorted(notes)),
         })
+    fill_known_artists(output)
     return sorted(output, key=lambda r: (r["year"], r["release_date"] or "9999", r["artist"].casefold(), r["album"].casefold(), r["id"]))
 
 

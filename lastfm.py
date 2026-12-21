@@ -261,6 +261,7 @@ def collect_metric(artists, cache_dir, metric, reader, errors, offline, refresh,
                     errors.append(f'Last.fm artist {artist}: {error}; kept previous {description}')
                     detail = str(error)
                     if isinstance(error, InvalidAPIKey):
+                        errors.append('Last.fm: stopped because the API key was rejected')
                         print('Last.fm: API key rejected; stopped artist refresh', file=sys.stderr, flush=True)
                         return results, False
                     failures = failures + 1 if isinstance(error, Unavailable) else 0
@@ -284,8 +285,32 @@ def browser_tags():
             yield lambda artist: read_artist(browser.page, artist)
 
 
-def enrich(rows, years, cache_dir, offline=False, refresh=False):
-    artists = {artist_key(row['artist']): row['artist'] for row in rows if row['year'] in years}
+def fill_known_artists(rows):
+    """Share unambiguous artist metadata across albums, including offline imports."""
+    for field in ('lastfm_artist_tags', 'lastfm_listeners'):
+        values = {}
+        for row in rows:
+            value = row.get(field)
+            if value is not None and value != []:
+                key = artist_key(row['artist'])
+                if values.setdefault(key, value) != value:
+                    values[key] = None
+        for row in rows:
+            value = values.get(artist_key(row['artist']))
+            if value is not None and row.get(field) in (None, []):
+                row[field] = list(value) if field == 'lastfm_artist_tags' else value
+
+
+def enrich(rows, years, cache_dir, offline=False, refresh=False, *, missing_only=False):
+    if missing_only:
+        fill_known_artists(rows)
+    selected = [r for r in rows if r['year'] in years]
+    tag_artists = {artist_key(r['artist']): r['artist'] for r in selected
+                   if not missing_only or not r.get('lastfm_artist_tags')}
+    listener_artists = {artist_key(r['artist']): r['artist'] for r in selected
+                        if not missing_only or r.get('lastfm_listeners') is None}
+    if missing_only:
+        print(f'Last.fm: missing tags for {len(tag_artists)} artists, counts for {len(listener_artists)}', flush=True)
     errors = []
     api_key = os.environ.get('LASTFM_API_KEY', '').strip()
     client = None
@@ -302,16 +327,16 @@ def enrich(rows, years, cache_dir, offline=False, refresh=False):
     tag_reader = None
     if not offline:
         tag_reader = (lambda: api_reader('artist.getTopTags', 'get_tags')) if api_key else browser_tags
-    tags, available = collect_metric(artists, cache_dir, 'tags', tag_reader, errors, offline, refresh,
+    tags, available = collect_metric(tag_artists, cache_dir, 'tags', tag_reader, errors, offline, refresh,
                                      interval=1.1 if tag_reader is browser_tags else 0)
     listeners_reader = None
     if not offline and api_key and available:
         listeners_reader = lambda: api_reader('artist.getInfo', 'get_listeners')
-    listeners, _ = collect_metric(artists, cache_dir, 'listeners', listeners_reader, errors, offline, refresh)
+    listeners, _ = collect_metric(listener_artists, cache_dir, 'listeners', listeners_reader, errors, offline, refresh)
     for row in rows:
         key = artist_key(row['artist'])
-        if key in tags:
+        if key in tags and (not missing_only or not row.get('lastfm_artist_tags')):
             row['lastfm_artist_tags'] = list(tags[key])
-        if key in listeners:
+        if key in listeners and (not missing_only or row.get('lastfm_listeners') is None):
             row['lastfm_listeners'] = listeners[key]
     return errors

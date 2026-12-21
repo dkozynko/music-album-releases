@@ -1,6 +1,11 @@
 name: Update album releases
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'releases/post-rock/*.csv'
+      - 'lastfm_sync.py'
   schedule:
     - cron: '17 7 * * *'
       timezone: Europe/Warsaw
@@ -95,6 +100,7 @@ jobs:
     timeout-minutes: 240
     env:
       TZ: Europe/Warsaw
+      LASTFM_ONLY: ${{ github.event_name == 'push' || inputs.lastfm_only || false }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -108,9 +114,12 @@ jobs:
           cache-dependency-path: requirements-browser.txt
 
       - name: Install browser dependencies
+        if: env.LASTFM_ONLY != 'true'
         run: |
           python -m pip install -r requirements-browser.txt
-          python -m playwright install --with-deps chrome
+          if ! command -v google-chrome >/dev/null; then
+            python -m playwright install --with-deps chrome
+          fi
 
       - name: Run tests
         run: python -m unittest discover -s tests
@@ -123,11 +132,23 @@ jobs:
           key: post-rock-http-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: post-rock-http-v1-${{ runner.os }}-
 
+      - name: Update Last.fm on the latest catalog
+        id: lastfm
+        if: env.LASTFM_ONLY == 'true'
+        env:
+          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python -u lastfm_sync.py 2>&1 | tee "$RUNNER_TEMP/lastfm-update.log"
+          grep '^Last.fm: ' "$RUNNER_TEMP/lastfm-update.log" | grep -v '^Last.fm: checked ' >> "$GITHUB_STEP_SUMMARY" || true
+
       - name: Update current and previous years
+        if: env.LASTFM_ONLY != 'true'
         id: update
         timeout-minutes: 210
         env:
-          LASTFM_ONLY: ${{ inputs.lastfm_only || false }}
           BANDCAMP_PARALLEL_CHECK: ${{ inputs.bandcamp_parallel_check || false }}
           BANDCAMP_REVIEW_CHECK: ${{ inputs.bandcamp_review_check || false }}
           LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
@@ -169,8 +190,6 @@ jobs:
             update_args=(--year "$release_year" --config "$check_dir/sources.json"
                          --output-dir "$check_dir/catalog" --cache-dir "$check_dir/http"
                          --corrections "$check_dir/corrections.json")
-          elif [[ "$LASTFM_ONLY" == 'true' ]]; then
-            update_args+=(--lastfm-only)
           fi
           set +e
           python -u update.py "${update_args[@]}" 2>&1 | tee "$update_log"
@@ -236,7 +255,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Save public source responses
-        if: ${{ always() && steps.update.outcome != 'skipped' }}
+        if: ${{ always() && (steps.update.outcome != 'skipped' || steps.lastfm.outcome == 'success') }}
         uses: actions/cache/save@v5
         continue-on-error: true
         with:
@@ -244,6 +263,7 @@ jobs:
           key: post-rock-http-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Commit and push generated catalogs
+        if: env.LASTFM_ONLY != 'true'
         shell: bash
         run: |
           git add -- releases/post-rock/*.csv releases/post-rock/*.md releases/post-rock/*.html releases/post-rock/excluded.json
