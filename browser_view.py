@@ -62,7 +62,7 @@ def render(year, month_rows, headings, years):
              '<nav aria-label="Year and downloads">' + ' '.join(navigation) +
              f' <span>{count:,} albums</span> <a href="{year:04d}.csv" download>Download CSV</a>' +
              f' <a href="{year:04d}.md">Markdown</a></nav>',
-             '<p>Added = first recorded date in this catalog (UTC). '
+             '<p>Added = catalog entry date or the day a missing release month was found (UTC). '
              'Hover over Last.fm artist tags or styles for the full list.</p>', '</header>',
              '<main class="table-scroll" tabindex="0" aria-label="Album releases">', '<table>',
              '<thead><tr>' + ''.join(f'<th scope="col">{escape(label)}</th>' for label in headings) + '</tr></thead>']

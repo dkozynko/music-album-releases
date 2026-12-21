@@ -7,6 +7,7 @@
   "reddit": true,
   "reddit_mode": "auto",
   "musicbrainz": true,
+  "release_dates": true,
   "bandcamp_tag_search": true,
   "bandcamp_discovery": true,
   "bandcamp_review_feeds": ["https://acloserlisten.com/category/rock-post-rock-folk-jazz/feed/"],

@@ -672,6 +672,114 @@ def parse_musicbrainz(payload, year=None, genres=("post-rock",)):
     return output
 
 
+def musicbrainz_date_url(rows):
+    def quoted(value):
+        return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+    terms = [f'(artist:{quoted(r["artist"])} AND releasegroup:{quoted(r["album"])})' for r in rows]
+    return "https://musicbrainz.org/ws/2/release-group/?" + urlencode(
+        {"query": " OR ".join(terms), "fmt": "json", "limit": 100})
+
+
+def date_match_key(artist, album):
+    # Store credits vary in accent marks and in how collaborating acts are joined.
+    artist = re.sub(r"\s+and\s+", " & ", artist, flags=re.I)
+    return tuple("".join(c for c in unicodedata.normalize("NFKD", text.casefold()) if c.isalnum())
+                 for text in (artist, album))
+
+
+def apple_album_date(row, client):
+    query = urlencode({"term": row["artist"] + " " + row["album"], "entity": "album", "limit": 10})
+    payload = json.loads(client.get("https://itunes.apple.com/search?" + query))
+    if not isinstance(payload["results"], list) or not all(isinstance(item, dict) for item in payload["results"]):
+        raise ValueError("Invalid Apple Music search response")
+    key = date_match_key(row["artist"], row["album"])
+    matches = [item for item in payload["results"] if item.get("collectionType") == "Album"
+               and date_match_key(item["artistName"], item["collectionName"]) == key]
+    if len(matches) != 1 or matches[0].get("trackCount", 0) < 2:
+        return None
+    item = matches[0]
+    identifier = str(item["collectionId"])
+    link = urlsplit(item["collectionViewUrl"])
+    if not identifier.isdigit() or link.hostname != "music.apple.com" or not link.path.endswith("/" + identifier):
+        raise ValueError("Unexpected Apple Music album link")
+    day = normalize_date(item["releaseDate"].split("T")[0])
+    return day, "apple-music:" + identifier, "https://music.apple.com" + link.path
+
+
+def lookup_date(row, groups, client):
+    key = date_match_key(row["artist"], row["album"])
+    if not all(key):
+        return None
+    matches = []
+    for group in groups:
+        artist = "".join(c.get("name", c.get("artist", {}).get("name", "")) + c.get("joinphrase", "")
+                         for c in group.get("artist-credit", []))
+        if artist and date_match_key(artist, group["title"]) == key:
+            matches.append(group)
+    if not matches:
+        return apple_album_date(row, client)
+    # An ambiguous match or an earlier original is not permission to use a store reissue.
+    albums = [g for g in matches if g.get("primary-type") == "Album"
+              and not set(g.get("secondary-types", [])) - {"Soundtrack"}]
+    if len(albums) != 1:
+        return None
+    group = albums[0]
+    day = normalize_date(group.get("first-release-date"))
+    if not day or day == str(row["year"]):
+        return apple_album_date(row, client)
+    identifier = group["id"]
+    if not re.fullmatch(r"[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}", identifier):
+        raise ValueError("Invalid MusicBrainz release group ID")
+    return day, "musicbrainz:" + identifier, "https://musicbrainz.org/release-group/" + identifier
+
+
+def refine_dates(rows, years, client):
+    """Look up already identified albums independently of source genre tags."""
+    pending = [r for r in rows if r["year"] in years and len(r["release_date"]) <= 4
+               and r["date_status"] in {"reported", "unknown"} and not from_russia(r)]
+    owners = {key: r["id"] for r in rows for key in r["source_ids"]}
+    errors = []
+    changed = 0
+    for start in range(0, len(pending), 12):
+        batch = pending[start:start + 12]
+        try:
+            result = json.loads(client.get(musicbrainz_date_url(batch)))
+            groups = result["release-groups"]
+            if not isinstance(groups, list) or result["count"] != len(groups) or not all(isinstance(g, dict) for g in groups):
+                raise ValueError("Incomplete MusicBrainz date search")
+        except (ValueError, KeyError, TypeError, OSError) as exc:
+            errors.append(f"MusicBrainz dates, batch {start // 12 + 1}: {exc}")
+            continue
+        for row in batch:
+            try:
+                match = lookup_date(row, groups, client)
+                if not match:
+                    continue
+                day, key, url = match
+                if not day.startswith(str(row["year"]) + "-") or owners.get(key, row["id"]) != row["id"]:
+                    continue
+                owners[key] = row["id"]
+                row.update(release_date=day, date_status="reported")
+                row["date_candidates"] = sorted(set(row["date_candidates"] + [day]))
+                row["source_ids"] = sorted(set(row["source_ids"] + [key]))
+                row["source_urls"] = sorted(set(row["source_urls"] + [url]))
+                changed += 1
+            except (ValueError, KeyError, TypeError, AttributeError, OSError) as exc:
+                errors.append(f"Date lookup for {row['artist']} — {row['album']}: {exc}")
+    print(f"Release dates: refined {changed} of {len(pending)} albums", flush=True)
+    return errors
+
+
+def update_added_dates(rows, previous, today):
+    """Surface newly dated albums once, when they enter a month of the calendar."""
+    for row in rows:
+        old = previous.get(row["id"])
+        if old is not None and len(old) <= 4 and len(row["release_date"]) > 4 and row["date_status"] != "conflict":
+            row["added_date"] = today
+    rows.sort(key=lambda r: (r["year"], r["release_date"] or "9999", r["artist"].casefold(), r["album"].casefold(), r["id"]))
+
+
 def discogs_formats(payload):
     values = list(payload.get("format", []))
     for item in payload.get("formats", []):
@@ -1155,13 +1263,16 @@ class HTTPClient:
         cached = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
         if cached and self.is_challenge(cached["body"]):
             cached = None
-        if cached and (self.offline or not self.refresh and time.time() - path.stat().st_mtime < 86400):
+        lifetime = 7 * 86400 if host == "itunes.apple.com" else 86400
+        if cached and (self.offline or not self.refresh and time.time() - path.stat().st_mtime < lifetime):
             return cached["body"]
         if self.offline:
             raise ValueError(f"No cached response for {url}")
         failure = None
         for attempt in range(3):
             interval = 2.5 if urlsplit(url).hostname == "api.discogs.com" and not self.discogs_token else 1.1
+            if host == "itunes.apple.com":
+                interval = 3.2
             time.sleep(max(0, interval - (time.monotonic() - self.last_request)))
             self.last_request = time.monotonic()
             try:
@@ -1547,6 +1658,8 @@ def source_link(url):
     checked_url(url)
     host = urlsplit(url).hostname
     name = "Bandcamp" if host.endswith(".bandcamp.com") else "MusicBrainz" if host == "musicbrainz.org" else "Discogs" if host.endswith("discogs.com") else "AOTY" if host.endswith("albumoftheyear.org") else "Reddit" if host.endswith("reddit.com") else "Sputnikmusic" if host == "www.sputnikmusic.com" else "Post-Rock Nation" if host == "postrocknation.com" or host.endswith(".postrocknation.com") else host
+    if host == "music.apple.com":
+        name = "Apple Music"
     href = html.escape(quote(url, safe=':/?=&%#@+~.-_'), quote=True)
     return f'<a href="{href}">{table_text(name)}</a>'
 
@@ -1617,7 +1730,7 @@ def render_markdown(year, rows):
              f"[Open compact browser view](https://dkozynko.github.io/music-album-releases/releases/post-rock/{year:04d}.html).", "",
              "Generated from the CSV. An evolving catalog, not an exhaustive census.", "",
              "Each album stays on one line. Hover over shortened Last.fm tags or styles for the full list.", "",
-             "Added is the first date recorded in this catalog (UTC), independent of the release date; — means unknown.", "",
+             "Added shows the date of entry or the day an undated or year-only album first gained a month (UTC). A dash means unknown.", "",
              "Artist tags and listener counts are supplied by [Last.fm](https://www.last.fm).", "",
              "Dates stay partial when the day/month is unknown. Future dates are announced releases and may change.", "",
              "Date status: **primary** = artist/label page; **reported** = catalog; **corrected** = sourced manual correction; **conflict** = sources disagree.", ""]
@@ -1691,6 +1804,7 @@ def main(argv=None):
     parser.add_argument("--refresh", action="store_true", help="Ignore the 24-hour source cache lifetime")
     parser.add_argument("--render-only", action="store_true", help="Regenerate Markdown and browser HTML from CSV without changing CSV")
     parser.add_argument("--lastfm-only", action="store_true", help="Refresh Last.fm artist tags and listeners on saved albums without fetching release sources")
+    parser.add_argument("--dates-only", action="store_true", help="Look up missing release dates for saved albums only")
     parser.add_argument("--reddit-browser", action="store_true", help="Read Reddit wiki with headless Chrome instead of the API")
     parser.add_argument("--reddit-wiki", action="append", default=[], metavar="YEAR=HTML",
                         help="Backfill from a saved public release wiki table, without fetching other sources. Repeat for more years.")
@@ -1700,6 +1814,9 @@ def main(argv=None):
     try:
         for year in args.year:
             date(year, 1, 1)
+        if args.dates_only and (args.lastfm_only or args.input or args.reddit_wiki or args.render_only
+                                or args.reddit_login or args.reddit_browser):
+            raise ValueError("--dates-only cannot be combined with other import or render modes")
         if args.lastfm_only and (args.input or args.reddit_wiki or args.render_only or args.reddit_login):
             raise ValueError("--lastfm-only cannot be combined with --input, --reddit-wiki, --render-only or --reddit-login")
         if args.reddit_wiki and (args.reddit_login or args.render_only):
@@ -1718,6 +1835,18 @@ def main(argv=None):
                 print("Reddit browser session and public wiki cache are ready; run --reddit-browser to update catalogs.")
             return 1 if errors else 0
         existing = read_catalog(args.output_dir)
+        previous = {r["id"]: r["release_date"] for r in existing}
+        today = datetime.now(timezone.utc).date().isoformat()
+        if args.dates_only:
+            if not any(r["year"] in args.year for r in existing):
+                raise ValueError("No saved albums for the requested years")
+            client = HTTPClient(args.cache_dir, args.offline, args.refresh)
+            errors = refine_dates(existing, set(args.year), client) + client.errors
+            update_added_dates(existing, previous, today)
+            write_catalog(args.output_dir, existing, args.year)
+            for error in errors:
+                print("Warning: " + error, file=sys.stderr)
+            return 1 if errors else 0
         if args.lastfm_only:
             from lastfm import enrich
             backfill_added_dates(existing, args.output_dir)
@@ -1761,10 +1890,14 @@ def main(argv=None):
             seeds = [r for r in seeds if int(r.get("year") or r["release_date"][:4]) in args.year]
             client = HTTPClient(args.cache_dir, args.offline, args.refresh)
             observations, errors = collect_sources(config, set(args.year), client, seeds, existing, excluded)
-            errors += client.errors
         observations, existing = reconcile_bandcamp_references(observations, existing, corrections)
         rows = merge_catalog(list(observations) + excluded, existing, corrections)
         errors += enrich_cached_discogs_styles(rows, args.cache_dir)
+        if not input_only:
+            if config.get("release_dates", False):
+                errors += refine_dates(rows, set(args.year), client)
+            errors += client.errors
+        update_added_dates(rows, previous, today)
         if not input_only and config.get("lastfm_artist_tags", False):
             from lastfm import enrich
             errors += enrich(rows, set(args.year), args.cache_dir, args.offline, args.refresh)
