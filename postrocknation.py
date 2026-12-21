@@ -205,12 +205,17 @@ def parse_archive(document):
     return rows, first, last, total
 
 
-def parse_profile(document):
+def profile_metadata(document):
     page = Page(document)
     headings = [' '.join(h).strip() for h in page.headings]
     if not artist_url(page.canonical) or not any(h and not re.fullmatch(r'log\s*in(?: to continue)?|sign in', h, re.I) for h in headings):
         raise ValueError('Post-Rock Nation response is not an artist profile')
-    return sorted(set(page.styles))
+    origin = next((value for label, value in zip(page.text, page.text[1:]) if label == 'Origin:'), '')
+    return sorted(set(page.styles)), origin
+
+
+def parse_profile(document):
+    return profile_metadata(document)[0]
 
 
 def parse_detail(document, identifier):
@@ -245,16 +250,18 @@ def collect_postrocknation(client, years, existing=()):
             row['year'] = saved[identifier][0]
         if row['release_type'] == 'album':
             styles = []
-            for url in row['source_urls']:
-                if not artist_url(url):
-                    continue
+            artists = [url for url in row['source_urls'] if artist_url(url)]
+            for url in artists:
                 if url not in profiles:
                     try:
-                        profiles[url] = parse_profile(client.get(url))
+                        profiles[url] = profile_metadata(client.get(url))
                     except (ValueError, KeyError, TypeError, OSError) as error:
                         errors.append(f'Post-Rock Nation artist {url}: {error}')
-                        profiles[url] = []
-                styles.extend(profiles[url])
+                        profiles[url] = ([], '')
+                tags, location = profiles[url]
+                styles.extend(tags)
+                if location and len(artists) == 1:
+                    row.update(artist_location=location, location_source='Post-Rock Nation')
             row['styles'] = sorted(set(styles))
         rows.append(row)
         accepted.add(identifier)

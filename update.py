@@ -33,13 +33,14 @@ ROOT = Path(__file__).resolve().parent
 USER_AGENT = "music-album-releases/0.1 (https://github.com/dkozynko/music-album-releases)"
 TAGS_FIRST_FIELDS = ["id", "year", "artist", "album", "lastfm_artist_tags", "styles", "release_date", "added_date",
                      "date_status", "release_type", "date_candidates", "source_ids", "source_urls", "notes"]
-FIELDS = [*TAGS_FIRST_FIELDS[:5], "lastfm_listeners", *TAGS_FIRST_FIELDS[5:]]
+LISTENER_FIELDS = [*TAGS_FIRST_FIELDS[:5], "lastfm_listeners", *TAGS_FIRST_FIELDS[5:]]
+FIELDS = [*LISTENER_FIELDS, "artist_location", "location_source", "discogs_countries"]
 STYLE_FIRST_FIELDS = TAGS_FIRST_FIELDS.copy()
 STYLE_FIRST_FIELDS[4:6] = ["styles", "lastfm_artist_tags"]
 PREVIOUS_FIELDS = [field for field in STYLE_FIRST_FIELDS if field != "added_date"]
 STYLE_FIELDS = [field for field in PREVIOUS_FIELDS if field != "lastfm_artist_tags"]
 LEGACY_FIELDS = [field for field in STYLE_FIELDS if field != "styles"]
-LIST_FIELDS = {"styles", "lastfm_artist_tags", "date_candidates", "source_ids", "source_urls"}
+LIST_FIELDS = {"styles", "lastfm_artist_tags", "date_candidates", "source_ids", "source_urls", "discogs_countries"}
 STATUSES = {"unknown", "reported", "primary", "corrected", "conflict"}
 NON_ALBUMS = {"ep", "single", "live", "compilation", "remix", "demo", "reissue", "excluded"}
 DISCOGS_STYLES = {"post-rock": "Post Rock", "post-metal": "Post-Metal"}
@@ -87,6 +88,31 @@ def selected_genres(config):
 
 def matches_genres(tags, genres):
     return bool({normalized(tag) for tag in tags} & {normalized(genre) for genre in genres})
+
+
+RUSSIA = {"russia", "russian federation", "россия", "російська федерація", "росія", "российская федерация"}
+RUSSIA_CODES = RUSSIA | {"ru", "rus", "рф", "🇷🇺"}
+LOCATION_PRIORITY = {"Reddit": 1, "Post-Rock Nation": 2, "MusicBrainz": 3, "Bandcamp": 4, "Correction": 5}
+
+
+def russia_evidence(row):
+    """Keep the original editions' markets separate from the artist's location."""
+    location = row.get("artist_location", "").strip().casefold()
+    if location.rsplit(",", 1)[-1].strip() in RUSSIA_CODES:
+        return row.get("location_source") or "artist location"
+    markets = {v.strip().casefold() for v in string_list(row.get("discogs_countries", []))}
+    markets -= {"", "unknown", "worldwide"}
+    if markets and markets <= RUSSIA_CODES:
+        return "Discogs"
+    if location in {"", "unknown", "n/a", "-", "—"}:
+        for field in ("styles", "lastfm_artist_tags"):
+            if any(tag.strip().casefold() in RUSSIA | {"russian"} for tag in string_list(row.get(field, []))):
+                return field
+    return ""
+
+
+def from_russia(row):
+    return bool(russia_evidence(row))
 
 
 def normalize_added_date(value):
@@ -163,6 +189,9 @@ def prepare(record):
     if row["release_date"] and (row["date_status"] != "conflict" or not row["date_candidates"]):
         row["date_candidates"] = sorted(set(row["date_candidates"] + [row["release_date"]]))
     row["notes"] = str(row.get("notes", ""))
+    row["artist_location"] = " ".join((row.get("artist_location") or "").split())
+    row["location_source"] = (row.get("location_source") or "") if row["artist_location"] else ""
+    row["discogs_countries"] = style_list(row.get("discogs_countries", []))
     return row
 
 
@@ -171,13 +200,15 @@ def validate_corrections(corrections):
         if "id" in correction or not (correction.get("source_id") or
                                       correction.get("artist") and correction.get("album")):
             raise ValueError("Match corrections with source_id or artist + album; CSV id is read-only")
-        for field in ("source_id", "artist", "album", "canonical_artist", "canonical_album"):
+        for field in ("source_id", "artist", "album", "canonical_artist", "canonical_album", "artist_location"):
             if field in correction and (not isinstance(correction[field], str) or not correction[field].strip()):
                 raise ValueError(f"A correction needs a nonempty {field}")
         if "release_type" in correction and str(correction["release_type"]).strip().lower() not in NON_ALBUMS | {"album"}:
             raise ValueError(f"Unknown correction release type: {correction['release_type']}")
         if "exclude" in correction and not isinstance(correction["exclude"], bool):
             raise ValueError("Correction exclude must be true or false")
+        if "artist_location" in correction:
+            checked_url(correction.get("source_url", ""))
         if "release_date" in correction:
             if not normalize_date(correction["release_date"]):
                 raise ValueError("A date correction must provide an original release date")
@@ -203,6 +234,7 @@ def apply_corrections(row, corrections):
         if lastfm_artist_key(artist) != lastfm_artist_key(row["artist"]):
             row["lastfm_artist_tags"] = []
             row["lastfm_listeners"] = None
+            row["artist_location"] = row["location_source"] = ""
         row["artist"] = artist
         row["album"] = correction.get("canonical_album", row["album"])
         if "canonical_artist" in correction or "canonical_album" in correction:
@@ -218,6 +250,8 @@ def apply_corrections(row, corrections):
         if "release_type" in correction:
             row["release_type"] = correction["release_type"].strip().lower()
             row["_type_corrected"] = True
+        if correction.get("artist_location"):
+            row.update(artist_location=correction["artist_location"], location_source="Correction")
         if correction.get("exclude"):
             row["_excluded"] = True
         if correction.get("note"):
@@ -360,9 +394,14 @@ def merge_catalog(observations, existing=(), corrections=(), *, added_on=None):
         assigned_ids.add(identifier)
         lastfm_artist = lastfm_artist_key(preferred["artist"])
         artist_rows = [r for r in group if lastfm_artist_key(r["artist"]) == lastfm_artist]
+        location = max((r for r in artist_rows if r["artist_location"]), default=None,
+                       key=lambda r: (LOCATION_PRIORITY.get(r["location_source"], 0), not r.get("_saved")))
         output.append({
             "id": identifier, "year": int(value[:4]) if value else preferred["year"],
             "artist": preferred["artist"], "album": preferred["album"],
+            "artist_location": location["artist_location"] if location else "",
+            "location_source": location["location_source"] if location else "",
+            "discogs_countries": style_list([v for r in group for v in r["discogs_countries"]]),
             "styles": style_list([v for r in group for v in r["styles"]]),
             "lastfm_artist_tags": lastfm_tag_list([v for r in artist_rows for v in r["lastfm_artist_tags"]]),
             "lastfm_listeners": next((r["lastfm_listeners"] for r in reversed(artist_rows)
@@ -441,6 +480,8 @@ class BandcampPage(HTMLParser):
         self.client_items = []
         self.links = []
         self.tags = []
+        self.owner = self.location = ""
+        self.in_location = False
         self.is_catalog = False
         self._tag = False
         self.feed(document)
@@ -449,6 +490,12 @@ class BandcampPage(HTMLParser):
         attrs = dict(attrs)
         if "data-tralbum" in attrs:
             self.data = json.loads(attrs["data-tralbum"])
+        if (attrs.get("data-band") or "").lstrip().startswith("{"):
+            band = json.loads(attrs["data-band"])
+            if isinstance(band, dict):
+                self.owner = band.get("name") or ""
+        if tag == "span" and "location" in (attrs.get("class") or "").split():
+            self.in_location = True
         if "data-client-items" in attrs:
             items = json.loads(attrs["data-client-items"])
             if not isinstance(items, list):
@@ -463,10 +510,14 @@ class BandcampPage(HTMLParser):
                 self.links.append(attrs["href"])
 
     def handle_data(self, data):
+        if self.in_location and data.strip():
+            self.location = data.strip()
         if self._tag and data.strip():
             self.tags.append(data.strip())
 
     def handle_endtag(self, tag):
+        if tag == "span":
+            self.in_location = False
         if tag == "a":
             self._tag = False
 
@@ -518,8 +569,11 @@ def parse_bandcamp_album(document, url):
         kind = "demo"
     elif "compilation" in tags or normalized(current.get("artist") or data.get("artist", "")) in {"various", "variousartists"}:
         kind = "compilation"
+    artist = current.get("artist") or data.get("artist")
+    location = page.location if artist and normalized(page.owner) == normalized(artist) else ""
     return {
-        "artist": current.get("artist") or data.get("artist"), "album": title,
+        "artist": artist, "album": title,
+        "artist_location": location, "location_source": "Bandcamp" if location else "",
         "year": int(value[:4]) if value else None,
         "release_date": value, "date_status": "primary" if value else "unknown",
         "bandcamp_track_count": len(data.get("trackinfo") or []),
@@ -605,8 +659,11 @@ def parse_musicbrainz(payload, year=None, genres=("post-rock",)):
         value = normalize_date(group.get("first-release-date", ""))
         artist = "".join(c.get("name", c.get("artist", {}).get("name", "")) + c.get("joinphrase", "")
                          for c in group.get("artist-credit", [])).strip()
+        credits = group.get("artist-credit", [])
+        country = credits[0].get("artist", {}).get("country") if len(credits) == 1 else ""
         output.append({
             "artist": artist, "album": group["title"], "year": int(value[:4]) if value else year,
+            "artist_location": country or "", "location_source": "MusicBrainz" if country else "",
             "release_date": value, "date_status": "reported" if value else "unknown", "release_type": kind,
             "styles": style_list([tag["name"] for tag in group.get("tags", [])]),
             "source_ids": ["musicbrainz:" + group["id"]],
@@ -631,6 +688,11 @@ def discogs_non_album(payload):
                           r"(?:^|[\s([])e\.?p\.?(?:\d+|$|[\s)\]])|\b(?:demos|remixes)\b", title, re.I))
 
 
+def discogs_countries(editions):
+    return style_list([item["country"] for item in editions if item.get("country")
+                       and not discogs_formats(item) & {"reissue", "repress", "remastered", "unofficialrelease"}])
+
+
 def discogs_observation(payload, value, identifiers, url):
     credits = []
     for item in payload["artists"]:
@@ -640,6 +702,7 @@ def discogs_observation(payload, value, identifiers, url):
     return prepare({"artist": "".join(credits).strip(), "album": payload["title"],
                     "release_date": value, "year": int(value[:4]), "date_status": "reported",
                     "release_type": "album", "styles": payload.get("styles") or [],
+                    "discogs_countries": discogs_countries([payload]),
                     "source_ids": identifiers, "source_urls": [url], "notes": ""})
 
 
@@ -731,12 +794,16 @@ def collect_discogs(client, years, genres=("post-rock",)):
                 master_id = int(payload.get("master_id") or 0)
                 if master_id < 0:
                     raise ValueError("Negative master identifier")
+                if payload.get("country"):
+                    releases[identifier]["country"] = payload["country"]
+                releases[identifier]["format"] = list(discogs_formats(releases[identifier]) | discogs_formats(payload))
                 if master_id > 0:
                     releases[identifier]["style"] = style_list(releases[identifier].get("style", []) + (payload.get("styles") or []))
                     masters.setdefault(master_id, set()).add(identifier)
                 else:
                     row = parse_discogs_release(payload, year, genres)
                     if row:
+                        row["discogs_countries"] = discogs_countries([releases[identifier]])
                         row["styles"] = style_list(row["styles"] + releases[identifier].get("style", []))
                         rows.append(row)
             except (ValueError, KeyError, TypeError) as error:
@@ -750,6 +817,7 @@ def collect_discogs(client, years, genres=("post-rock",)):
                     raise ValueError("Discogs returned a different master")
                 row = parse_discogs_master(payload, year, sorted(editions))
                 if row:
+                    row["discogs_countries"] = discogs_countries(releases[rid] for rid in editions)
                     row["styles"] = style_list(row["styles"] + [v for rid in editions for v in releases[rid].get("style", [])])
                     rows.append(row)
             except (ValueError, KeyError, TypeError) as error:
@@ -845,6 +913,8 @@ def parse_reddit(payload, year, warnings=None):
         if header[0] != "releasedate" or header[1] not in {"band", "artist"} or not header[2].startswith("album"):
             continue
         found_table = True
+        location_col = next((i for i, c in enumerate(table[0])
+                             if normalized(c["text"]) in {"hailsfrom", "country", "origin", "location"}), None)
         for number, cells in enumerate(table[1:], 1):
             if not any(c["text"] for c in cells):
                 continue
@@ -897,8 +967,10 @@ def parse_reddit(payload, year, warnings=None):
                     continue
                 if urlsplit(primary_url).path.startswith("/album/"):
                     identifiers.append("bandcamp-url:" + primary_url)
+            location = cells[location_col]["text"] if location_col is not None and location_col < len(cells) else ""
             rows.append({
                 "artist": artist, "album": album, "year": year, "release_date": value,
+                "artist_location": location, "location_source": "Reddit" if location else "",
                 "date_status": "reported", "release_type": kind,
                 "source_ids": identifiers,
                 "source_urls": sorted(set(urls + [wiki_url])),
@@ -1383,7 +1455,7 @@ def read_catalog(output_dir):
     for path in sorted(output_dir.glob("[0-9][0-9][0-9][0-9].csv")):
         with path.open(encoding="utf-8", newline="") as stream:
             reader = csv.DictReader(stream)
-            if reader.fieldnames not in (FIELDS, TAGS_FIRST_FIELDS, STYLE_FIRST_FIELDS, PREVIOUS_FIELDS, STYLE_FIELDS, LEGACY_FIELDS):
+            if reader.fieldnames not in (FIELDS, LISTENER_FIELDS, TAGS_FIRST_FIELDS, STYLE_FIRST_FIELDS, PREVIOUS_FIELDS, STYLE_FIELDS, LEGACY_FIELDS):
                 raise ValueError(f"Unexpected CSV columns in {path}; use --input to import other formats")
             rows.extend(prepare(r) for r in reader)
     return rows
@@ -1446,6 +1518,8 @@ def enrich_cached_discogs_styles(rows, cache_dir):
                 if cached["url"] != url or int(payload["id"]) != int(identifier):
                     raise ValueError("Cached Discogs source identity mismatch")
                 labels += string_list(payload.get("styles") or [])
+                if kind == "release":
+                    row["discogs_countries"] = style_list(row.get("discogs_countries", []) + discogs_countries([payload]))
             except (ValueError, KeyError, TypeError, OSError) as error:
                 errors.append(f"Discogs styles {source_id}: {error}")
         row["styles"] = style_list(labels)
@@ -1460,7 +1534,7 @@ def retained_exclusions(existing, observations):
         if row["release_type"] not in NON_ALBUMS:
             continue
         key = (album_key(row["artist"], row["album"]), row["release_type"], tuple(row["source_ids"]))
-        records[key] = {field: row[field] for field in FIELDS
+        records[key] = {field: row[field] for field in LISTENER_FIELDS
                         if field not in {"id", "lastfm_artist_tags", "lastfm_listeners", "added_date"}}
     return [records[key] for key in sorted(records)]
 
@@ -1532,12 +1606,13 @@ def album_table_row(row, compact=False, small_text=False):
 
 def render_html(year, rows, years=()):
     from browser_view import render
+    rows = [r for r in rows if not from_russia(r)]
     groups = [(month, [album_table_row(row, compact=True) for row in selected]) for month, selected in month_groups(year, rows)]
     return render(year, groups, TABLE_HEADINGS, years)
 
 
 def render_markdown(year, rows):
-    rows = [r for r in rows if int(r["year"]) == year]
+    rows = [r for r in rows if int(r["year"]) == year and not from_russia(r)]
     lines = [f"# Post-rock / post-metal albums — {year}", "", f"{len(rows)} albums. [Download CSV]({year}.csv).", "",
              f"[Open compact browser view](https://dkozynko.github.io/music-album-releases/releases/post-rock/{year:04d}.html).", "",
              "Generated from the CSV. An evolving catalog, not an exhaustive census.", "",
@@ -1556,11 +1631,28 @@ def render_markdown(year, rows):
     return "\n".join(lines).rstrip() + "\n"
 
 
-def write_catalog(output_dir, rows, years):
+def write_catalog(output_dir, rows, years, *, excluded=None):
     from browser_view import index
     years = set(years) | {r["year"] for r in rows} | {int(p.stem) for p in output_dir.glob("[0-9][0-9][0-9][0-9].csv")}
+    # Partial imports may have no origin metadata. Remember excluded releases
+    # by their existing identities, just like other out-of-scope releases.
+    kept, blocked = [], []
+    for row in rows:
+        evidence = russia_evidence(row)
+        if evidence:
+            blocked.append(dict(row, release_type="excluded", notes=f"Russia ({evidence})"))
+        else:
+            kept.append(row)
+    path = output_dir / "excluded.json"
+    if blocked:
+        if excluded is None:
+            excluded = load_list(path) if path.exists() else []
+        excluded = retained_exclusions(excluded, blocked)
+        print(f"Excluded {len(blocked)} albums from Russia")
+    if excluded is not None:
+        atomic_write(path, json.dumps(excluded, ensure_ascii=False, indent=2) + "\n")
     for year in sorted(years):
-        selected = [r for r in rows if r["year"] == year]
+        selected = [r for r in kept if r["year"] == year]
         stream = io.StringIO(newline="")
         writer = csv.DictWriter(stream, fieldnames=FIELDS, lineterminator="\n")
         writer.writeheader()
@@ -1679,8 +1771,7 @@ def main(argv=None):
         if not rows and errors and not existing and not observations:
             raise ValueError("All sources failed and there is no existing catalog to preserve")
         excluded = retained_exclusions(excluded, observations)
-        write_catalog(args.output_dir, rows, args.year)
-        atomic_write(exclusions_path, json.dumps(excluded, ensure_ascii=False, indent=2) + "\n")
+        write_catalog(args.output_dir, rows, args.year, excluded=excluded)
         for error in errors:
             print("Warning: " + error, file=sys.stderr)
         return 1 if errors else 0

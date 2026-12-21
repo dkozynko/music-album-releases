@@ -65,5 +65,40 @@
     "canonical_album": "What Is Lost Will Return",
     "release_date": "2026-09-04",
     "source_url": "https://swimhq.bandcamp.com/album/what-is-lost-will-return"
+  },
+  {
+    "source_id": "musicbrainz:b7bb3c5a-d4b7-4928-ba75-c28846bc99d4",
+    "artist_location": "North Carolina, United States",
+    "source_url": "https://refuserecords.bandcamp.com/album/hope-against-hope-lp"
+  },
+  {
+    "source_id": "discogs-release:35362993",
+    "artist_location": "Abruzzo, Italy",
+    "source_url": "https://dormeansdor.bandcamp.com/album/the-dream-in-which-i-die"
+  },
+  {
+    "source_id": "discogs-master:4134844",
+    "artist_location": "Barnaul, Russia",
+    "source_url": "https://www.metal-archives.com/band/view/id/86859"
+  },
+  {
+    "source_id": "postrocknation:21627",
+    "artist_location": "United States",
+    "source_url": "https://jyroscope.bandcamp.com/album/overdue"
+  },
+  {
+    "source_id": "discogs-release:38478621",
+    "artist_location": "Netherlands",
+    "source_url": "https://worm.org/2026/04/07/focus-on-minorie-label-lp-launches-23rd-april-worm/"
+  },
+  {
+    "source_id": "musicbrainz:60909f43-7e3c-454d-8718-7a7dcb2e5fa7",
+    "artist_location": "Chelyabinsk, Russia",
+    "source_url": "https://musicbrainz.org/artist/182430af-bc1c-4028-b2c8-37d77e0df225"
+  },
+  {
+    "source_id": "bandcamp:3969388048",
+    "artist_location": "Novosibirsk, Russia",
+    "source_url": "https://www.dprp.net/reviews/2018/061"
   }
 ]

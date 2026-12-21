@@ -22,9 +22,9 @@ def refresh(output, cache, *, missing_only):
     for warning in warnings:
         print("Warning:", warning)
     changed = [r for r, old in zip(rows, before) if (r["lastfm_artist_tags"], r["lastfm_listeners"]) != old]
-    years = {r["year"] for r in changed}
+    years = {r["year"] for r in changed} | {r["year"] for r in rows if update.from_russia(r)}
     print(f"Last.fm: updated {len(changed)} albums across {len(years)} years")
-    if changed:
+    if years:
         update.write_catalog(output, rows, years)
     return years, warnings
 
@@ -46,17 +46,18 @@ def publish(*, missing_only):
             output = Path(folder)
             index = output / "index"
             for name in git("ls-tree", "--name-only", parent + ":" + CATALOG).splitlines():
-                if re.fullmatch(r"[0-9]{4}\.csv", name):
+                if name == "excluded.json" or re.fullmatch(r"[0-9]{4}\.csv", name):
                     (output / name).write_text(git("show", f"{parent}:{CATALOG}/{name}") + "\n", encoding="utf-8")
             years, warnings = refresh(output, Path(".cache/http"), missing_only=missing_only)
             if not years:
                 return warnings
             git("read-tree", parent, index=index)
-            for year in sorted(years):
-                for ext in ("csv", "md", "html"):
-                    name = f"{year}.{ext}"
-                    blob = git("hash-object", "-w", "--no-filters", str(output / name))
-                    git("update-index", "--add", "--cacheinfo", f"100644,{blob},{CATALOG}/{name}", index=index)
+            files = [f"{year}.{ext}" for year in sorted(years) for ext in ("csv", "md", "html")]
+            if (output / "excluded.json").exists():
+                files.append("excluded.json")
+            for name in files:
+                blob = git("hash-object", "-w", "--no-filters", str(output / name))
+                git("update-index", "--add", "--cacheinfo", f"100644,{blob},{CATALOG}/{name}", index=index)
             tree = git("write-tree", index=index)
             commit = git("commit-tree", tree, "-p", parent, "-m", "Update Last.fm artist tags and listeners")
         try:

@@ -4061,6 +4061,38 @@
   },
   {
     "year": 2025,
+    "artist": "April Rain",
+    "album": "Aperture",
+    "styles": [
+      "instrumental rock",
+      "Post-rock",
+      "rock",
+      "Saint Petersburg",
+      "Space rock"
+    ],
+    "release_date": "2025-10-10",
+    "date_status": "primary",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025-10-10"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://aprilrain.bandcamp.com/album/aperture",
+      "bandcamp:3065326545",
+      "postrocknation:19724",
+      "reddit-wiki:2025:6bc8a8e60da92519"
+    ],
+    "source_urls": [
+      "https://aprilrain.bandcamp.com/album/aperture",
+      "https://postrocknation.com/albums/19724/aperture",
+      "https://postrocknation.com/bands/2809/april-rain",
+      "https://postrocknation.com/page/release-archive",
+      "https://www.reddit.com/r/postrock/wiki/albums/2025/"
+    ],
+    "notes": "Russia (Bandcamp)"
+  },
+  {
+    "year": 2025,
     "artist": "A R A J U A",
     "album": "Dearest Sun, You Thick Light",
     "styles": [],
@@ -5556,6 +5588,54 @@
   },
   {
     "year": 2025,
+    "artist": "Bagefter",
+    "album": "Miracle",
+    "styles": [
+      "Alternative Rock",
+      "Post Rock",
+      "Post-Hardcore",
+      "Post-Metal"
+    ],
+    "release_date": "2025-04-25",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025-04-25"
+    ],
+    "source_ids": [
+      "discogs-release:33227352"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/release/33227352"
+    ],
+    "notes": "Russia (Discogs)"
+  },
+  {
+    "year": 2025,
+    "artist": "Bagefter",
+    "album": "what we've become?",
+    "styles": [
+      "Metalcore",
+      "Post Rock",
+      "Post-Metal",
+      "Progressive Metal"
+    ],
+    "release_date": "2025-01-23",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025-01-23"
+    ],
+    "source_ids": [
+      "discogs-release:36298318"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/release/36298318"
+    ],
+    "notes": "Russia (Discogs)"
+  },
+  {
+    "year": 2025,
     "artist": "Balmorhea",
     "album": "I Thought I Wanted To Meet You",
     "styles": [],
@@ -6545,6 +6625,55 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "Birth Of The Monolith",
+    "album": "Vinum Nihili",
+    "styles": [
+      "Black Metal",
+      "Post-Metal",
+      "Sludge Metal"
+    ],
+    "release_date": "2026-06-05",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2026-06-05"
+    ],
+    "source_ids": [
+      "discogs-release:37595895"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/release/37595895"
+    ],
+    "notes": "Russia (Discogs)"
+  },
+  {
+    "year": 2026,
+    "artist": "Bizarrekult",
+    "album": "Alt Som Finnes",
+    "styles": [
+      "Black Metal",
+      "Post-Metal"
+    ],
+    "release_date": "2026",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2026"
+    ],
+    "source_ids": [
+      "discogs-master:4134844",
+      "discogs-release:36522331",
+      "discogs-release:36523804",
+      "discogs-release:36523816",
+      "discogs-release:36560341"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/master/4134844"
+    ],
+    "notes": "Russia (Correction)"
+  },
+  {
     "year": 2025,
     "artist": "Black Country, New Road",
     "album": "Besties",
@@ -6813,6 +6942,44 @@
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2025,
+    "artist": "Blankenberge",
+    "album": "Decisions",
+    "styles": [
+      "Dream pop",
+      "Post Rock",
+      "rock",
+      "Shoegaze",
+      "Slowcore"
+    ],
+    "release_date": "2025-07-25",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025",
+      "2025-07-25"
+    ],
+    "source_ids": [
+      "discogs-master:3908872",
+      "discogs-release:34537750",
+      "discogs-release:34537816",
+      "discogs-release:34658686",
+      "discogs-release:34672264",
+      "discogs-release:34908926",
+      "discogs-release:36977367",
+      "musicbrainz:62dcfbbf-4499-4e8f-a6a4-2ca1023bcfd2",
+      "postrocknation:18377"
+    ],
+    "source_urls": [
+      "https://musicbrainz.org/release-group/62dcfbbf-4499-4e8f-a6a4-2ca1023bcfd2",
+      "https://postrocknation.com/albums/18377/decisions",
+      "https://postrocknation.com/bands/196/blankenberge",
+      "https://postrocknation.com/page/release-archive",
+      "https://www.discogs.com/master/3908872"
+    ],
+    "notes": "Russia (lastfm_artist_tags)"
   },
   {
     "year": 2025,
@@ -7911,6 +8078,30 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2025,
+    "artist": "Cats Never Die",
+    "album": "Bittersweet",
+    "styles": [
+      "Post-rock",
+      "Shoegaze"
+    ],
+    "release_date": "2025-06-27",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025-06-27"
+    ],
+    "source_ids": [
+      "postrocknation:18084"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/18084/bittersweet",
+      "https://postrocknation.com/bands/892/cats-never-die",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Russia (lastfm_artist_tags)"
+  },
+  {
     "year": 2026,
     "artist": "Ceiling Spirits",
     "album": "Daybreak",
@@ -8243,6 +8434,57 @@
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2025,
+    "artist": "Chikoi the Maid",
+    "album": "From The Past to The Future",
+    "styles": [
+      "electro",
+      "metal",
+      "post-rock",
+      "rock"
+    ],
+    "release_date": "2025-04-30",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025-04-30"
+    ],
+    "source_ids": [
+      "musicbrainz:cbadff7a-b8a7-46a8-8a46-4e3df30eccc9"
+    ],
+    "source_urls": [
+      "https://musicbrainz.org/release-group/cbadff7a-b8a7-46a8-8a46-4e3df30eccc9"
+    ],
+    "notes": "Russia (lastfm_artist_tags)"
+  },
+  {
+    "year": 2026,
+    "artist": "Chikoi the Maid",
+    "album": "I have never seen clouds",
+    "styles": [
+      "alternative",
+      "maidcore",
+      "math rock",
+      "metal",
+      "post-rock",
+      "rock electro",
+      "russia"
+    ],
+    "release_date": "2026-08-07",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2026-08-07"
+    ],
+    "source_ids": [
+      "musicbrainz:556027d7-b783-4eb4-a4af-d2fd21e67bfc"
+    ],
+    "source_urls": [
+      "https://musicbrainz.org/release-group/556027d7-b783-4eb4-a4af-d2fd21e67bfc"
+    ],
+    "notes": "Russia (styles)"
   },
   {
     "year": 2025,
@@ -9018,6 +9260,43 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "City of the Lost",
+    "album": "A Journey of a Thousand Miles",
+    "styles": [
+      "alternative",
+      "ambient",
+      "Djent",
+      "indie",
+      "instrumental",
+      "instrumental rock",
+      "Post-rock",
+      "progressive",
+      "rock",
+      "город Москва"
+    ],
+    "release_date": "2026-03-18",
+    "date_status": "primary",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2026-03-18"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://cityofthelost.bandcamp.com/album/a-journey-of-a-thousand-miles",
+      "bandcamp:3255207156",
+      "postrocknation:21453",
+      "reddit-wiki:2026:9be8e84b3084874a"
+    ],
+    "source_urls": [
+      "https://cityofthelost.bandcamp.com/album/a-journey-of-a-thousand-miles",
+      "https://postrocknation.com/albums/21453/a-journey-of-a-thousand-miles",
+      "https://postrocknation.com/bands/213/city-of-the-lost",
+      "https://postrocknation.com/page/release-archive",
+      "https://www.reddit.com/r/postrock/wiki/albums/2026/"
+    ],
+    "notes": "Russia (Bandcamp)"
+  },
+  {
     "year": 2025,
     "artist": "City of the Lost",
     "album": "And Finally Found",
@@ -9161,6 +9440,112 @@
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2025,
+    "artist": "City of the Lost",
+    "album": "Laminar",
+    "styles": [
+      "alternative",
+      "Djent",
+      "garage",
+      "indie rock",
+      "instrumental",
+      "Post-rock",
+      "progressive rock",
+      "rock",
+      "город Москва"
+    ],
+    "release_date": "2025-09-04",
+    "date_status": "primary",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025-09-04"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://cityofthelost.bandcamp.com/album/laminar",
+      "bandcamp:860039749",
+      "musicbrainz:dc97ee22-a2fb-4872-b9f9-929fed5ae6ed",
+      "postrocknation:19426",
+      "reddit-wiki:2025:27a515e3b3ab4f2c"
+    ],
+    "source_urls": [
+      "https://cityofthelost.bandcamp.com/album/laminar",
+      "https://musicbrainz.org/release-group/dc97ee22-a2fb-4872-b9f9-929fed5ae6ed",
+      "https://postrocknation.com/albums/19426/laminar",
+      "https://postrocknation.com/bands/213/city-of-the-lost",
+      "https://postrocknation.com/page/release-archive",
+      "https://www.reddit.com/r/postrock/wiki/albums/2025/"
+    ],
+    "notes": "Russia (Bandcamp)"
+  },
+  {
+    "year": 2025,
+    "artist": "City of the Lost",
+    "album": "Liminal",
+    "styles": [
+      "ambient",
+      "Djent",
+      "instrumental",
+      "Post-rock",
+      "rock",
+      "город Москва"
+    ],
+    "release_date": "2025-11-15",
+    "date_status": "primary",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025-11-15"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://cityofthelost.bandcamp.com/album/liminal",
+      "bandcamp:2891120717",
+      "postrocknation:20363",
+      "reddit-wiki:2025:bd33c2011125176d"
+    ],
+    "source_urls": [
+      "https://cityofthelost.bandcamp.com/album/liminal",
+      "https://postrocknation.com/albums/20363/liminal",
+      "https://postrocknation.com/bands/213/city-of-the-lost",
+      "https://postrocknation.com/page/release-archive",
+      "https://www.reddit.com/r/postrock/wiki/albums/2025/"
+    ],
+    "notes": "Russia (Bandcamp)"
+  },
+  {
+    "year": 2025,
+    "artist": "City of the Lost",
+    "album": "Luminar",
+    "styles": [
+      "Djent",
+      "indie rock",
+      "instrumental",
+      "post-metal",
+      "Post-rock",
+      "progressive rock",
+      "rock",
+      "город Москва"
+    ],
+    "release_date": "2025-05-01",
+    "date_status": "primary",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025-05-01"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://cityofthelost.bandcamp.com/album/luminar",
+      "bandcamp:646621957",
+      "postrocknation:17614",
+      "reddit-wiki:2025:ee9ff9fe24e0ca5c"
+    ],
+    "source_urls": [
+      "https://cityofthelost.bandcamp.com/album/luminar",
+      "https://postrocknation.com/albums/17614/luminar",
+      "https://postrocknation.com/bands/213/city-of-the-lost",
+      "https://postrocknation.com/page/release-archive",
+      "https://www.reddit.com/r/postrock/wiki/albums/2025/"
+    ],
+    "notes": "Russia (Bandcamp)"
   },
   {
     "year": 2025,
@@ -10373,6 +10758,30 @@
       "https://www.reddit.com/r/postrock/wiki/albums/2026/"
     ],
     "notes": ""
+  },
+  {
+    "year": 2025,
+    "artist": "Crust",
+    "album": "Where Light Fears to Descend",
+    "styles": [
+      "Black Metal",
+      "Death Metal",
+      "Post-Metal"
+    ],
+    "release_date": "2025",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025"
+    ],
+    "source_ids": [
+      "discogs-master:4146847",
+      "discogs-release:34073068"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/master/4146847"
+    ],
+    "notes": "Russia (lastfm_artist_tags)"
   },
   {
     "year": 2025,
@@ -12078,6 +12487,34 @@
   },
   {
     "year": 2025,
+    "artist": "Dog Chasing Sun",
+    "album": "Outlaw Till the End",
+    "styles": [
+      "doom metal",
+      "instrumental",
+      "metal",
+      "post-metal",
+      "post-rock",
+      "psychedelic rock",
+      "rock",
+      "western"
+    ],
+    "release_date": "2025-01-31",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025-01-31"
+    ],
+    "source_ids": [
+      "musicbrainz:1db6c0e5-5ad6-4f67-9331-d601bab11ec7"
+    ],
+    "source_urls": [
+      "https://musicbrainz.org/release-group/1db6c0e5-5ad6-4f67-9331-d601bab11ec7"
+    ],
+    "notes": "Russia (lastfm_artist_tags)"
+  },
+  {
+    "year": 2025,
     "artist": "Dogs In Exile",
     "album": "Ritual",
     "styles": [],
@@ -12679,6 +13116,32 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2025,
+    "artist": "Echoes and Signals",
+    "album": "Between Mars and Venus (Deluxe)",
+    "styles": [
+      "Math rock",
+      "Post-rock",
+      "Progressive rock",
+      "Space rock"
+    ],
+    "release_date": "2025-04-25",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025-04-25"
+    ],
+    "source_ids": [
+      "postrocknation:17589"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/17589/between-mars-and-venus-deluxe",
+      "https://postrocknation.com/bands/1965/echoes-and-signals",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Russia (lastfm_artist_tags)"
+  },
+  {
     "year": 2026,
     "artist": "Echoes and Signals",
     "album": "Hologram",
@@ -12719,6 +13182,87 @@
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Echoes and Signals",
+    "album": "Singularity and Other Stories",
+    "styles": [
+      "Math rock",
+      "Post-rock",
+      "Progressive rock",
+      "Space rock"
+    ],
+    "release_date": "2026-05-27",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2026-05-27"
+    ],
+    "source_ids": [
+      "postrocknation:22113"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/22113/singularity-and-other-stories",
+      "https://postrocknation.com/bands/1965/echoes-and-signals",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Russia (lastfm_artist_tags)"
+  },
+  {
+    "year": 2026,
+    "artist": "Echoes And Signals",
+    "album": "Solar",
+    "styles": [
+      "Math rock",
+      "Post Rock",
+      "Progressive Metal",
+      "Progressive rock",
+      "Space rock"
+    ],
+    "release_date": "2026-02-12",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2026-02-12"
+    ],
+    "source_ids": [
+      "discogs-release:36481228",
+      "postrocknation:21104"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/21104/solar",
+      "https://postrocknation.com/bands/1965/echoes-and-signals",
+      "https://postrocknation.com/page/release-archive",
+      "https://www.discogs.com/release/36481228"
+    ],
+    "notes": "Russia (Discogs)"
+  },
+  {
+    "year": 2026,
+    "artist": "Echoes and Signals",
+    "album": "Solar (Deluxe)",
+    "styles": [
+      "Math rock",
+      "Post-rock",
+      "Progressive rock",
+      "Space rock"
+    ],
+    "release_date": "2026-03-20",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2026-03-20"
+    ],
+    "source_ids": [
+      "postrocknation:21476"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/21476/solar-deluxe",
+      "https://postrocknation.com/bands/1965/echoes-and-signals",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Russia (lastfm_artist_tags)"
   },
   {
     "year": 2025,
@@ -13964,6 +14508,57 @@
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2025,
+    "artist": "Eyja",
+    "album": "Вечное Возвращение",
+    "styles": [
+      "Post Rock"
+    ],
+    "release_date": "2025-09-12",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025-09-12"
+    ],
+    "source_ids": [
+      "discogs-release:35204794"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/release/35204794"
+    ],
+    "notes": "Russia (Discogs)"
+  },
+  {
+    "year": 2025,
+    "artist": "fading aflame",
+    "album": "a place never seen",
+    "styles": [
+      "alternative rock",
+      "ambient",
+      "atmospheric",
+      "instrumental",
+      "post-rock",
+      "shoegaze",
+      "United States"
+    ],
+    "release_date": "2025-06-20",
+    "date_status": "primary",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025-06-20"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://fadingaflame.bandcamp.com/album/a-place-never-seen",
+      "bandcamp:3546477641",
+      "reddit-wiki:2025:005a6db26753b515"
+    ],
+    "source_urls": [
+      "https://fadingaflame.bandcamp.com/album/a-place-never-seen",
+      "https://www.reddit.com/r/postrock/wiki/albums/2025/"
+    ],
+    "notes": "Russia (Reddit)"
   },
   {
     "year": 2025,
@@ -16550,6 +17145,31 @@
   },
   {
     "year": 2025,
+    "artist": "Gnot",
+    "album": "Вечность",
+    "styles": [
+      "Black Metal",
+      "Blackgaze",
+      "Post-Metal"
+    ],
+    "release_date": "2025",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025"
+    ],
+    "source_ids": [
+      "discogs-master:4205943",
+      "discogs-release:35420749",
+      "discogs-release:37169322"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/master/4205943"
+    ],
+    "notes": "Russia (Discogs)"
+  },
+  {
+    "year": 2025,
     "artist": "goader",
     "album": "kryptos",
     "styles": [],
@@ -17085,6 +17705,28 @@
       "https://www.reddit.com/r/postrock/wiki/albums/2026/"
     ],
     "notes": ""
+  },
+  {
+    "year": 2026,
+    "artist": "Grotesque & Grandeur",
+    "album": "To Wither, To Become",
+    "styles": [
+      "Black Metal",
+      "Post-Metal"
+    ],
+    "release_date": "2026-06-05",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2026-06-05"
+    ],
+    "source_ids": [
+      "discogs-release:37595916"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/release/37595916"
+    ],
+    "notes": "Russia (Discogs)"
   },
   {
     "year": 2026,
@@ -19979,6 +20621,34 @@
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2025,
+    "artist": "I Am Waiting For You Last Summer",
+    "album": "Without/Within",
+    "styles": [
+      "Post-rock",
+      "space ambient"
+    ],
+    "release_date": "2025-10-31",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025-10-31"
+    ],
+    "source_ids": [
+      "musicbrainz:28a83b05-4ecb-490d-90cf-6da621f2345a",
+      "postrocknation:20303",
+      "reddit-wiki:2025:ff0cd4e5a328d394"
+    ],
+    "source_urls": [
+      "https://musicbrainz.org/release-group/28a83b05-4ecb-490d-90cf-6da621f2345a",
+      "https://postrocknation.com/albums/20303/without-within",
+      "https://postrocknation.com/bands/2867/i-am-waiting-for-you-last-summer",
+      "https://postrocknation.com/page/release-archive",
+      "https://www.reddit.com/r/postrock/wiki/albums/2025/"
+    ],
+    "notes": "Russia (Reddit)"
   },
   {
     "year": 2025,
@@ -23602,6 +24272,54 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2025,
+    "artist": "KAUAN",
+    "album": "Wayhome",
+    "styles": [
+      "ambient",
+      "ambient metal",
+      "atmospheric",
+      "Atmospheric Black Metal",
+      "cinematic",
+      "Doom Metal",
+      "folk",
+      "Helsinki",
+      "metal",
+      "Neofolk",
+      "Post Rock",
+      "rock"
+    ],
+    "release_date": "2025-11-07",
+    "date_status": "primary",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025",
+      "2025-11-07"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://kauan.bandcamp.com/album/wayhome",
+      "bandcamp:3404660342",
+      "discogs-master:4033549",
+      "discogs-release:35629444",
+      "discogs-release:35629867",
+      "discogs-release:35714890",
+      "discogs-release:35804329",
+      "musicbrainz:60909f43-7e3c-454d-8718-7a7dcb2e5fa7",
+      "postrocknation:20239",
+      "reddit-wiki:2025:445fb95ef9f17657"
+    ],
+    "source_urls": [
+      "https://kauan.bandcamp.com/album/wayhome",
+      "https://musicbrainz.org/release-group/60909f43-7e3c-454d-8718-7a7dcb2e5fa7",
+      "https://postrocknation.com/albums/20239/wayhome",
+      "https://postrocknation.com/bands/2507/kauan",
+      "https://postrocknation.com/page/release-archive",
+      "https://www.discogs.com/master/4033549",
+      "https://www.reddit.com/r/postrock/wiki/albums/2025/"
+    ],
+    "notes": "Russia (Correction)"
+  },
+  {
     "year": 2026,
     "artist": "Kayro",
     "album": "GOOD VIBES",
@@ -23874,6 +24592,30 @@
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2025,
+    "artist": "Koroba Granita",
+    "album": "Арашамф",
+    "styles": [
+      "Abstract",
+      "Experimental",
+      "Lo-Fi",
+      "Post Rock"
+    ],
+    "release_date": "2025-03-22",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025-03-22"
+    ],
+    "source_ids": [
+      "discogs-release:38309739"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/release/38309739"
+    ],
+    "notes": "Russia (Discogs)"
   },
   {
     "year": 2026,
@@ -25346,6 +26088,41 @@
   {
     "year": 2025,
     "artist": "Levithan",
+    "album": "Above the Eternal Tranquility",
+    "styles": [
+      "alternative metal",
+      "experimental rock",
+      "Post Rock",
+      "post-metal",
+      "rock",
+      "Saint Petersburg"
+    ],
+    "release_date": "2025-01-14",
+    "date_status": "primary",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025-01-14"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://levithan.bandcamp.com/album/above-the-eternal-tranquility",
+      "bandcamp:2934799658",
+      "discogs-release:32923209",
+      "postrocknation:16562",
+      "reddit-wiki:2025:93103fe633d198a7"
+    ],
+    "source_urls": [
+      "https://levithan.bandcamp.com/album/above-the-eternal-tranquility",
+      "https://postrocknation.com/albums/16562/above-the-eternal-tranquility",
+      "https://postrocknation.com/bands/861/levithan",
+      "https://postrocknation.com/page/release-archive",
+      "https://www.discogs.com/release/32923209",
+      "https://www.reddit.com/r/postrock/wiki/albums/2025/"
+    ],
+    "notes": "Russia (Bandcamp)"
+  },
+  {
+    "year": 2025,
+    "artist": "Levithan",
     "album": "Sorry, Goodbye",
     "styles": [],
     "release_date": "2025-04-15",
@@ -25363,6 +26140,36 @@
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "L'Homme Absurde",
+    "album": "Flicker In The Rearview",
+    "styles": [
+      "Atmospheric Black Metal",
+      "Avantgarde",
+      "Black Metal",
+      "Blackgaze",
+      "Doom Metal",
+      "Post-Metal"
+    ],
+    "release_date": "2026",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2026"
+    ],
+    "source_ids": [
+      "discogs-master:4195131",
+      "discogs-release:36820321",
+      "discogs-release:37062312",
+      "discogs-release:37089378"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/master/4195131",
+      "https://www.discogs.com/release/37089378"
+    ],
+    "notes": "Russia (Discogs)"
   },
   {
     "year": 2025,
@@ -28103,6 +28910,49 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2025,
+    "artist": "Metaphysical Horror",
+    "album": "Burden",
+    "styles": [
+      "ambient",
+      "Ambient post-rock",
+      "Atmospheric post-rock",
+      "instrumental",
+      "Instrumental post-rock",
+      "melancholy",
+      "one man band",
+      "piano",
+      "post rock",
+      "postrock instrumental",
+      "prog",
+      "prog rock",
+      "progressive post rock",
+      "progressive rock",
+      "rock",
+      "romanticism"
+    ],
+    "release_date": "2025-02-15",
+    "date_status": "primary",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025-02-15"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://metaphysicalhorror.bandcamp.com/album/burden",
+      "bandcamp:2239877218",
+      "postrocknation:16979",
+      "reddit-wiki:2025:f63bde81e08f7f21"
+    ],
+    "source_urls": [
+      "https://metaphysicalhorror.bandcamp.com/album/burden",
+      "https://postrocknation.com/albums/16979/burden",
+      "https://postrocknation.com/bands/2973/metaphysical-horror",
+      "https://postrocknation.com/page/release-archive",
+      "https://www.reddit.com/r/postrock/wiki/albums/2025/"
+    ],
+    "notes": "Russia (Post-Rock Nation)"
+  },
+  {
     "year": 2026,
     "artist": "Metaphysical Horror",
     "album": "Cold Rain",
@@ -28287,6 +29137,45 @@
       "https://www.reddit.com/r/postrock/wiki/albums/2025/"
     ],
     "notes": ""
+  },
+  {
+    "year": 2025,
+    "artist": "Metaphysical Horror",
+    "album": "The Zero",
+    "styles": [
+      "alternative",
+      "alternative rock",
+      "ambient",
+      "Ambient post-rock",
+      "Atmospheric post-rock",
+      "dream pop",
+      "indie",
+      "indie rock",
+      "instrumental",
+      "Instrumental post-rock",
+      "math rock",
+      "post rock",
+      "rock",
+      "shoegaze"
+    ],
+    "release_date": "2025-09-26",
+    "date_status": "primary",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025-09-26"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://metaphysicalhorror.bandcamp.com/album/the-zero",
+      "bandcamp:96687118",
+      "postrocknation:19746"
+    ],
+    "source_urls": [
+      "https://metaphysicalhorror.bandcamp.com/album/the-zero",
+      "https://postrocknation.com/albums/19746/the-zero",
+      "https://postrocknation.com/bands/2973/metaphysical-horror",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Russia (Post-Rock Nation)"
   },
   {
     "year": 2025,
@@ -29990,6 +30879,58 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "Nebytie",
+    "album": "In The Mist",
+    "styles": [
+      "ambient",
+      "post-rock",
+      "Russia"
+    ],
+    "release_date": "2026-02-10",
+    "date_status": "primary",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2026-02-10"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://nebytie.bandcamp.com/album/in-the-mist",
+      "bandcamp:1455725411",
+      "reddit-wiki:2026:35d43c2581451376"
+    ],
+    "source_urls": [
+      "https://nebytie.bandcamp.com/album/in-the-mist",
+      "https://www.reddit.com/r/postrock/wiki/albums/2026/"
+    ],
+    "notes": "Russia (Bandcamp)"
+  },
+  {
+    "year": 2026,
+    "artist": "Nebytie",
+    "album": "Quiet Night",
+    "styles": [
+      "ambient",
+      "post-rock",
+      "Russia"
+    ],
+    "release_date": "2026-04-02",
+    "date_status": "primary",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2026-04-02"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://nebytie.bandcamp.com/album/quiet-night",
+      "bandcamp:2979232144",
+      "reddit-wiki:2026:e7afef12422acdaf"
+    ],
+    "source_urls": [
+      "https://nebytie.bandcamp.com/album/quiet-night",
+      "https://www.reddit.com/r/postrock/wiki/albums/2026/"
+    ],
+    "notes": "Russia (Bandcamp)"
+  },
+  {
     "year": 2025,
     "artist": "Neuter Lover",
     "album": "Acoustic Installation",
@@ -30489,6 +31430,29 @@
       "https://www.reddit.com/r/postrock/wiki/albums/2026/"
     ],
     "notes": ""
+  },
+  {
+    "year": 2026,
+    "artist": "Nonetot",
+    "album": "Carrier Wave",
+    "styles": [
+      "Alternative Rock",
+      "Post Rock",
+      "Prog Rock"
+    ],
+    "release_date": "2026-08-27",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2026-08-27"
+    ],
+    "source_ids": [
+      "discogs-release:38258097"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/release/38258097"
+    ],
+    "notes": "Russia (Discogs)"
   },
   {
     "year": 2025,
@@ -31430,6 +32394,47 @@
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Olhava",
+    "album": "Memorial",
+    "styles": [
+      "ambient",
+      "Atmospheric Black Metal",
+      "black metal",
+      "Blackgaze",
+      "drone",
+      "metal",
+      "post black metal",
+      "post-black",
+      "Post-Metal",
+      "post-rock",
+      "Saint Petersburg"
+    ],
+    "release_date": "2026-02-27",
+    "date_status": "primary",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2026",
+      "2026-02-27"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://olhava.bandcamp.com/album/memorial",
+      "bandcamp:2380474794",
+      "discogs-master:4154146",
+      "discogs-release:36696907",
+      "discogs-release:36697138",
+      "discogs-release:36723700",
+      "discogs-release:36737020",
+      "reddit-wiki:2026:94f30d8a36f64b4f"
+    ],
+    "source_urls": [
+      "https://olhava.bandcamp.com/album/memorial",
+      "https://www.discogs.com/master/4154146",
+      "https://www.reddit.com/r/postrock/wiki/albums/2026/"
+    ],
+    "notes": "Russia (Bandcamp)"
   },
   {
     "year": 2026,
@@ -33572,6 +34577,27 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2025,
+    "artist": "Powder! Go Away",
+    "album": "laika still wants go home",
+    "styles": [
+      "Post Rock"
+    ],
+    "release_date": "2025-08-08",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025-08-08"
+    ],
+    "source_ids": [
+      "discogs-release:38572329"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/release/38572329"
+    ],
+    "notes": "Russia (lastfm_artist_tags)"
+  },
+  {
     "year": 2026,
     "artist": "Pray for Sound",
     "album": "Alyssa Milano (Live)",
@@ -34674,6 +35700,62 @@
       "https://www.reddit.com/r/postrock/wiki/albums/2025/"
     ],
     "notes": ""
+  },
+  {
+    "year": 2025,
+    "artist": "Remaining Warmth",
+    "album": "Before The Years",
+    "styles": [
+      "Atmospheric Black Metal",
+      "Blackgaze",
+      "Post-Metal"
+    ],
+    "release_date": "",
+    "date_status": "conflict",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025",
+      "2026"
+    ],
+    "source_ids": [
+      "discogs-master:3969407",
+      "discogs-release:34190632",
+      "discogs-release:35075597",
+      "discogs-release:38107260"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/master/3969407",
+      "https://www.discogs.com/release/38107260"
+    ],
+    "notes": "Russia (Discogs)"
+  },
+  {
+    "year": 2025,
+    "artist": "Remaining Warmth",
+    "album": "When The Night Ends",
+    "styles": [
+      "Atmospheric Black Metal",
+      "Black Metal",
+      "Blackgaze",
+      "Post-Metal"
+    ],
+    "release_date": "",
+    "date_status": "conflict",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025",
+      "2026"
+    ],
+    "source_ids": [
+      "discogs-master:4211934",
+      "discogs-release:35720713",
+      "discogs-release:38107371"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/master/4211934",
+      "https://www.discogs.com/release/38107371"
+    ],
+    "notes": "Russia (Discogs)"
   },
   {
     "year": 2025,
@@ -35930,6 +37012,29 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "Roundaround",
+    "album": "Eye Scream",
+    "styles": [
+      "Post-rock"
+    ],
+    "release_date": "2026-02-20",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2026-02-20"
+    ],
+    "source_ids": [
+      "postrocknation:21202"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/21202/eye-scream",
+      "https://postrocknation.com/bands/968/roundaround",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Russia (lastfm_artist_tags)"
+  },
+  {
     "year": 2025,
     "artist": "rum 8",
     "album": "Exposition 2022-2025",
@@ -36035,6 +37140,41 @@
       "https://russiancircles.postrocknation.com"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2025,
+    "artist": "Russian Depression",
+    "album": "Rock Bottom",
+    "styles": [
+      "depression",
+      "instrumental",
+      "Instrumental rock",
+      "Post-rock",
+      "psychedelic",
+      "Psychedelic rock",
+      "rock",
+      "Saint Petersburg"
+    ],
+    "release_date": "2025-02-10",
+    "date_status": "primary",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025-02-10"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://russiandepression.bandcamp.com/album/rock-bottom",
+      "bandcamp:765779831",
+      "postrocknation:20899",
+      "reddit-wiki:2025:f6a8cb9cbd0444f6"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/20899/rock-bottom",
+      "https://postrocknation.com/bands/3134/russian-depression",
+      "https://postrocknation.com/page/release-archive",
+      "https://russiandepression.bandcamp.com/album/rock-bottom",
+      "https://www.reddit.com/r/postrock/wiki/albums/2025/"
+    ],
+    "notes": "Russia (Bandcamp)"
   },
   {
     "year": 2025,
@@ -38154,6 +39294,25 @@
   },
   {
     "year": 2026,
+    "artist": "Shortparis",
+    "album": "Илиада",
+    "styles": [],
+    "release_date": "2026-10-09",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2026-10-09"
+    ],
+    "source_ids": [
+      "aoty:2071341"
+    ],
+    "source_urls": [
+      "https://www.albumoftheyear.org/album/2071341-shortparis-.php"
+    ],
+    "notes": "Russia (lastfm_artist_tags)"
+  },
+  {
+    "year": 2026,
     "artist": "Shy, Low",
     "album": "Palmistry",
     "styles": [],
@@ -39231,6 +40390,117 @@
   },
   {
     "year": 2025,
+    "artist": "Sleep Dealer",
+    "album": "Aurora",
+    "styles": [
+      "Post Rock"
+    ],
+    "release_date": "2025-04-24",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025",
+      "2025-04-24"
+    ],
+    "source_ids": [
+      "discogs-release:33885423",
+      "discogs-release:33924375"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/release/33885423",
+      "https://www.discogs.com/release/33924375"
+    ],
+    "notes": "Russia (lastfm_artist_tags)"
+  },
+  {
+    "year": 2025,
+    "artist": "Sleep Dealer",
+    "album": "Confession",
+    "styles": [
+      "Post Rock"
+    ],
+    "release_date": "2025",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025"
+    ],
+    "source_ids": [
+      "discogs-release:33924450"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/release/33924450"
+    ],
+    "notes": "Russia (lastfm_artist_tags)"
+  },
+  {
+    "year": 2025,
+    "artist": "Sleep Dealer",
+    "album": "Imminence",
+    "styles": [
+      "Post Rock"
+    ],
+    "release_date": "2025-04-24",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025",
+      "2025-04-24"
+    ],
+    "source_ids": [
+      "discogs-release:33885390",
+      "discogs-release:33924348"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/release/33885390",
+      "https://www.discogs.com/release/33924348"
+    ],
+    "notes": "Russia (lastfm_artist_tags)"
+  },
+  {
+    "year": 2025,
+    "artist": "Sleep Dealer",
+    "album": "Shadows Of The Past",
+    "styles": [
+      "Post Rock"
+    ],
+    "release_date": "2025",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025"
+    ],
+    "source_ids": [
+      "discogs-release:33924324"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/release/33924324"
+    ],
+    "notes": "Russia (lastfm_artist_tags)"
+  },
+  {
+    "year": 2025,
+    "artist": "Sleep Dealer",
+    "album": "The Way Home",
+    "styles": [
+      "Post Rock"
+    ],
+    "release_date": "2025",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025"
+    ],
+    "source_ids": [
+      "discogs-release:33924279"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/release/33924279"
+    ],
+    "notes": "Russia (lastfm_artist_tags)"
+  },
+  {
+    "year": 2025,
     "artist": "sleepmakeswaves",
     "album": "sleepmakeswaves on Audiotree Live (session #2)",
     "styles": [],
@@ -39522,6 +40792,37 @@
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "So Far As I Know",
+    "album": "fracture",
+    "styles": [
+      "art",
+      "experimental",
+      "Georgia",
+      "instrumental",
+      "post-metal",
+      "post-rock",
+      "progressive",
+      "psychodelic"
+    ],
+    "release_date": "2026-05-15",
+    "date_status": "primary",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2026-05-15"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://sofarasiknow.bandcamp.com/album/fracture",
+      "bandcamp:3969388048",
+      "reddit-wiki:2026:70422f3f746d5bee"
+    ],
+    "source_urls": [
+      "https://sofarasiknow.bandcamp.com/album/fracture",
+      "https://www.reddit.com/r/postrock/wiki/albums/2026/"
+    ],
+    "notes": "Russia (Correction)"
   },
   {
     "year": 2026,
@@ -40129,6 +41430,33 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "Somn",
+    "album": "Consecration",
+    "styles": [
+      "Black Metal",
+      "Hardcore",
+      "Post Metal"
+    ],
+    "release_date": "2026-11",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2026",
+      "2026-11"
+    ],
+    "source_ids": [
+      "sputnikmusic:562038"
+    ],
+    "source_urls": [
+      "https://www.sputnikmusic.com/bands/Somn/110278/",
+      "https://www.sputnikmusic.com/newreleases.php?t=38",
+      "https://www.sputnikmusic.com/newreleases/post-metal/",
+      "https://www.sputnikmusic.com/soundoff.php?albumid=562038"
+    ],
+    "notes": "Russia (lastfm_artist_tags)"
+  },
+  {
     "year": 2025,
     "artist": "Sonar Dreamer",
     "album": "Northern Skies",
@@ -40148,6 +41476,34 @@
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Sonar Signals",
+    "album": "Paramnesia",
+    "styles": [
+      "instrumental",
+      "metal",
+      "Moscow",
+      "post-metal",
+      "post-rock"
+    ],
+    "release_date": "2026-11-27",
+    "date_status": "primary",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2026-11-27"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://sonarsignals.bandcamp.com/album/paramnesia",
+      "bandcamp:2745972813",
+      "reddit-wiki:2026:5e88a30c1f4d9707"
+    ],
+    "source_urls": [
+      "https://sonarsignals.bandcamp.com/album/paramnesia",
+      "https://www.reddit.com/r/postrock/wiki/albums/2026/"
+    ],
+    "notes": "Russia (Bandcamp)"
   },
   {
     "year": 2026,
@@ -42409,6 +43765,37 @@
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Svapna",
+    "album": "A Moment Of Clarity",
+    "styles": [
+      "instrumental rock",
+      "Post Rock",
+      "Post-Metal",
+      "progressive rock",
+      "rock",
+      "Russia"
+    ],
+    "release_date": "2026-08-21",
+    "date_status": "primary",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2026-08-21"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://svapna.bandcamp.com/album/a-moment-of-clarity",
+      "bandcamp:1658235189",
+      "discogs-release:38237448",
+      "reddit-wiki:2026:f32afd23b04c0280"
+    ],
+    "source_urls": [
+      "https://svapna.bandcamp.com/album/a-moment-of-clarity",
+      "https://www.discogs.com/release/38237448",
+      "https://www.reddit.com/r/postrock/wiki/albums/2026/"
+    ],
+    "notes": "Russia (Bandcamp)"
   },
   {
     "year": 2026,
@@ -50769,6 +52156,35 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2025,
+    "artist": "Varhara",
+    "album": "Первый вздох после",
+    "styles": [
+      "Atmospheric Black Metal",
+      "Blackgaze",
+      "Doom Metal",
+      "Post-Metal"
+    ],
+    "release_date": "2025",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025"
+    ],
+    "source_ids": [
+      "discogs-master:3965243",
+      "discogs-release:34342138",
+      "discogs-release:35040656",
+      "discogs-release:35040725",
+      "discogs-release:35040812",
+      "discogs-release:35040875"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/master/3965243"
+    ],
+    "notes": "Russia (lastfm_artist_tags)"
+  },
+  {
     "year": 2026,
     "artist": "Various",
     "album": "A Cheery Wave From Stranded Youngsters: Vol. XIII",
@@ -54504,6 +55920,30 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2025,
+    "artist": "Zelany Rashoho",
+    "album": "Live Concert at the Svobodny Polyot fest. IV Saint-Petersburg 2001",
+    "styles": [
+      "Experimental",
+      "Leftfield",
+      "Post Rock",
+      "Techno"
+    ],
+    "release_date": "2025-10-23",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025-10-23"
+    ],
+    "source_ids": [
+      "discogs-release:35991856"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/release/35991856"
+    ],
+    "notes": "Russia (lastfm_artist_tags)"
+  },
+  {
     "year": 2026,
     "artist": "Zipten",
     "album": "The Martian",
@@ -54985,6 +56425,253 @@
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2025,
+    "artist": "Адаптация Пчёл",
+    "album": "Остановка Май",
+    "styles": [
+      "Alternative Rock",
+      "Post Rock"
+    ],
+    "release_date": "2025-09-27",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025-09-27"
+    ],
+    "source_ids": [
+      "discogs-release:35585935"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/release/35585935"
+    ],
+    "notes": "Russia (Discogs)"
+  },
+  {
+    "year": 2025,
+    "artist": "Мегаполис",
+    "album": "С Прочностью Нитки",
+    "styles": [
+      "Art Rock",
+      "Experimental",
+      "Indie Pop",
+      "Indie Rock",
+      "Post Rock"
+    ],
+    "release_date": "2025",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025"
+    ],
+    "source_ids": [
+      "discogs-master:3928686",
+      "discogs-release:34283767",
+      "discogs-release:34690371",
+      "discogs-release:34907327"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/master/3928686"
+    ],
+    "notes": "Russia (Discogs)"
+  },
+  {
+    "year": 2025,
+    "artist": "метеорит 2025",
+    "album": "жизнь как она есть",
+    "styles": [
+      "Post Rock",
+      "Shoegaze",
+      "Space Rock"
+    ],
+    "release_date": "2025",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025"
+    ],
+    "source_ids": [
+      "discogs-master:3859210",
+      "discogs-release:34088980",
+      "discogs-release:34089037",
+      "discogs-release:36113692"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/master/3859210"
+    ],
+    "notes": "Russia (Discogs)"
+  },
+  {
+    "year": 2025,
+    "artist": "Похоронка",
+    "album": "XI",
+    "styles": [
+      "Acoustic",
+      "Atmospheric Black Metal",
+      "Drone",
+      "Funeral Doom Metal",
+      "Noise",
+      "Post-Metal",
+      "Power Electronics",
+      "Slowcore",
+      "Sludge Metal"
+    ],
+    "release_date": "2025-12-10",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025-12-10"
+    ],
+    "source_ids": [
+      "discogs-release:36519277"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/release/36519277"
+    ],
+    "notes": "Russia (Discogs)"
+  },
+  {
+    "year": 2026,
+    "artist": "Предтечи",
+    "album": "На Мёртвую Зыбь",
+    "styles": [
+      "Atmospheric Black Metal",
+      "Black Metal",
+      "Post-Metal"
+    ],
+    "release_date": "2026",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2026"
+    ],
+    "source_ids": [
+      "discogs-release:38170602"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/release/38170602"
+    ],
+    "notes": "Russia (Discogs)"
+  },
+  {
+    "year": 2025,
+    "artist": "Психолог и Философ",
+    "album": "Повторяющаяся Травма Бесправия",
+    "styles": [
+      "Blackgaze",
+      "Post Rock",
+      "Post-Metal",
+      "Shoegaze"
+    ],
+    "release_date": "2025-12-20",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025-12-20"
+    ],
+    "source_ids": [
+      "discogs-release:38763204"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/release/38763204"
+    ],
+    "notes": "Russia (Discogs)"
+  },
+  {
+    "year": 2026,
+    "artist": "Ранова",
+    "album": "Излучина",
+    "styles": [
+      "Atmospheric Black Metal",
+      "Post-Metal"
+    ],
+    "release_date": "2026",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2026"
+    ],
+    "source_ids": [
+      "discogs-release:39125010"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/release/39125010"
+    ],
+    "notes": "Russia (Discogs)"
+  },
+  {
+    "year": 2025,
+    "artist": "Рожь",
+    "album": "Знание",
+    "styles": [
+      "Funeral Doom Metal",
+      "Post-Metal"
+    ],
+    "release_date": "2025",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025"
+    ],
+    "source_ids": [
+      "discogs-master:3936923",
+      "discogs-release:34557304",
+      "discogs-release:34557415",
+      "discogs-release:34806503",
+      "discogs-release:34860917",
+      "discogs-release:35287678",
+      "discogs-release:35873449"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/master/3936923"
+    ],
+    "notes": "Russia (Discogs)"
+  },
+  {
+    "year": 2025,
+    "artist": "сплошь , Sepharose , incoil.",
+    "album": "Split'25",
+    "styles": [
+      "Post-Metal",
+      "Screamo"
+    ],
+    "release_date": "2025",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2025"
+    ],
+    "source_ids": [
+      "discogs-release:35289724"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/release/35289724"
+    ],
+    "notes": "Russia (Discogs)"
+  },
+  {
+    "year": 2026,
+    "artist": "С.С.В.Б.",
+    "album": "Гимн",
+    "styles": [
+      "Experimental",
+      "Post Rock",
+      "Shoegaze"
+    ],
+    "release_date": "2026-04",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2026-04"
+    ],
+    "source_ids": [
+      "discogs-release:37199370"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/release/37199370"
+    ],
+    "notes": "Russia (Discogs)"
   },
   {
     "year": 2026,
