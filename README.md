@@ -117,6 +117,21 @@ The importer reads the artist, album and genre from the cards and uses their lin
 
 An explicit `--offline` run can still read saved legacy listing and album metadata from the local cache.
 
+### First editions for year-only albums
+
+The [Discogs first-edition report](reports/discogs-first-editions.csv) records the earliest dated original edition found in the [public Discogs archive](https://data.discogs.com/), including cases where the catalog keeps its existing date. The snapshot date is in YYYYMMDD format. The report links to the edition and lists earlier release groups found in MusicBrainz. Discogs [allows partial release dates](https://support.discogs.com/hc/en-us/articles/360005055093-Database-Guidelines-8-Release-Date). The earliest documented date may differ from the actual first release when an edition is missing or has only a year.
+
+The extractor scans all versions of a master, individual release IDs and normalized artist/title pairs. It skips reissues, remasters, promos, test pressings and non-album formats. A full date or month can fill a year-only entry when the years agree. Different years, conflicting dates, multiple masters and earlier MusicBrainz originals remain in the report for review. The calendar retains previous candidates and links to the selected Discogs edition.
+
+Run the archive scan on demand from the repository root. Choose a published snapshot date. The compressed transfer is large (around 11 GB in December 2026), so this is separate from the daily workflow. The pipe streams the archive and keeps only matching metadata. Run the last command by itself to reuse the extracted editions.
+
+```bash
+set -eo pipefail
+snapshot=20261201
+python3 discogs_snapshot.py --download --snapshot "$snapshot" | gzip -dc | python3 discogs_snapshot.py --snapshot "$snapshot"
+python3 discogs_snapshot.py --apply
+```
+
 ### Discogs dates and access
 
 Discogs masters supply **original-year precision** (`2026`), not the date of a selected edition or the master record's creation. The importer does not assume that `main_release` is the earliest edition. Other sources can refine the month/day when their dates are compatible. A masterless release supplies its stated `released` date or release year; upload/edit timestamps are never used. An unmarked reissue, a wrong master year or missing genre/type tags can still require a sourced correction.
