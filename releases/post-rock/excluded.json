@@ -34242,6 +34242,41 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "Pokich",
+    "album": "Имя",
+    "styles": [
+      "Abstract",
+      "Acoustic",
+      "Ambient",
+      "Chiptune",
+      "Emo",
+      "Nintendocore",
+      "Post Rock",
+      "Screamo"
+    ],
+    "release_date": "2026-11-15",
+    "date_status": "reported",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2026",
+      "2026-11-15"
+    ],
+    "source_ids": [
+      "discogs-master:4405220",
+      "discogs-release:39010613",
+      "discogs-release:39010688",
+      "discogs-release:39013532",
+      "discogs-release:39023756",
+      "discogs-release:39145287"
+    ],
+    "source_urls": [
+      "https://www.discogs.com/master/4405220",
+      "https://www.discogs.com/release/39010688"
+    ],
+    "notes": "Russia (Discogs)"
+  },
+  {
     "year": 2025,
     "artist": "Poorly Drawn House",
     "album": "The Sound of the Wind Gets in the Way",
