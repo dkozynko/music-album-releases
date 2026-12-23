@@ -13265,6 +13265,27 @@
     "notes": "Russia (lastfm_artist_tags)"
   },
   {
+    "year": 2026,
+    "artist": "Echoes and Signals",
+    "album": "The Magician",
+    "styles": [],
+    "release_date": "2026-12-22",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-22"
+    ],
+    "source_ids": [
+      "postrocknation:70538"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70538/the-magician",
+      "https://postrocknation.com/bands/1965/echoes-and-signals",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
     "year": 2025,
     "artist": "Echo Says Echo",
     "album": "Stuck in Eternity",
@@ -40195,6 +40216,32 @@
   },
   {
     "year": 2026,
+    "artist": "Skirr",
+    "album": "Demo",
+    "styles": [
+      "Athens",
+      "experimental",
+      "instrumental",
+      "jazz",
+      "post-rock"
+    ],
+    "release_date": "2026-01-07",
+    "date_status": "primary",
+    "release_type": "demo",
+    "date_candidates": [
+      "2026-01-07"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://skirrband.bandcamp.com/album/demo",
+      "bandcamp:2847776267"
+    ],
+    "source_urls": [
+      "https://skirrband.bandcamp.com/album/demo"
+    ],
+    "notes": ""
+  },
+  {
+    "year": 2026,
     "artist": "SKLOSS",
     "album": "Ghosts Are Entertaining (Black Hill Transmission Remix)",
     "styles": [],
@@ -47781,6 +47828,27 @@
   {
     "year": 2026,
     "artist": "The Mantra Discord",
+    "album": "Aphelion Light",
+    "styles": [],
+    "release_date": "2026-12-18",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-18"
+    ],
+    "source_ids": [
+      "postrocknation:70539"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70539/aphelion-light",
+      "https://postrocknation.com/bands/2866/the-mantra-discord",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "The Mantra Discord",
     "album": "Stoicism",
     "styles": [],
     "release_date": "2026-04-29",
@@ -53958,6 +54026,27 @@
     ],
     "source_urls": [
       "https://postrocknation.com/albums/22567/temptation",
+      "https://postrocknation.com/bands/3413/wegoingnowhere",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "wegoingnowhere",
+    "album": "wake me up next summer",
+    "styles": [],
+    "release_date": "2026-12-18",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-18"
+    ],
+    "source_ids": [
+      "postrocknation:70537"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70537/wake-me-up-next-summer",
       "https://postrocknation.com/bands/3413/wegoingnowhere",
       "https://postrocknation.com/page/release-archive"
     ],
