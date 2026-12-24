@@ -20882,6 +20882,27 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "Igor Lisul",
+    "album": "Rock'n'Roll To Eternity",
+    "styles": [],
+    "release_date": "2026-12-21",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-21"
+    ],
+    "source_ids": [
+      "postrocknation:70544"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70544/rocknroll-to-eternity",
+      "https://postrocknation.com/bands/3031/igor-lisul",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
     "year": 2025,
     "artist": "Igor Lisul",
     "album": "Romantic Skies",
@@ -37798,6 +37819,27 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "Scale & Feather",
+    "album": "all is well in the end",
+    "styles": [],
+    "release_date": "2026-12-22",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-22"
+    ],
+    "source_ids": [
+      "postrocknation:70545"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70545/all-is-well-in-the-end",
+      "https://postrocknation.com/bands/141/scale-feather",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
     "year": 2025,
     "artist": "Scale & Feather",
     "album": "Creosote",
@@ -48604,6 +48646,27 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "Thessa",
+    "album": "EGO DEATH",
+    "styles": [],
+    "release_date": "2026-12-21",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-21"
+    ],
+    "source_ids": [
+      "postrocknation:70543"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70543/ego-death",
+      "https://postrocknation.com/bands/28/thessa",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
     "year": 2025,
     "artist": "Thessa",
     "album": "Neo Eden",
@@ -56503,6 +56566,27 @@
     ],
     "source_urls": [
       "https://postrocknation.com/albums/22903/terminal",
+      "https://postrocknation.com/bands/3424/eirene",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "ËIRENE",
+    "album": "Ultraviolet",
+    "styles": [],
+    "release_date": "2026-10-21",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-10-21"
+    ],
+    "source_ids": [
+      "postrocknation:70546"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70546/ultraviolet",
       "https://postrocknation.com/bands/3424/eirene",
       "https://postrocknation.com/page/release-archive"
     ],
