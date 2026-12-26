@@ -33803,6 +33803,27 @@
   {
     "year": 2026,
     "artist": "Perry Frank",
+    "album": "Breaking Waves",
+    "styles": [],
+    "release_date": "2026-12-25",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-25"
+    ],
+    "source_ids": [
+      "postrocknation:70549"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70549/breaking-waves",
+      "https://postrocknation.com/bands/667/perry-frank",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Perry Frank",
     "album": "Dolmen",
     "styles": [],
     "release_date": "2026-04-03",
@@ -46983,6 +47004,27 @@
     "source_urls": [
       "https://postrocknation.com/albums/18108/sunwounds-live-from-electrical-audio",
       "https://postrocknation.com/bands/2520/the-color-of-cyan",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "The Day When I Saw the Light",
+    "album": "Cosmic Religion",
+    "styles": [],
+    "release_date": "2026-12-26",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-26"
+    ],
+    "source_ids": [
+      "postrocknation:70554"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70554/cosmic-religion",
+      "https://postrocknation.com/bands/3044/the-day-when-i-saw-the-light",
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
