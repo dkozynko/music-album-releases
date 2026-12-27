@@ -29808,6 +29808,36 @@
     "year": 2025,
     "artist": "MONO",
     "album": "Forever Home: Live in Tokyo with Orchestra PITREZA",
+    "styles": [
+      "concert",
+      "experimental rock",
+      "indie",
+      "instrumental rock",
+      "Japan",
+      "live recording",
+      "orchestra",
+      "post-rock",
+      "rock"
+    ],
+    "release_date": "2025-10-31",
+    "date_status": "primary",
+    "release_type": "live",
+    "date_candidates": [
+      "2025-10-31"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://monoofjapan.bandcamp.com/album/forever-home-live-in-tokyo-with-orchestra-pitreza",
+      "bandcamp:2282815126"
+    ],
+    "source_urls": [
+      "https://monoofjapan.bandcamp.com/album/forever-home-live-in-tokyo-with-orchestra-pitreza"
+    ],
+    "notes": ""
+  },
+  {
+    "year": 2025,
+    "artist": "MONO",
+    "album": "Forever Home: Live in Tokyo with Orchestra PITREZA",
     "styles": [],
     "release_date": "2025-10-31",
     "date_status": "reported",
@@ -36863,6 +36893,27 @@
   {
     "year": 2025,
     "artist": "Romeo Bonvin",
+    "album": "Dust",
+    "styles": [],
+    "release_date": "2025-01-14",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2025-01-14"
+    ],
+    "source_ids": [
+      "postrocknation:70562"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70562/dust",
+      "https://postrocknation.com/bands/1124/romeo-bonvin",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2025,
+    "artist": "Romeo Bonvin",
     "album": "Mecanisme Remix",
     "styles": [],
     "release_date": "2025-07-24",
@@ -36876,6 +36927,27 @@
     ],
     "source_urls": [
       "https://postrocknation.com/albums/18347/mecanisme-remix",
+      "https://postrocknation.com/bands/1124/romeo-bonvin",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2025,
+    "artist": "Romeo Bonvin",
+    "album": "Mecanisme Remix",
+    "styles": [],
+    "release_date": "2025-07-24",
+    "date_status": "reported",
+    "release_type": "remix",
+    "date_candidates": [
+      "2025-07-24"
+    ],
+    "source_ids": [
+      "postrocknation:70561"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70561/mecanisme-remix",
       "https://postrocknation.com/bands/1124/romeo-bonvin",
       "https://postrocknation.com/page/release-archive"
     ],
@@ -36905,6 +36977,27 @@
   {
     "year": 2025,
     "artist": "Romeo Bonvin",
+    "album": "Mirak",
+    "styles": [],
+    "release_date": "2025-10-24",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2025-10-24"
+    ],
+    "source_ids": [
+      "postrocknation:70558"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70558/mirak",
+      "https://postrocknation.com/bands/1124/romeo-bonvin",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2025,
+    "artist": "Romeo Bonvin",
     "album": "Okab",
     "styles": [],
     "release_date": "2025-09-24",
@@ -36918,6 +37011,27 @@
     ],
     "source_urls": [
       "https://postrocknation.com/albums/19642/okab",
+      "https://postrocknation.com/bands/1124/romeo-bonvin",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2025,
+    "artist": "Romeo Bonvin",
+    "album": "Okab",
+    "styles": [],
+    "release_date": "2025-09-24",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2025-09-24"
+    ],
+    "source_ids": [
+      "postrocknation:70559"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70559/okab",
       "https://postrocknation.com/bands/1124/romeo-bonvin",
       "https://postrocknation.com/page/release-archive"
     ],
@@ -36945,6 +37059,27 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "Romeo Bonvin",
+    "album": "Playground",
+    "styles": [],
+    "release_date": "2026-03-13",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-03-13"
+    ],
+    "source_ids": [
+      "postrocknation:70557"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70557/playground",
+      "https://postrocknation.com/bands/1124/romeo-bonvin",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
     "year": 2025,
     "artist": "Romeo Bonvin",
     "album": "Regor",
@@ -36960,6 +37095,27 @@
     ],
     "source_urls": [
       "https://postrocknation.com/albums/18653/regor",
+      "https://postrocknation.com/bands/1124/romeo-bonvin",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2025,
+    "artist": "Romeo Bonvin",
+    "album": "Regor",
+    "styles": [],
+    "release_date": "2025-08-24",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2025-08-24"
+    ],
+    "source_ids": [
+      "postrocknation:70560"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70560/regor",
       "https://postrocknation.com/bands/1124/romeo-bonvin",
       "https://postrocknation.com/page/release-archive"
     ],
@@ -36989,6 +37145,27 @@
   {
     "year": 2026,
     "artist": "Romeo Bonvin",
+    "album": "Reply",
+    "styles": [],
+    "release_date": "2026-08-07",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-08-07"
+    ],
+    "source_ids": [
+      "postrocknation:70555"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70555/reply",
+      "https://postrocknation.com/bands/1124/romeo-bonvin",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Romeo Bonvin",
     "album": "Stroll",
     "styles": [],
     "release_date": "2026-04-17",
@@ -37002,6 +37179,27 @@
     ],
     "source_urls": [
       "https://postrocknation.com/albums/21818/stroll",
+      "https://postrocknation.com/bands/1124/romeo-bonvin",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Romeo Bonvin",
+    "album": "Stroll",
+    "styles": [],
+    "release_date": "2026-04-17",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-04-17"
+    ],
+    "source_ids": [
+      "postrocknation:70556"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70556/stroll",
       "https://postrocknation.com/bands/1124/romeo-bonvin",
       "https://postrocknation.com/page/release-archive"
     ],
