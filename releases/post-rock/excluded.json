@@ -16391,6 +16391,27 @@
   },
   {
     "year": 2026,
+    "artist": "Funus",
+    "album": "Still Circling Downwards (Acoustic Version)",
+    "styles": [],
+    "release_date": "2026-12-24",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-24"
+    ],
+    "source_ids": [
+      "postrocknation:70577"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70577/still-circling-downwards-acoustic-version",
+      "https://postrocknation.com/bands/3321/funus",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
     "artist": "Galenda",
     "album": "Cry/Soul",
     "styles": [],
@@ -30535,6 +30556,27 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "My Dark Secret Transcendence",
+    "album": "Cold Like Hell",
+    "styles": [],
+    "release_date": "2026-12-25",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-25"
+    ],
+    "source_ids": [
+      "postrocknation:70575"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70575/cold-like-hell",
+      "https://postrocknation.com/bands/3407/my-dark-secret-transcendence",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
     "year": 2025,
     "artist": "My Dark Secret Transcendence",
     "album": "My Dark Secret Transcendence (Deluxe Version)",
@@ -43785,6 +43827,27 @@
     "source_urls": [
       "https://postrocknation.com/albums/21770/nocturnal",
       "https://postrocknation.com/bands/3365/sunbleed",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Sundaug",
+    "album": "Hopes of Paradise",
+    "styles": [],
+    "release_date": "2026-12-25",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-25"
+    ],
+    "source_ids": [
+      "postrocknation:70576"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70576/hopes-of-paradise",
+      "https://postrocknation.com/bands/3411/sundaug",
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
