@@ -28702,6 +28702,41 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "Mayan Ruins",
+    "album": "20th Anniversary - Live at Radio Artifact",
+    "styles": [
+      "cincinnati",
+      "djembe drum",
+      "electronica",
+      "experimental",
+      "imbloc",
+      "krautrock",
+      "live",
+      "ohio",
+      "post-rock",
+      "progressive rock",
+      "psychedelic",
+      "tribal",
+      "tribal music",
+      "u.s.a."
+    ],
+    "release_date": "2026-10-19",
+    "date_status": "primary",
+    "release_type": "live",
+    "date_candidates": [
+      "2026-10-19"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://aumegaproject.bandcamp.com/album/20th-anniversary-live-at-radio-artifact",
+      "bandcamp:3791240870"
+    ],
+    "source_urls": [
+      "https://aumegaproject.bandcamp.com/album/20th-anniversary-live-at-radio-artifact"
+    ],
+    "notes": ""
+  },
+  {
     "year": 2025,
     "artist": "Medve",
     "album": "In the Air",
@@ -35789,6 +35824,37 @@
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Red Plane",
+    "album": "Natural Science",
+    "styles": [
+      "eclectic",
+      "electronica",
+      "experimental",
+      "experimental electronic",
+      "krautrock",
+      "post-rock",
+      "progressive rock",
+      "psychedelic",
+      "russia",
+      "surreal"
+    ],
+    "release_date": "2026-03-29",
+    "date_status": "primary",
+    "release_type": "excluded",
+    "date_candidates": [
+      "2026-03-29"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://aumegaproject.bandcamp.com/album/natural-science",
+      "bandcamp:282433896"
+    ],
+    "source_urls": [
+      "https://aumegaproject.bandcamp.com/album/natural-science"
+    ],
+    "notes": "Russia (styles)"
   },
   {
     "year": 2025,
