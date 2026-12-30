@@ -7889,6 +7889,34 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "Buran",
+    "album": "Demo Sessions",
+    "styles": [
+      "atmospheric black metal",
+      "black metal",
+      "bulgarian black metal",
+      "Leipzig",
+      "metal",
+      "post black metal",
+      "post metal"
+    ],
+    "release_date": "2026-12-28",
+    "date_status": "primary",
+    "release_type": "demo",
+    "date_candidates": [
+      "2026-12-28"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://buranscapes.bandcamp.com/album/demo-sessions",
+      "bandcamp:1794966958"
+    ],
+    "source_urls": [
+      "https://buranscapes.bandcamp.com/album/demo-sessions"
+    ],
+    "notes": ""
+  },
+  {
     "year": 2025,
     "artist": "Burning Bones",
     "album": "B - Sides",
@@ -15462,6 +15490,27 @@
     "source_urls": [
       "https://postrocknation.com/albums/20141/in-flames",
       "https://postrocknation.com/bands/1448/floating-in-space",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Flower in My Lung",
+    "album": "Belief",
+    "styles": [],
+    "release_date": "2026-12-25",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-25"
+    ],
+    "source_ids": [
+      "postrocknation:70580"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70580/belief",
+      "https://postrocknation.com/bands/2837/flower-in-my-lung",
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
@@ -29646,6 +29695,27 @@
     "source_urls": [
       "https://millionmoons.postrocknation.com",
       "https://postrocknation.com/albums/22167/thundering-footsteps",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "Misto",
+    "album": "Sugar energy",
+    "styles": [],
+    "release_date": "2026-12-05",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-05"
+    ],
+    "source_ids": [
+      "postrocknation:70581"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70581/sugar-energy",
+      "https://postrocknation.com/bands/19/misto",
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
@@ -56788,6 +56858,27 @@
     ],
     "source_urls": [
       "https://postrocknation.com/albums/22905/descent",
+      "https://postrocknation.com/bands/3424/eirene",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2026,
+    "artist": "ËIRENE",
+    "album": "Dither",
+    "styles": [],
+    "release_date": "2026-12-24",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-24"
+    ],
+    "source_ids": [
+      "postrocknation:70582"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70582/dither",
       "https://postrocknation.com/bands/3424/eirene",
       "https://postrocknation.com/page/release-archive"
     ],
