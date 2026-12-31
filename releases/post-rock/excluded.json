@@ -17738,6 +17738,27 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2026,
+    "artist": "Gregor Samsa",
+    "album": "Young & Old / Divine Longing",
+    "styles": [],
+    "release_date": "2026-12-28",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2026-12-28"
+    ],
+    "source_ids": [
+      "postrocknation:70596"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70596/young-old-divine-longing",
+      "https://postrocknation.com/bands/671/gregor-samsa",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
     "year": 2025,
     "artist": "Greyflood",
     "album": "Memento Mori",
