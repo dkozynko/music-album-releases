@@ -40501,6 +40501,30 @@
   {
     "year": 2026,
     "artist": "six by seven",
+    "album": "4 Track Demos",
+    "styles": [
+      "Nottingham",
+      "post-rock",
+      "rock"
+    ],
+    "release_date": "2026-08-17",
+    "date_status": "primary",
+    "release_type": "demo",
+    "date_candidates": [
+      "2026-08-17"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://sixbyseven.bandcamp.com/album/4-track-demos",
+      "bandcamp:4101275466"
+    ],
+    "source_urls": [
+      "https://sixbyseven.bandcamp.com/album/4-track-demos"
+    ],
+    "notes": ""
+  },
+  {
+    "year": 2026,
+    "artist": "six by seven",
     "album": "Autosensation EP",
     "styles": [
       "Nottingham",
@@ -47192,6 +47216,27 @@
     "source_urls": [
       "https://postrocknation.com/albums/68102/paradigms",
       "https://postrocknation.com/bands/374/the-cast-before-the-break",
+      "https://postrocknation.com/page/release-archive"
+    ],
+    "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
+  },
+  {
+    "year": 2027,
+    "artist": "The Chasing Monster",
+    "album": "Let It Mend",
+    "styles": [],
+    "release_date": "2027-01-01",
+    "date_status": "reported",
+    "release_type": "single",
+    "date_candidates": [
+      "2027-01-01"
+    ],
+    "source_ids": [
+      "postrocknation:70598"
+    ],
+    "source_urls": [
+      "https://postrocknation.com/albums/70598/let-it-mend",
+      "https://postrocknation.com/bands/1346/the-chasing-monster",
       "https://postrocknation.com/page/release-archive"
     ],
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
