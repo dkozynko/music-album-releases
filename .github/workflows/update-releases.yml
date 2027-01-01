@@ -105,6 +105,7 @@ jobs:
     env:
       TZ: Europe/Warsaw
       LASTFM_ONLY: ${{ github.event_name == 'push' || inputs.lastfm_only || false }}
+      HAS_LASTFM_KEY: ${{ secrets.LASTFM_API_KEY != '' }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -118,7 +119,7 @@ jobs:
           cache-dependency-path: requirements-browser.txt
 
       - name: Install browser dependencies
-        if: env.LASTFM_ONLY != 'true' && !inputs.discogs_only
+        if: env.LASTFM_ONLY != 'true' && !inputs.discogs_only && (github.event_name != 'schedule' || env.HAS_LASTFM_KEY != 'true')
         run: |
           python -m pip install -r requirements-browser.txt
           if ! command -v google-chrome >/dev/null; then
@@ -159,9 +160,9 @@ jobs:
           LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
           PARALLEL_API_KEY: ${{ secrets.PARALLEL_API_KEY }}
           DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
-          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
-          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
-          REDDIT_ACCESS_TOKEN: ${{ secrets.REDDIT_ACCESS_TOKEN }}
+          REDDIT_CLIENT_ID: ${{ github.event_name != 'schedule' && secrets.REDDIT_CLIENT_ID || '' }}
+          REDDIT_CLIENT_SECRET: ${{ github.event_name != 'schedule' && secrets.REDDIT_CLIENT_SECRET || '' }}
+          REDDIT_ACCESS_TOKEN: ${{ github.event_name != 'schedule' && secrets.REDDIT_ACCESS_TOKEN || '' }}
         shell: bash
         run: |
           release_year="$(date +%Y)"
@@ -204,6 +205,12 @@ jobs:
                          --corrections "$check_dir/corrections.json")
           else
             update_args+=(--daily)
+            if [[ "$GITHUB_EVENT_NAME" == 'schedule' ]]; then
+              # Keep the config next to its relative seed file. The Mac imports Reddit.
+              scheduled_config="$(mktemp ./sources.XXXXXX)"
+              jq '.reddit = false' sources.json > "$scheduled_config"
+              update_args+=(--config "$scheduled_config")
+            fi
           fi
           set +e
           python -u update.py "${update_args[@]}" 2>&1 | tee "$update_log"

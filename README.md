@@ -65,7 +65,9 @@ A direct push to `main` that changes a yearly CSV or `lastfm_sync.py` starts a b
 
 The scheduled and default manual workflows use `--daily`. Each run checks release listings, genre searches, feeds and artist catalogs for new albums. Uncached details are requested immediately. Discogs releases and masters, Bandcamp album pages, Post-Rock Nation profiles and album pages, date lookups and Last.fm artist data are reused for seven calendar days per response. A late or missed run refreshes due entries on the next run. Losing the Actions cache causes a full refill. Searches can still update fields that come directly from a listing.
 
-The full import uses Python, Playwright and Chrome, runs the tests, and reuses only public HTTP/wiki response caches. Browser profiles and login sessions are never uploaded. Source warnings appear in the job summary; successful partial updates are still published with previous data retained for unavailable sources. Fatal updater errors stop publication. Simultaneous updates are serialized, and pushes retry after rebasing without force-pushing. The first uncached run can take considerably longer because source rate limits are respected.
+The scheduled GitHub job skips Reddit because a separate local job imports the wiki. Manual full runs still follow `sources.json`. A local CSV push continues to trigger Last.fm enrichment. With `LASTFM_API_KEY` configured, the scheduled job skips browser installation.
+
+The full import runs the tests and reuses only public HTTP/wiki response caches. Browser profiles and login sessions are never uploaded. Source warnings appear in the job summary; successful partial updates are still published with previous data retained for unavailable sources. Fatal updater errors stop publication. Simultaneous updates are serialized, and pushes retry after rebasing without force-pushing. The first uncached run can take considerably longer because source rate limits are respected.
 
 The job summary reports the Sputnikmusic index date and observation count for each genre.
 
@@ -182,7 +184,7 @@ This opens a visible window and caches wiki observations without updating CSV/Ma
 
 Chrome uses its own persistent profile at `.cache/reddit-browser/`, separate from your normal Chrome profile. The directory is private (mode `0700`) and ignored by Git; do not share it. With a custom `--cache-dir`, the profile is its sibling `reddit-browser/` directory. Run only one browser/updater using that profile at a time. No passwords or cookies are exported by the script.
 
-Only parsed public release observations are cached in `.cache/http/reddit-wiki/YYYY.json`; full-page HTML, account UI and browser state are not stored in that cache. The daily import visits the wiki on each run. Other modes reuse valid observations for 24 hours. `--refresh` forces a new visit, and `--offline` reads the cache without importing Playwright or opening Chrome. Failed refreshes preserve the previous cache and produce a warning and exit code 1; an unattended run never waits for a person to log in or solve a CAPTCHA. Reddit can still change its access controls.
+Only parsed public release observations are cached in `.cache/http/reddit-wiki/YYYY.json`; full-page HTML, account UI and browser state are not stored in that cache. With Reddit enabled, `--daily` visits the wiki on each run. The GitHub schedule disables Reddit. Other modes reuse valid observations for 24 hours. `--refresh` forces a new visit, and `--offline` reads the cache without importing Playwright or opening Chrome. Failed refreshes preserve the previous cache and produce a warning and exit code 1; an unattended run never waits for a person to log in or solve a CAPTCHA. Reddit can still change its access controls.
 
 Without system Chrome, install Playwright's Chromium and select it instead:
 
