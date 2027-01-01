@@ -842,6 +842,10 @@ def parse_discogs_release(payload, year, genres=("post-rock",)):
                                f"https://www.discogs.com/release/{identifier}")
 
 
+class DiscogsAuthenticationError(ValueError):
+    """One rejected credential affects all Discogs endpoints and years."""
+
+
 def collect_discogs(client, years, genres=("post-rock",)):
     rows, errors = [], []
     for year in sorted(years):
@@ -879,8 +883,10 @@ def collect_discogs(client, years, genres=("post-rock",)):
                     if page == 1 or page % 5 == 0 or page == pages:
                         print(f"Discogs {year} {genre}: search page {page}/{pages}, {len(releases)} candidate editions", file=sys.stderr, flush=True)
                     page += 1
+                except DiscogsAuthenticationError as error:
+                    return rows, errors + [str(error)]
                 except (ValueError, KeyError, TypeError) as error:
-                    errors.append(f"Discogs {year} {genre} search page {page}: {error}. Set DISCOGS_TOKEN if API authentication is required.")
+                    errors.append(f"Discogs {year} {genre} search page {page}: {error}")
                     break
         masters, standalone = {}, []
         for identifier, item in releases.items():
@@ -914,6 +920,8 @@ def collect_discogs(client, years, genres=("post-rock",)):
                         row["discogs_countries"] = discogs_countries([releases[identifier]])
                         row["styles"] = style_list(row["styles"] + releases[identifier].get("style", []))
                         rows.append(row)
+            except DiscogsAuthenticationError as error:
+                return rows, errors + [str(error)]
             except (ValueError, KeyError, TypeError) as error:
                 errors.append(f"Discogs {year} release {identifier}: {error}")
             if index % 25 == 0:
@@ -928,6 +936,8 @@ def collect_discogs(client, years, genres=("post-rock",)):
                     row["discogs_countries"] = discogs_countries(releases[rid] for rid in editions)
                     row["styles"] = style_list(row["styles"] + [v for rid in editions for v in releases[rid].get("style", [])])
                     rows.append(row)
+            except DiscogsAuthenticationError as error:
+                return rows, errors + [str(error)]
             except (ValueError, KeyError, TypeError) as error:
                 errors.append(f"Discogs {year} master {identifier}: {error}")
             if index % 25 == 0:
@@ -1261,6 +1271,9 @@ class HTTPClient:
         bandcamp = host.endswith(".bandcamp.com") or (host == "bandcamp.com" and parts.path.startswith("/EmbeddedPlayer/"))
         path = self.cache_dir / (hashlib.sha256(url.encode()).hexdigest() + ".json")
         cached = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+        # Discovery needs current page boundaries, even after a same-day retry.
+        if host == "api.discogs.com" and parts.path == "/database/search" and not self.offline:
+            cached = None
         if cached and self.is_challenge(cached["body"]):
             cached = None
         lifetime = 7 * 86400 if host == "itunes.apple.com" else 86400
@@ -1307,6 +1320,11 @@ class HTTPClient:
                 atomic_write(path, json.dumps({"url": url, "body": body}, ensure_ascii=False))
                 return body
             except HTTPError as error:
+                if host == "api.discogs.com" and error.code == 401:
+                    reason = "was rejected" if self.discogs_token else "is missing"
+                    raise DiscogsAuthenticationError(
+                        f"Discogs: HTTP 401. DISCOGS_TOKEN {reason}. Set a valid personal token to resume imports."
+                    ) from error
                 failure = error
                 if error.code not in {429, 500, 502, 503, 504}:
                     break
@@ -1422,6 +1440,7 @@ def collect_sources(config, years, client, seeds, existing=(), excluded=()):
         errors.extend(warnings)
     if config.get("discogs", False):
         batch, warnings = collect_discogs(client, years, genres)
+        print(f"Discogs: {len(batch)} album observations, {len(warnings)} warnings", file=sys.stderr, flush=True)
         rows.extend(batch)
         errors.extend(warnings)
     reddit_mode = config.get("reddit_mode", "api")

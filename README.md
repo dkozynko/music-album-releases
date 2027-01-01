@@ -67,7 +67,7 @@ The full import uses Python, Playwright and Chrome, runs the tests, and reuses o
 
 The job summary reports the Sputnikmusic index date and observation count for each genre.
 
-Optional repository Actions secrets `DISCOGS_TOKEN`, `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET`, `REDDIT_ACCESS_TOKEN` and `LASTFM_API_KEY` are passed only to the updater if provided. Last.fm uses its API when its key is set; its public browser fallback and Reddit can still deny access from GitHub-hosted runners. Failed sources produce warnings and preserve existing observations rather than waiting for a person.
+Discogs discovery requires the `DISCOGS_TOKEN` repository Actions secret. Optional repository Actions secrets `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET`, `REDDIT_ACCESS_TOKEN` and `LASTFM_API_KEY` are passed only to the updater if provided. Last.fm uses its API when its key is set; its public browser fallback and Reddit can still deny access from GitHub-hosted runners. Failed sources produce warnings and preserve existing observations rather than waiting for a person.
 
 GitHub can delay scheduled jobs and disables public-repository schedules after 60 days without repository activity. Regular catalog commits keep the repository active; after an unusually long unchanged period the schedule may need re-enabling. See [GitHub's scheduling documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
 
@@ -136,7 +136,11 @@ python3 discogs_snapshot.py --apply
 
 Discogs masters supply **original-year precision** (`2026`), not the date of a selected edition or the master record's creation. The importer does not assume that `main_release` is the earliest edition. Other sources can refine the month/day when their dates are compatible. A masterless release supplies its stated `released` date or release year; upload/edit timestamps are never used. An unmarked reissue, a wrong master year or missing genre/type tags can still require a sourced correction.
 
-The public API worked without a token during development. If Discogs requires authentication, configure a personal token through the environment:
+Generate a [Discogs personal token](https://www.discogs.com/settings/developers) and store it as the `DISCOGS_TOKEN` repository secret under **Settings → Secrets and variables → Actions**. The scheduled job uses it automatically. To catch up immediately, select **Actions → Update album releases → Run workflow → discogs_only**. This imports both styles for the current and previous years, updates Last.fm metadata and publishes the generated catalogs.
+
+Online searches always fetch current pages. HTTP 401 stops Discogs on the first rejected request and the workflow reports the authentication failure. Other daily sources continue. Previously published albums are retained. The next run retries discovery, even on the same day. Offline mode can still read saved search pages.
+
+For local updates, set the token in the environment.
 
 ```sh
 export DISCOGS_TOKEN='your personal access token'

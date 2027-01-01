@@ -39,6 +39,56 @@ def page(results, current=1, pages=1, items=None):
 
 
 class DiscogsTests(unittest.TestCase):
+    def test_live_search_401_stops_discogs_without_replaying_cached_search_then_recovers(self):
+        m = updater()
+        url = SEARCH.format(1)
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"DISCOGS_TOKEN": ""}), \
+             patch.object(m.time, "sleep"), patch.object(m, "urlopen") as fetch:
+            cache = Path(directory)
+            path = cache / (hashlib.sha256(url.encode()).hexdigest() + ".json")
+            path.write_text(json.dumps({"url": url, "body": json.dumps(page([summary(1)]))}))
+            fetch.side_effect = m.HTTPError(url, 401, "Unauthorized", {}, None)
+            client = m.HTTPClient(cache)
+            rows, errors = m.collect_discogs(client, {2026, 2027}, ("post-rock", "post-metal"))
+            self.assertEqual(fetch.call_count, 1)
+            self.assertEqual((rows, client.errors), ([], []))
+            self.assertEqual(len(errors), 1)
+            self.assertIn("HTTP 401", errors[0])
+            self.assertIn("DISCOGS_TOKEN is missing", errors[0])
+            self.assertEqual(json.loads(m.HTTPClient(cache, offline=True).get(url)), page([summary(1)]))
+
+            os.environ["DISCOGS_TOKEN"] = "valid-test-token"
+            fetch.side_effect = [io.BytesIO(json.dumps(payload).encode()) for payload in
+                                 (page([summary(123)]), release(), page([summary(123)]))]
+            first, errors = m.collect_discogs(m.HTTPClient(cache), {2026})
+            self.assertEqual(errors, [])
+            self.assertEqual(first[0]["source_ids"], ["discogs-release:123"])
+            again, errors = m.collect_discogs(m.HTTPClient(cache), {2026})
+            self.assertEqual(errors, [])
+            self.assertEqual(m.merge_catalog(again, m.merge_catalog(first)), m.merge_catalog(first))
+
+    def test_auth_failure_during_details_keeps_completed_rows_and_stops_before_masters(self):
+        m = updater()
+        for master in (False, True):
+            with self.subTest(master=master), tempfile.TemporaryDirectory() as directory, \
+                 patch.dict(os.environ, {"DISCOGS_TOKEN": "rejected-test-token"}), \
+                 patch.object(m.time, "sleep"), patch.object(m, "urlopen") as fetch:
+                details = "masters" if master else "releases"
+                url = f"https://api.discogs.com/{details}/2"
+                path = Path(directory) / (hashlib.sha256(url.encode()).hexdigest() + ".json")
+                path.write_text(json.dumps({"url": url, "body": json.dumps(release(2))}))
+                search = page([summary(1), summary(2, 2 if master else 0), summary(3, 3)])
+                fetch.side_effect = [io.BytesIO(json.dumps(search).encode()), io.BytesIO(json.dumps(release(1)).encode()),
+                                     m.HTTPError(url, 401, "Unauthorized", {}, None)]
+                client = m.HTTPClient(Path(directory), refresh=True)
+                rows, errors = m.collect_discogs(client, {2026})
+                self.assertEqual([r["source_ids"] for r in rows], [["discogs-release:1"]])
+                self.assertEqual(fetch.call_count, 3)
+                self.assertEqual(client.errors, [])
+                self.assertEqual(len(errors), 1)
+                self.assertIn("DISCOGS_TOKEN was rejected", errors[0])
+                self.assertNotIn("rejected-test-token", errors[0])
+
     def test_master_year_does_not_erase_agreed_month_between_conflicting_days(self):
         m = updater()
         existing = m.merge_catalog([
