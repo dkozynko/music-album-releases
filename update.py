@@ -1493,6 +1493,8 @@ def collect_sources(config, years, client, seeds, existing=(), excluded=()):
                     offset += 100
             except (ValueError, KeyError, TypeError) as error:
                 errors.append(f"MusicBrainz {year}: {error}")
+    if not config.get("bandcamp", True):
+        return rows, errors
     explicit = {bandcamp_url(v) for v in config.get("bandcamp_albums", [])}
     catalogs = {}
     for url in config.get("bandcamp_catalogs", []):
@@ -1919,7 +1921,8 @@ def main(argv=None):
         update_added_dates(rows, previous, today)
         if not input_only and config.get("lastfm_artist_tags", False):
             from lastfm import enrich
-            errors += enrich(rows, set(args.year), args.cache_dir, args.offline, args.refresh)
+            errors += enrich(rows, set(args.year), args.cache_dir, args.offline, args.refresh,
+                             missing_only=config.get("lastfm_missing_only", False))
         if not rows and errors and not existing and not observations:
             raise ValueError("All sources failed and there is no existing catalog to preserve")
         excluded = retained_exclusions(excluded, observations)

@@ -175,7 +175,8 @@ jobs:
           fi
           if [[ "$DISCOGS_ONLY" == 'true' ]]; then
             check_dir="$(mktemp -d "$RUNNER_TEMP/discogs.XXXXXX")"
-            jq '{genres, discogs: true, musicbrainz: false, lastfm_artist_tags}' sources.json > "$check_dir/sources.json"
+            jq '{genres, discogs: true, musicbrainz: false, bandcamp: false,
+                 lastfm_artist_tags, lastfm_missing_only: true}' sources.json > "$check_dir/sources.json"
             echo '[]' > "$check_dir/seeds.json"
             update_args+=(--config "$check_dir/sources.json")
             bandcamp_check=''

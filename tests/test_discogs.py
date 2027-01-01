@@ -39,6 +39,26 @@ def page(results, current=1, pages=1, items=None):
 
 
 class DiscogsTests(unittest.TestCase):
+    def test_discogs_catch_up_skips_saved_bandcamp_links_and_populated_lastfm_fields(self):
+        m = updater()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "sources.json").write_text(json.dumps({
+                "discogs": True, "musicbrainz": False, "bandcamp": False,
+                "lastfm_artist_tags": True, "lastfm_missing_only": True,
+            }))
+            (root / "seeds.json").write_text("[]")
+            saved = m.merge_catalog([observation(lastfm_artist_tags=["ambient"], lastfm_listeners=42)])
+            m.write_catalog(root, saved, [2026])
+            with patch.object(m, "collect_discogs", return_value=([m.parse_discogs_release(release(), 2026)], [])), \
+                 patch.object(m.HTTPClient, "get", side_effect=AssertionError("unexpected source request")), \
+                 patch("lastfm.enrich", return_value=[]) as enrich:
+                status = m.main(["--year", "2026", "--config", str(root / "sources.json"),
+                                 "--output-dir", str(root), "--cache-dir", str(root / "cache")])
+            self.assertEqual(status, 0)
+            self.assertTrue(enrich.call_args.kwargs["missing_only"])
+            self.assertEqual(len(m.read_catalog(root)), 2)
+
     def test_live_search_401_stops_discogs_without_replaying_cached_search_then_recovers(self):
         m = updater()
         url = SEARCH.format(1)
