@@ -26,6 +26,7 @@ from urllib.parse import urlencode, urljoin, urlsplit, urlunsplit, quote
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 
+from cache_policy import fresh, is_metadata
 from lastfm import artist_key as lastfm_artist_key, fill_known_artists, listener_count, tag_list as lastfm_tag_list
 
 
@@ -1252,9 +1253,11 @@ def start_parallel_session(rpc, key):
 
 
 class HTTPClient:
-    def __init__(self, cache_dir, offline=False, refresh=False):
+    def __init__(self, cache_dir, offline=False, refresh=False, *, daily=False):
         self.cache_dir = cache_dir
         self.offline, self.refresh = offline, refresh
+        self.daily = daily
+        self.metadata_hits = self.metadata_fetches = 0
         self.last_request = 0.0
         self.errors = []
         self.parallel_headers = None
@@ -1276,11 +1279,18 @@ class HTTPClient:
             cached = None
         if cached and self.is_challenge(cached["body"]):
             cached = None
-        lifetime = 7 * 86400 if host == "itunes.apple.com" else 86400
-        if cached and (self.offline or not self.refresh and time.time() - path.stat().st_mtime < lifetime):
+        metadata = self.daily and is_metadata(parts)
+        if cached and self.offline:
             return cached["body"]
         if self.offline:
             raise ValueError(f"No cached response for {url}")
+        if cached and not self.refresh and (metadata or not self.daily):
+            if fresh(path, weekly=metadata or host == "itunes.apple.com"):
+                if metadata:
+                    self.metadata_hits += 1
+                return cached["body"]
+        if metadata:
+            self.metadata_fetches += 1
         failure = None
         for attempt in range(3):
             interval = 2.5 if urlsplit(url).hostname == "api.discogs.com" and not self.discogs_token else 1.1
@@ -1449,7 +1459,7 @@ def collect_sources(config, years, client, seeds, existing=(), excluded=()):
     if config.get("reddit", False) and reddit_mode == "browser":
         batch, warnings = collect_reddit_browser(years, client.cache_dir,
                                                  offline=getattr(client, "offline", False),
-                                                 refresh=getattr(client, "refresh", False),
+                                                 refresh=getattr(client, "refresh", False) or getattr(client, "daily", False),
                                                  timeout=config.get("reddit_timeout", 45))
         rows.extend(batch)
         errors.extend(warnings)
@@ -1822,6 +1832,7 @@ def main(argv=None):
     parser.add_argument("--corrections", type=Path, default=ROOT / "corrections.json")
     parser.add_argument("--cache-dir", type=Path, default=ROOT / ".cache/http")
     parser.add_argument("--offline", action="store_true", help="Use cached source data only; no browser or network")
+    parser.add_argument("--daily", action="store_true", help="Fetch discovery lists now and reuse metadata for seven calendar days")
     parser.add_argument("--refresh", action="store_true", help="Ignore the 24-hour source cache lifetime")
     parser.add_argument("--render-only", action="store_true", help="Regenerate Markdown and browser HTML from CSV without changing CSV")
     parser.add_argument("--lastfm-only", action="store_true", help="Refresh Last.fm artist tags and listeners on saved albums without fetching release sources")
@@ -1909,7 +1920,7 @@ def main(argv=None):
                 config["reddit_timeout"] = args.reddit_timeout
             seeds = load_list(args.config.parent / config.get("seed_file", "seeds.json"))
             seeds = [r for r in seeds if int(r.get("year") or r["release_date"][:4]) in args.year]
-            client = HTTPClient(args.cache_dir, args.offline, args.refresh)
+            client = HTTPClient(args.cache_dir, args.offline, args.refresh, daily=args.daily)
             observations, errors = collect_sources(config, set(args.year), client, seeds, existing, excluded)
         observations, existing = reconcile_bandcamp_references(observations, existing, corrections)
         rows = merge_catalog(list(observations) + excluded, existing, corrections)
@@ -1917,12 +1928,14 @@ def main(argv=None):
         if not input_only:
             if config.get("release_dates", False):
                 errors += refine_dates(rows, set(args.year), client)
+            if args.daily:
+                print(f"Metadata: {client.metadata_hits} cached responses, {client.metadata_fetches} lookups", flush=True)
             errors += client.errors
         update_added_dates(rows, previous, today)
         if not input_only and config.get("lastfm_artist_tags", False):
             from lastfm import enrich
             errors += enrich(rows, set(args.year), args.cache_dir, args.offline, args.refresh,
-                             missing_only=config.get("lastfm_missing_only", False))
+                             missing_only=config.get("lastfm_missing_only", False), weekly=args.daily)
         if not rows and errors and not existing and not observations:
             raise ValueError("All sources failed and there is no existing catalog to preserve")
         excluded = retained_exclusions(excluded, observations)

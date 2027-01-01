@@ -202,6 +202,8 @@ jobs:
             update_args=(--year "$release_year" --config "$check_dir/sources.json"
                          --output-dir "$check_dir/catalog" --cache-dir "$check_dir/http"
                          --corrections "$check_dir/corrections.json")
+          else
+            update_args+=(--daily)
           fi
           set +e
           python -u update.py "${update_args[@]}" 2>&1 | tee "$update_log"
@@ -268,7 +270,7 @@ jobs:
               echo "Years: $((release_year - 1)), $release_year"
             fi
             echo '```text'
-            grep -E '^Discogs [0-9]{4} post-(rock|metal):|^Discogs: ' "$update_log" || true
+            grep -E '^Discogs [0-9]{4} post-(rock|metal):|^Discogs: |^Metadata: ' "$update_log" || true
             grep -E '^[0-9]{4}:|^Release dates:|^Warning:|^Parallel (keyless|release:)|^Bandcamp reviews |^Bandcamp review feeds:|^Last.fm: using|^Sputnikmusic( post-(rock|metal))?: ' "$update_log" || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"

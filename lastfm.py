@@ -14,6 +14,8 @@ import time
 import unicodedata
 from urllib.parse import parse_qs, quote_plus, unquote, unquote_plus, urljoin, urlsplit
 
+from cache_policy import fresh
+
 
 BASE = 'https://www.last.fm'
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'}
@@ -224,7 +226,7 @@ def save_cache(cache_dir, artist, value, metric='tags'):
         temporary.unlink(missing_ok=True)
 
 
-def collect_metric(artists, cache_dir, metric, reader, errors, offline, refresh, interval=0):
+def collect_metric(artists, cache_dir, metric, reader, errors, offline, refresh, interval=0, *, weekly=False):
     description = 'tags' if metric == 'tags' else 'listener counts'
     normalize = tag_list if metric == 'tags' else listener_count
     results, pending = {}, []
@@ -235,7 +237,7 @@ def collect_metric(artists, cache_dir, metric, reader, errors, offline, refresh,
             if artist_key(snapshot['artist']) != key or snapshot['url'] != artist_url(snapshot['artist']):
                 raise ValueError('Cached Last.fm artist identity differs')
             cached = normalize(snapshot[metric])
-            if cached is not None and (offline or not refresh and time.time() - path.stat().st_mtime < 86400):
+            if cached is not None and (offline or not refresh and fresh(path, weekly=weekly)):
                 results[key] = cached
                 continue
         except (OSError, ValueError, KeyError, TypeError):
@@ -301,7 +303,7 @@ def fill_known_artists(rows):
                 row[field] = list(value) if field == 'lastfm_artist_tags' else value
 
 
-def enrich(rows, years, cache_dir, offline=False, refresh=False, *, missing_only=False):
+def enrich(rows, years, cache_dir, offline=False, refresh=False, *, missing_only=False, weekly=False):
     if missing_only:
         fill_known_artists(rows)
     selected = [r for r in rows if r['year'] in years]
@@ -328,11 +330,12 @@ def enrich(rows, years, cache_dir, offline=False, refresh=False, *, missing_only
     if not offline:
         tag_reader = (lambda: api_reader('artist.getTopTags', 'get_tags')) if api_key else browser_tags
     tags, available = collect_metric(tag_artists, cache_dir, 'tags', tag_reader, errors, offline, refresh,
-                                     interval=1.1 if tag_reader is browser_tags else 0)
+                                     interval=1.1 if tag_reader is browser_tags else 0, weekly=weekly or missing_only)
     listeners_reader = None
     if not offline and api_key and available:
         listeners_reader = lambda: api_reader('artist.getInfo', 'get_listeners')
-    listeners, _ = collect_metric(listener_artists, cache_dir, 'listeners', listeners_reader, errors, offline, refresh)
+    listeners, _ = collect_metric(listener_artists, cache_dir, 'listeners', listeners_reader, errors, offline, refresh,
+                                  weekly=weekly or missing_only)
     for row in rows:
         key = artist_key(row['artist'])
         if key in tags and (not missing_only or not row.get('lastfm_artist_tags')):
