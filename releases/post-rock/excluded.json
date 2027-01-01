@@ -7841,6 +7841,27 @@
     "notes": "Post-Rock Nation dates are catalog claims; genres are artist-level tags."
   },
   {
+    "year": 2027,
+    "artist": "BRUIT ≤",
+    "album": "Live Session Collection",
+    "styles": [],
+    "release_date": "2027-02-19",
+    "date_status": "reported",
+    "release_type": "live",
+    "date_candidates": [
+      "2027-02-19"
+    ],
+    "source_ids": [
+      "bandcamp-url:https://bruitofficial.bandcamp.com/album/live-session-collection",
+      "reddit-wiki:2027:fea8eaf36d6356ad"
+    ],
+    "source_urls": [
+      "https://bruitofficial.bandcamp.com/album/live-session-collection",
+      "https://www.reddit.com/r/postrock/wiki/albums/2027/"
+    ],
+    "notes": ""
+  },
+  {
     "year": 2025,
     "artist": "Brutus",
     "album": "Live in Brussels",
